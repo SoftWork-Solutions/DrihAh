@@ -1,0 +1,15 @@
+*{
+    margin: 0px;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+main{
+    margin-left: 35px;
+    margin-right: 45px;
+}
+/* Id */
+#navbar{
+    margin-bottom: 15px;
+}
+
