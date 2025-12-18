@@ -5,7 +5,7 @@
 <?php $__env->startSection('content'); ?>
 
 <div class="container mt-5 pt-5">
-    <h1 class="mb-4">Editar Serviço</h1>
+    <h1 class="mb-4"> <?php echo $__env->make('layouts.cabecalho', ['titulo' => 'Editar Serviço', 'rota' => 'servicos.index'], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?></h1>
 
     <form action="/servicos/<?php echo e($servico->id); ?>" method="POST">
         <?php echo csrf_field(); ?>
@@ -31,6 +31,7 @@
             <textarea class="form-control" id="descricao" name="descricao" rows="3" placeholder="Descreva um pouco sobre o serviço (opional)"><?php echo e($servico->descricao); ?></textarea>
         </div>
         <button type="submit" class="btn btn-primary">Atualizar</button>
+        <button type="reset" onclick="window.location.href='/servicos'" class="btn btn-danger">Cancelar</button>
     </form>
     
 

@@ -1,11 +1,13 @@
 <?php
 
+use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ServicoController;
+use App\Models\Cliente;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('home');
-});
+})->name('home');
 
 
 Route::controller(ServicoController::class)->group(function () {
@@ -16,4 +18,15 @@ Route::controller(ServicoController::class)->group(function () {
     Route::get('/servicos/{id}/edit', [ServicoController::class, 'edit'])->name('servicos.edit');
     Route::post('/servicos/{id}', [ServicoController::class, 'update'])->name('servicos.update');
     Route::get('/servicos/{id}/delete', [ServicoController::class, 'destroy'])->name('servicos.destroy');
+});
+
+
+Route::controller(ClienteController::class)->prefix('clientes')->group(function(){
+    Route::get('/', [ClienteController::class, 'index'])->name('clientes');
+    Route::get('/create', [ClienteController::class, 'create'])->name('clientes.create');
+    Route::post('/', [ClienteController::class, 'store'])->name('clientes.store');
+    Route::get('/{id}', [ClienteController::class, 'show'])->name('clientes.show');
+    Route::get('/{id}/edit', [ClienteController::class, 'edit'])->name('clientes.edit');
+    Route::post('/{id}', [ClienteController::class, 'update'])->name('clientes.update');
+    Route::get('/{id}/delete', [ClienteController::class, 'destroy'])->name('clientes.destroy');
 });
