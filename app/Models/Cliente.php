@@ -15,7 +15,11 @@ class Cliente extends Model
         'nome',
         'telefone',
         'descricao',
+        'ativo'
     ];
 
+    protected $casts = [
+        'ativo' => 'boolean'
+    ];
 
 }

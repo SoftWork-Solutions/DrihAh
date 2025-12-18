@@ -3,12 +3,18 @@
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ServicoController;
 use App\Models\Cliente;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('home');
+    $user = Auth::user();
+    return view('home', compact('user'));
 })->name('home');
 
+Route::get('/dashboard', function () {
+     $user = Auth::user();
+    return view('home', compact('user'));
+})->name('dashboard');
 
 Route::controller(ServicoController::class)->group(function () {
     Route::get('/servicos', [ServicoController::class, 'index'])->name('servicos.index');

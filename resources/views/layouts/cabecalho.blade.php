@@ -5,4 +5,5 @@
         <a href="{{ route($rota) }}"><i class="fas fa-chevron-left text-dark"></i></a>
     @endif
 @endif
+
 {{ $titulo }}

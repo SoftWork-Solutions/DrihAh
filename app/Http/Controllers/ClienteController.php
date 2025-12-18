@@ -14,6 +14,7 @@ class ClienteController extends Controller
     {
         //
         $clientes = Cliente::all();
+
         return view('clientes.index', compact('clientes'));
     }
 
@@ -50,6 +51,8 @@ class ClienteController extends Controller
     public function show(string $id)
     {
         //
+
+
     }
 
     /**
@@ -77,7 +80,9 @@ class ClienteController extends Controller
         $cliente->nome = $validate['nome'];
         $cliente->telefone = $validate['telefone'];
         $cliente->descricao = $request->input('descricao');
+
         $cliente->save();
+
         return redirect('/clientes')->with("msg", "Cliente atualizado com sucesso.");
     }
 
@@ -89,6 +94,7 @@ class ClienteController extends Controller
         //
         $cliente = Cliente::findOrFail($id);
         $cliente->delete();
+
         return redirect('/clientes')->with("msg", "Cliente excluido com sucesso.");
     }
 }

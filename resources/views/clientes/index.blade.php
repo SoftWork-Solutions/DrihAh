@@ -13,6 +13,7 @@
     </div>
 
     <table class="table table-striped table-hover">
+
         <thead>
             <tr>
                 <th >ID</th>
@@ -22,12 +23,15 @@
                 <th class="w-25 ms-3 ">Ações</th>
             </tr>
         </thead>
+
         <tbody>
+
             @if (count($clientes) == 0)
             <tr class="">
                 <td colspan="20" class="text-center">Nenhum cliente encontrado.</td>
             </tr>
             @else
+
             @foreach ($clientes as $cliente)
             <tr>
                 <td class="align-middle ">{{ $cliente->id }}</td>
@@ -44,7 +48,9 @@
                 </td>
             </tr>
             @endforeach
+
             @endif
+
         </tbody>
     </table>
 </div>
