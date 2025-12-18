@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('clientes', function (Blueprint $table) {
             $table->id();
             $table->string('nome');
-            $table->integer('telefone');
+            $table->string('telefone');
             $table->timestamps();
             $table->softDeletes();
         });

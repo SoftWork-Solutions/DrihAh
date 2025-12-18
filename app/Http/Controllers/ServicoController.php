@@ -42,7 +42,7 @@ class ServicoController extends Controller
         $servico->descricao = $request->input('descricao');
 
         $servico->save();
-        return redirect('/servicos')->with("msg", "Evento criado com sucesso.");
+        return redirect('/servicos')->with("msg", "Serviço criado com sucesso.");
         
     }
 
