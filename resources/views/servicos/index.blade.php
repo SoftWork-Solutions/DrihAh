@@ -5,7 +5,7 @@
 @section('content')
 
 <div class="container mt-5 pt-5">
-    <h1 class="mb-4">Lista de Serviços</h1>
+    <h1 class="mb-4"> @include('layouts.cabecalho', ['titulo' => 'Lista de Serviços', 'rota' => 'home'])</h1>
     <div class="d-flex justify-content-end">
         <a href="/servicos/create" style="text-decoration: none;">
             <button type="button" class="btn btn-outline-primary p-2"> Novo serviço</button>
@@ -15,7 +15,7 @@
     <table class="table table-striped">
         <thead>
             <tr>
-                <th>ID</th>
+                <th >ID</th>
                 <th>Nome</th>
                 <th>Preço</th>
                 <th>Tempo Estimado</th>
@@ -25,16 +25,16 @@
         <tbody>
             @if (count($servicos) == 0)
             <tr>
-                <td colspan="4" class="text-center">Nenhum serviço encontrado.</td>
+                <td colspan="20" class="text-center">Nenhum serviço encontrado.</td>
             </tr>
             @else
             @foreach ($servicos as $servico)
             <tr>
-                <td>{{ $servico->id }}</td>
-                <td>{{ $servico->nome }}</td>
-                <td>{{ $servico->preco }}</td>
-                <td>{{ $servico->tempo_estimado }}</td>
-                <td>
+                <td class="align-middle">{{ $servico->id }}</td>
+                <td class="align-middle">{{ $servico->nome }}</td>
+                <td class="align-middle">{{ $servico->preco }}</td>
+                <td class="align-middle">{{ $servico->tempo_estimado }}</td>
+                <td class="align-middle">
                     <a href="/servicos/{{ $servico->id }}/edit" style="text-decoration: none;">
                         <button type="button" class="btn btn-outline-primary p-2">Editar</button>
                     </a>

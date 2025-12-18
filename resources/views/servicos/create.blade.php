@@ -2,10 +2,14 @@
 
 @section('title', 'Criar Serviço')
 
+
+@section('cabecalho')
+@endsection
+
 @section('content')
 @include('layouts.erros')
 <div class="container mt-5 pt-5">
-    <h1 class="mb-4">Criar Serviço</h1>
+    <h1 class="mb-4"> @include('layouts.cabecalho', ['titulo' => 'Criar Serviço', 'rota' => 'servicos.index'])</h1>
     <form action="/servicos" method="POST">
         @csrf
         <div class="mb-3">
@@ -36,6 +40,8 @@
             <textarea class="form-control" id="descricao" name="descricao" rows="3" placeholder="Descreva um pouco sobre o serviço (opional)"></textarea>
         </div>
         <button type="submit" class="btn btn-primary">Criar</button>
+        <button type="reset" onclick="window.location.href='/servicos'" class="btn btn-danger">Cancelar</button>
+
     </form>
 </div>
 

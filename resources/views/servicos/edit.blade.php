@@ -5,7 +5,7 @@
 @section('content')
 
 <div class="container mt-5 pt-5">
-    <h1 class="mb-4">Editar Serviço</h1>
+    <h1 class="mb-4"> @include('layouts.cabecalho', ['titulo' => 'Editar Serviço', 'rota' => 'servicos.index'])</h1>
 
     <form action="/servicos/{{ $servico->id }}" method="POST">
         @csrf
@@ -31,6 +31,7 @@
             <textarea class="form-control" id="descricao" name="descricao" rows="3" placeholder="Descreva um pouco sobre o serviço (opional)">{{ $servico->descricao }}</textarea>
         </div>
         <button type="submit" class="btn btn-primary">Atualizar</button>
+        <button type="reset" onclick="window.location.href='/servicos'" class="btn btn-danger">Cancelar</button>
     </form>
     
 
