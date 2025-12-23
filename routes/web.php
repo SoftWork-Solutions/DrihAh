@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ServicoController;
+use App\Http\Controllers\ComandaController;
 use App\Models\Cliente;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -35,4 +36,14 @@ Route::controller(ClienteController::class)->prefix('clientes')->group(function(
     Route::get('/{id}/edit', [ClienteController::class, 'edit'])->name('clientes.edit');
     Route::post('/{id}', [ClienteController::class, 'update'])->name('clientes.update');
     Route::get('/{id}/delete', [ClienteController::class, 'destroy'])->name('clientes.destroy');
+});
+
+Route::controller(ComandaController::class)->prefix('comandas')->group(function(){
+    Route::get('/', [ComandaController::class, 'index'])->name('comandas');
+    Route::get('/create', [ComandaController::class, 'create'])->name('comandas.create');
+    Route::post('/', [ComandaController::class, 'store'])->name('comandas.store');
+    Route::get('/{id}', [ComandaController::class, 'show'])->name('comandas.show');
+    Route::get('/{id}/edit', [ComandaController::class, 'edit'])->name('comandas.edit');
+    Route::put('/{id}', [ComandaController::class, 'update'])->name('comandas.update');
+    Route::delete('/{id}', [ComandaController::class, 'destroy'])->name('comandas.destroy');
 });
