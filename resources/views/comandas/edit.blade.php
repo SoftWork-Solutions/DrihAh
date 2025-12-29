@@ -1,4 +1,3 @@
-
 @extends('layouts.main')
 
 @section('title', 'Editar Comanda')
@@ -10,13 +9,13 @@
 
     <form action="{{ route('comandas.update', $comanda) }}" method="POST">
         @csrf
-        @method('PUT')
+        @method('POST')
 
         <div class="mb-3">
             <label class="form-label">Cliente</label>
             <select name="cliente_id" class="form-select">
                 @foreach($clientes as $cliente)
-                    <option value="{{ $cliente->id }}" @selected($cliente->id == $comanda->cliente_id)>{{ $cliente->nome }}</option>
+                <option value="{{ $cliente->id }}" @selected($cliente->id == $comanda->cliente_id)>{{ $cliente->nome }}</option>
                 @endforeach
             </select>
         </div>
@@ -25,9 +24,41 @@
             <label class="form-label">Serviço</label>
             <select name="servico_id" class="form-select">
                 @foreach($servicos as $servico)
-                    <option value="{{ $servico->id }}" @selected($servico->id == $comanda->servico_id)>{{ $servico->nome }}</option>
+                <option value="{{ $servico->id }}" @selected($servico->id == $comanda->servico_id)>{{ $servico->nome }}</option>
                 @endforeach
             </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Preço Final</label>
+            <input id="preco_final" name="preco_final" class="form-control {{ $errors->has('preco_final') ? 'is-invalid' : '' }}" type="text"
+                inputmode="numeric" value="{{$servico->preco}}" required>
+            @error('preco_final')
+            <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Sinal</label>
+            <input id="sinal" name="sinal" class="form-control {{ $errors->has('sinal') ? 'is-invalid' : '' }}" type="text"
+                inputmode="numeric" value="{{ $comanda->sinal }}" placeholder="R$ 0,00" required>
+            @error('sinal')
+            <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tipo Pagamento</label>
+            <select name="tipo_pagamento" id="tipo_pagamento" class="form-select" required>
+                <option value="desconhecido/ausente" selected>Selecione</option>
+                <option value="Dinheiro">Dinheiro</option>
+                <option value="Débito">Débito</option>
+                <option value="Crédito">Crédito</option>
+                <option value="Pix">Pix</option>
+            </select>
+            @error('tipo_pagamento')
+            <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
         </div>
 
         <div class="mb-3">
@@ -35,23 +66,56 @@
             <textarea name="descricao" class="form-control" rows="3">{{ $comanda->descricao }}</textarea>
         </div>
 
-        <div class="mb-3">
-            <label class="form-label">Preço Final</label>
-            <input type="text" name="preco_final" class="form-control" value="{{ $comanda->preco_final }}">
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Sinal</label>
-            <input type="text" name="sinal" class="form-control" value="{{ $comanda->sinal }}">
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Tipo Pagamento</label>
-            <input type="text" name="tipo_pagamento" class="form-control" value="{{ $comanda->tipo_pagamento }}">
-        </div>
-
         <button class="btn btn-primary">Atualizar</button>
+        <button type="reset" onclick="window.location.href='/comandas'" class="btn btn-danger">Cancelar</button>
+
     </form>
 </div>
 
+
+<script>
+    const input = document.getElementById('preco_final');
+    const fmt = new Intl.NumberFormat('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+    });
+
+    input.addEventListener('input', (e) => {
+        // Mantém somente dígitos
+        let digits = e.target.value.replace(/\D/g, '');
+        // Limite opcional (até 12 dígitos -> R$ trilhões, ajuste conforme necessidade)
+        digits = digits.slice(0, 12);
+
+        if (!digits) {
+            e.target.value = '{{ $servico->preco }}';
+            return;
+        }
+
+        // Interpreta como centavos
+        const number = Number(digits) / 100;
+        e.target.value = fmt.format(number);
+    });
+
+    const inputsinal = document.getElementById('sinal');
+    const fmtsinal = new Intl.NumberFormat('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+    });
+
+    inputsinal.addEventListener('input', (e) => {
+        // Mantém somente dígitos
+        let digits = e.target.value.replace(/\D/g, '');
+        // Limite opcional (até 12 dígitos -> R$ trilhões, ajuste conforme necessidade)
+        digits = digits.slice(0, 12);
+
+        if (!digits) {
+            e.target.value = '{{ $servico->preco }}';
+            return;
+        }
+
+        // Interpreta como centavos
+        const number = Number(digits) / 100;
+        e.target.value = fmtsinal.format(number);
+    });
+</script>
 @endsection

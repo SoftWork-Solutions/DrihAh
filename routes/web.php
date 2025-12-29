@@ -8,12 +8,11 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    $user = Auth::user();
-    return view('home', compact('user'));
+    return view('home');
 })->name('home');
 
 Route::get('/dashboard', function () {
-     $user = Auth::user();
+    $user = Auth::user();
     return view('home', compact('user'));
 })->name('dashboard');
 
@@ -28,7 +27,7 @@ Route::controller(ServicoController::class)->group(function () {
 });
 
 
-Route::controller(ClienteController::class)->prefix('clientes')->group(function(){
+Route::controller(ClienteController::class)->prefix('clientes')->group(function () {
     Route::get('/', [ClienteController::class, 'index'])->name('clientes');
     Route::get('/create', [ClienteController::class, 'create'])->name('clientes.create');
     Route::post('/', [ClienteController::class, 'store'])->name('clientes.store');
@@ -38,12 +37,12 @@ Route::controller(ClienteController::class)->prefix('clientes')->group(function(
     Route::get('/{id}/delete', [ClienteController::class, 'destroy'])->name('clientes.destroy');
 });
 
-Route::controller(ComandaController::class)->prefix('comandas')->group(function(){
+Route::controller(ComandaController::class)->prefix('comandas')->group(function () {
     Route::get('/', [ComandaController::class, 'index'])->name('comandas');
     Route::get('/create', [ComandaController::class, 'create'])->name('comandas.create');
     Route::post('/', [ComandaController::class, 'store'])->name('comandas.store');
     Route::get('/{id}', [ComandaController::class, 'show'])->name('comandas.show');
     Route::get('/{id}/edit', [ComandaController::class, 'edit'])->name('comandas.edit');
-    Route::put('/{id}', [ComandaController::class, 'update'])->name('comandas.update');
-    Route::delete('/{id}', [ComandaController::class, 'destroy'])->name('comandas.destroy');
+    Route::post('/{id}', [ComandaController::class, 'update'])->name('comandas.update');
+    Route::get('/{id}', [ComandaController::class, 'destroy'])->name('comandas.destroy');
 });

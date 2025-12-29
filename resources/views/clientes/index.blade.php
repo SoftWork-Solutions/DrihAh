@@ -16,7 +16,7 @@
 
         <thead>
             <tr>
-                <th >ID</th>
+                <th>ID</th>
                 <th class="w-25 ">Nome</th>
                 <th class="w-25 ">Telefone</th>
                 <th class="">Descrição</th>
@@ -39,12 +39,13 @@
                 <td class="align-middle ">{{ $cliente->telefone }}</td>
                 <td class="align-middle text-break ">{{ $cliente->descricao }}</td>
                 <td class="align-middle ">
-                    <a href="/clientes/{{ $cliente->id }}/edit" style="text-decoration: none;">
-                        <button type="button" class="btn btn-outline-primary p-2">Editar</button>
-                    </a>
-                    <a href="/clientes/{{ $cliente->id }}/delete" style="text-decoration: none;">
-                        <button type="button" class="btn btn-outline-danger p-2" onclick="return confirm('Tem certeza que deseja excluir esse cliente?')">Excluir</button>
-                    </a>
+                    <button type="button" onclick="window.location.href='/clientes/{{ $cliente->id }}/edit'" class="btn btn-outline-primary p-2">Editar</button>
+
+                    <button type="button"
+                        onclick="if (confirm('Tem certeza que deseja excluir esse cliente?')) { window.location.href='/clientes/{{ $cliente->id }}/delete'; }"
+                        class="btn btn-outline-danger p-2">Excluir
+                    </button>
+
                 </td>
             </tr>
             @endforeach

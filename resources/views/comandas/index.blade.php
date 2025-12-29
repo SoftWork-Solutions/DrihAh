@@ -1,4 +1,3 @@
-
 @extends('layouts.main')
 
 @section('title', 'Comandas')
@@ -16,9 +15,11 @@
                 <th>#</th>
                 <th>Cliente</th>
                 <th>Serviço</th>
-                <th>Descrição</th>
                 <th>Preço Final</th>
+                <th>Sinal</th>
+                <th>Pagamento feito por:</th>
                 <th>Status</th>
+                <th>Descrição</th>
                 <th>Ações</th>
             </tr>
         </thead>
@@ -28,16 +29,18 @@
                 <td>{{ $comanda->id }}</td>
                 <td>{{ $comanda->cliente->nome ?? '-' }}</td>
                 <td>{{ $comanda->servico->nome ?? '-' }}</td>
-                <td>{{ $comanda->descricao ?? '-' }}</td>
                 <td>{{ $comanda->preco_final ?? '-' }}</td>
+                <td>{{ $comanda->sinal ?? '-' }}</td>
+                <td>{{ $comanda->tipo_pagamento ?? '-' }}</td>
+                <td>{{ $comanda->descricao ?? '-' }}</td>
                 <td>{{ $comanda->status }}</td>
                 <td>
-                    <a href="{{ route('comandas.edit', $comanda) }}" class="btn btn-sm btn-warning">Editar</a>
-                    <form action="{{ route('comandas.destroy', $comanda) }}" method="POST" style="display:inline-block;" onsubmit="return confirm('Remover comanda?');">
-                        @csrf
-                        @method('DELETE')
-                        <button class="btn btn-sm btn-danger">Excluir</button>
-                    </form>
+                    <button type="button" onclick="window.location.href='/comandas/{{ $comanda->id }}/edit'" class="btn btn-outline-primary p-2">Editar</button>
+
+                    <button type="button"
+                        onclick="if (confirm('Tem certeza que deseja excluir essa Comanda?')) { window.location.href='/comandas/{{ $comanda->id }}/delete'; }"
+                        class="btn btn-outline-danger p-2">Excluir
+                    </button>
                 </td>
             </tr>
             @endforeach

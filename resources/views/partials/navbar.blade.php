@@ -1,13 +1,46 @@
+@php
+$user = Auth::user();
+@endphp
+
 <nav class="navbar navbar-dark bg-dark" id="navbar">
-    <div class="d-flex justify-content-md-start">
-        <button class="navbar-toggler ms-2 " type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar" aria-controls="offcanvasDarkNavbar" aria-label="Toggle navigation">
+    <div class="d-flex justify-content-md-start container-fluid">
+        <button class="navbar-toggler ms-4 " type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar" aria-controls="offcanvasDarkNavbar" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <a class="navbar-brand ms-2 p-2" href="#">
             <img src="/img/image.png" alt="Logo" width="30" height="30"
                 class="d-inline-block align-text-top">
-                Driah
+            Driah
         </a>
+
+        <div class="ms-auto d-flex flex-row">
+            @auth
+            <form action="/logout" method="POST">
+                @csrf
+                <a href="/logout" class="nav-link text-white m-2 me-3" onclick="event.preventDefault(); 
+                            this.closest('form').submit();">Sair</a>
+            </form>
+
+            <img class="ms-auto rounded" src="{{ $user->profile_photo_url }}" alt="user profile" height="40" width="40">
+            @endauth
+
+            @guest
+            <form action="/login" method="GET"
+                @csrf
+                <a href="/login" class="nav-link text-white m-2 me-3" onclick="event.preventDefault(); 
+                this.closest('form').submit();">Logar</a>
+            </form>
+
+            <form action="/register" method="GET"
+                @csrf
+                <a href="/register" class="nav-link text-white m-2 me-4" onclick="event.preventDefault(); 
+                this.closest('form').submit();">Criar perfil</a>
+            </form>
+
+            @endguest
+        </div>
+
+
         <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar" aria-labelledby="offcanvasDarkNavbarLabel">
             <div class="offcanvas-header">
                 <h5 class="offcanvas-title" id="offcanvasDarkNavbarLabel">Viajar por Driah</h5>

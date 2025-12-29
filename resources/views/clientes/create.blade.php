@@ -39,7 +39,7 @@
             <textarea class="form-control" id="descricao" name="descricao" rows="3" maxlength="255" placeholder="Descreva um pouco sobre o Cliente (opional)"></textarea>
         </div>
 
-        <button type="submit" class="btn btn-primary">Criar</button>
+        <button type="submit" class="btn btn-primary">Salvar</button>
         <button type="reset" onclick="window.location.href='/clientes'" class="btn btn-danger">Cancelar</button>
 
     </form>
