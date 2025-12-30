@@ -53,7 +53,7 @@
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Tipo Pagamento</label>
+            <label class="form-label">Tipo de pagamento</label>
             <select name="tipo_pagamento" id="tipo_pagamento" class="form-select" required>
                 <option value="desconhecido/ausente" selected>Selecione</option>
                 <option value="Dinheiro">Dinheiro</option>

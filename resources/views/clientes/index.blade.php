@@ -78,7 +78,24 @@
                         <p class="fw-bold">Id do CLiente: {{ $comanda->cliente->id }} || Telefone do Cliente: {{ $comanda->cliente->telefone }}</p>
                         <p class="fw-bold">Nome do Cliente: {{ $comanda->cliente->nome }}</p>
                         <p class="fw-bold">Preço Final: {{ $comanda->preco_final }} || Sinal pago: {{ $comanda->sinal }}</p>
-                        <p class="fw-bold">Tipo de pagamento: {{ $comanda->tipo_pagamento }} || Status: {{ $comanda->status }}</p>
+                        <p class="fw-bold">Tipo de pagamento: {{ $comanda->tipo_pagamento }} || Status: 
+                    @switch($comanda->status)
+                    @case('1')
+                    <span class="badge bg-warning p-2 fs-6">Pendente</span>
+                    @break
+                    @case('2')
+                    <span class="badge bg-success p-2 fs-6">Finalizado</span>
+                    @break
+                    @case('3')
+                    <span class="badge bg-info p-2 fs-6">Entregue</span>
+                    @break
+                    @case('4')
+                    <span class="badge bg-danger p-2 fs-6">Cancelado</span>
+                    @break
+                    @default
+                    <span class="badge bg-secondary p-2 fs-6">Desconhecido</span>
+                    @endswitch
+                     </p>
                         <p class="fw-bold">Observações: </p>
                         <textarea name="obs" id="obs" style="width: 100%; resize: none;" rows="5" class="text-center" readonly placeholder="--">{{ $comanda->descricao }}</textarea>
                     </div>

@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="container mt-5 pt-5">
-    <h1 class="mb-4">@include('layouts.cabecalho', ['titulo' => 'Lista de Comandas', 'rota' => 'comandas'])</h1>
+    <h1 class="mb-4">@include('layouts.cabecalho', ['titulo' => 'Lista de Comandas', 'rota' => 'home'])</h1>
     <div class="d-flex justify-content-end mb-3">
         <a href="{{ route('comandas.create') }}" class="btn btn-primary">Criar Comanda</a>
     </div>
@@ -17,7 +17,7 @@
                 <th>Serviço</th>
                 <th>Preço Final</th>
                 <th>Sinal</th>
-                <th>Pagamento feito por:</th>
+                <th>Tipo de pagamento:</th>
                 <th>Status</th>
                 <th>Descrição</th>
                 <th>Ações</th>
