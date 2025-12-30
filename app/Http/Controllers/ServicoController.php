@@ -14,7 +14,7 @@ class ServicoController extends Controller
     {
         //
         $servicos = Servico::all();
-        return view('servicos.index', ['servicos' => $servicos]);
+        return view('servicos.index', compact('servicos'));
     }
 
     /**

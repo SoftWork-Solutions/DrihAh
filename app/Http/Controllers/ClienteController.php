@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cliente;
+use App\Models\Comanda;
 use Illuminate\Http\Request;
 
 class ClienteController extends Controller
@@ -14,8 +15,9 @@ class ClienteController extends Controller
     {
         //
         $clientes = Cliente::all();
+        $comandas = Comanda::all();
 
-        return view('clientes.index', compact('clientes'));
+        return view('clientes.index', compact('clientes', 'comandas'));
     }
 
     /**

@@ -67,8 +67,22 @@
         </div>
 
         <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select name="status" id="status" class="form-select" required>
+                <option value="" selected>Selecione</option>
+                <option value="1">Pendente</option>
+                <option value="2">Finalizado</option>
+                <option value="3">Entregue</option>
+                <option value="4">Cancelado</option>
+            </select>
+            @error('status')
+            <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-3">
             <label class="form-label">Descrição</label>
-            <textarea name="descricao" class="form-control" rows="3"></textarea>
+            <textarea name="descricao" class="form-control rounded" rows="3"></textarea>
         </div>
 
         <button class="btn btn-primary">Salvar</button>

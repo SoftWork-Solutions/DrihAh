@@ -50,11 +50,11 @@
         <div class="mb-3">
             <label class="form-label">Tipo Pagamento</label>
             <select name="tipo_pagamento" id="tipo_pagamento" class="form-select" required>
-                <option value="desconhecido/ausente" selected>Selecione</option>
-                <option value="Dinheiro">Dinheiro</option>
-                <option value="Débito">Débito</option>
-                <option value="Crédito">Crédito</option>
-                <option value="Pix">Pix</option>
+                <option value="desconhecido/ausente" {{ $comanda->tipo_pagamento == 'desconhecido/ausente' ? 'selected' : '' }}>Selecione</option>
+                <option value="Dinheiro" {{ $comanda->tipo_pagamento == 'Dinheiro' ? 'selected' : '' }}>Dinheiro</option>
+                <option value="Débito" {{  $comanda->tipo_pagamento == 'Débito' ? 'selected' : '' }}>Débito</option>
+                <option value="Crédito" {{ $comanda->tipo_pagamento == 'Crédito' ? 'selected' : '' }}>Crédito</option>
+                <option value="Pix" {{ $comanda->tipo_pagamento == 'Pix' ? 'selected' : '' }}>Pix</option>
             </select>
             @error('tipo_pagamento')
             <div class="invalid-feedback">{{ $message }}</div>
@@ -62,8 +62,22 @@
         </div>
 
         <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select name="status" id="status" class="form-select" required>
+                <option value="" {{ $comanda->status == '' ? 'selected' : '' }}>Selecione</option>
+                <option value="1" {{ $comanda->status == '1' ? 'selected' : '' }}>Pendente</option>
+                <option value="2" {{ $comanda->status == '2' ? 'selected' : '' }}>Finalizado</option>
+                <option value="3" {{ $comanda->status == '3' ? 'selected' : '' }}>Entregue</option>
+                <option value="4" {{ $comanda->status == '0' ? 'selected' : '' }}>Cancelado</option>
+            </select>
+            @error('status')
+            <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-3">
             <label class="form-label">Descrição</label>
-            <textarea name="descricao" class="form-control" rows="3">{{ $comanda->descricao }}</textarea>
+            <textarea name="descricao" class="form-control rounded" rows="3">{{ $comanda->descricao }}</textarea>
         </div>
 
         <button class="btn btn-primary">Atualizar</button>

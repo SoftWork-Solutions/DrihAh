@@ -39,6 +39,11 @@
                 <td class="align-middle ">{{ $cliente->telefone }}</td>
                 <td class="align-middle text-break ">{{ $cliente->descricao }}</td>
                 <td class="align-middle ">
+
+                    <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#comandasModal-{{ $cliente->id }}">
+                        Exibir Pedidos
+                    </button>
+
                     <button type="button" onclick="window.location.href='/clientes/{{ $cliente->id }}/edit'" class="btn btn-outline-primary p-2">Editar</button>
 
                     <button type="button"
@@ -54,5 +59,39 @@
 
         </tbody>
     </table>
+
+    @foreach ($clientes as $cliente)
+    <div class="modal fade" id="comandasModal-{{ $cliente->id }}" tabindex="-1" aria-labelledby="comandasModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="comandasModalLabel">Lista de Comandas do Cliente {{ $cliente->nome }} #Id {{ $cliente->id }}</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body " >
+                    @foreach ($comandas as $comanda)
+                    @if ($comanda->cliente->id != $cliente->id)
+                    @continue
+                    @else
+                    <div class="p-3 mb-3 bg-info bg-opacity-10 border border-info rounded">    
+                        <p class="fw-bold">Comanda #Id {{ $comanda->id }} || Serviço prestado: {{ $comanda->servico->nome }}</p>
+                        <p class="fw-bold">Id do CLiente: {{ $comanda->cliente->id }} || Telefone do Cliente: {{ $comanda->cliente->telefone }}</p>
+                        <p class="fw-bold">Nome do Cliente: {{ $comanda->cliente->nome }}</p>
+                        <p class="fw-bold">Preço Final: {{ $comanda->preco_final }} || Sinal pago: {{ $comanda->sinal }}</p>
+                        <p class="fw-bold">Tipo de pagamento: {{ $comanda->tipo_pagamento }} || Status: {{ $comanda->status }}</p>
+                        <p class="fw-bold">Observações: </p>
+                        <textarea name="obs" id="obs" style="width: 100%; resize: none;" rows="5" class="text-center" readonly placeholder="--">{{ $comanda->descricao }}</textarea>
+                    </div>
+                    @endif
+                    
+                    @endforeach
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+@endforeach
 @endsection
