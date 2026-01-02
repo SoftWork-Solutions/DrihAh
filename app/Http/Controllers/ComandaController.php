@@ -16,6 +16,12 @@ class ComandaController extends Controller
         return view('comandas.index', compact('comandas'));
     }
 
+    public function showCanceladas()
+    {
+        $comandas = Comanda::query()->where('status', 4)->get();
+        return view('comandas.canceladas', compact('comandas'));
+    }
+
     public function create()
     {
         $clientes = Cliente::orderBy('nome')->get();
@@ -39,13 +45,6 @@ class ComandaController extends Controller
 
         //return redirect()->route('comandas')->with('success', 'Comanda criada com sucesso.');
         return redirect('/comandas')->with("msg", "Comanda criada com sucesso.");
-    }
-
-    public function show(string $id)
-    {
-        $comanda = Comanda::findOrFail($id);
-        $comanda->load(['cliente', 'servico']);
-        return view('comandas.show', compact('comanda'));
     }
 
     public function edit(string $id)
