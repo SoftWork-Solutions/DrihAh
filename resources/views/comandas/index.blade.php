@@ -59,7 +59,7 @@
                     <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#detalhesModal-{{ $comanda->id }}">
                         Detalhes
                     </button>
-                    <button type="button" onclick="window.location.href='/comandas/{{ $comanda->id }}/edit'" class="btn btn-outline-primary p-2">Editar</button>
+                    <button type="button" onclick="window.location.href='{{ route('comandas.edit', $comanda->id) }}'" class="btn btn-outline-primary p-2">Editar</button>
 
                     <button type="button"
                         onclick="if (confirm('Tem certeza que deseja excluir essa Comanda?')) { window.location.href='/comandas/{{ $comanda->id }}/delete'; }"
