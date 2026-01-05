@@ -13,11 +13,22 @@ class ClienteController extends Controller
      */
     public function index()
     {
-        //
-        $clientes = Cliente::all();
+        $search = request()->get('search');
+
+        if ($search) {
+            $clientes = Cliente::where([
+                ['nome', 'like', '%' . $search . '%'],
+            ])->orWhere([
+                ['telefone', 'like', '%' . $search . '%']
+            ])->orWhere([
+                ['id', 'like', '%' . $search . '%']
+            ])->get();
+        } else {
+            $clientes = Cliente::all();
+        }
         $comandas = Comanda::all();
 
-        return view('clientes.index', compact('clientes', 'comandas'));
+        return view('clientes.index', compact('clientes', 'comandas', 'search'));
     }
 
     /**

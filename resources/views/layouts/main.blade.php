@@ -33,7 +33,7 @@
     </header>
     <main>
 
-        <div class="container-fluid">
+        <div class="container-fluid w-auto">
             <div class="row">
                 @if (session('msg'))
                 <div class="alert alert-success alert-dismissible fade show" role="alert">
