@@ -29,7 +29,7 @@
     <div class="container py-3">
         <div class="row align-items-center g-2">
 
-            <span class="badge bg-danger p-2 fs-5">Entregues</span>
+            <span class="badge bg-info p-2 fs-5">Entregues</span>
             <div class="col">
                 @php $entregues = $comandas->where('status', 3); @endphp
 
@@ -38,7 +38,7 @@
                     <div class="card border border-black">
                         <div class="card-body">
                             <h5 class="card-title">Não há comanda do tipo</h5>
-                            <span class="badge bg-danger p-2 fs-6">Entregue</span>
+                            <span class="badge bg-info p-2 fs-6">Entregue</span>
                             <p class="card-text">Por enquanto não há comandas entregues.</p>
                         </div>
                     </div>
@@ -51,11 +51,11 @@
                         <div class="card-body">
                             <h5 class="card-title">Comanda id: {{ $comanda->id }}</h5>
                             <h5 class="card-title">Cliente: {{ $comanda->cliente->nome }}</h5>
-                            <span class="badge bg-danger p-2 fs-6">Entregue</span>
+                            <span class="badge bg-info p-2 fs-6">Entregue</span>
                             <p class="card-text">Telefone: {{ $comanda->cliente->telefone }}</p>
                             <p class="card-text">Criação do Pedido: {{ $comanda->created_at->format('d/m/Y') }}</p>
                             <p class="card-text">{{ $comanda->descricao ?? 'não há descrição para essa comanda.' }}</p>
-                            <a href="/comandas?search={{ $comanda->id }}" class="btn btn-danger align-self-end mt-auto">Visualizar comanda id: {{ $comanda->id }}</a>
+                            <a href="/comandas?search={{ $comanda->id }}" class="btn btn-info align-self-end mt-auto">Visualizar comanda id: {{ $comanda->id }}</a>
                         </div>
                     </div>
                     @endforeach

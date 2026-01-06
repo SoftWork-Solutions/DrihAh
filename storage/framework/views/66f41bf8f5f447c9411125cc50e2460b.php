@@ -61,7 +61,7 @@ $user = Auth::user();
                             </h5>
                             <span class="badge bg-warning p-2 fs-6">Pendente</span>
                             <p class="card-text">
-                                Por enquanto não há comandas finalizadas.
+                                Por enquanto não há comandas pendentes.
                             </p>
                             <a href="<?php echo e(route('comandas.create')); ?>" class="btn btn-primary align-self-end mt-auto">Criar Comanda</a>
                         </div>
@@ -128,10 +128,12 @@ $user = Auth::user();
         </div>
     </div>
     <p >
-        Se não encontrou a comanda que busca acima, considere ver se ela não foi cancelada
+        Caso não tenha localizado a comanda desejada acima, verifique se ela já foi entregue ou se foi cancelada.
     </p>
-    <button onclick="window.location.href='<?php echo e(route('comandas.canceladas')); ?>'" class="btn btn-danger mb-3 align-self-end w-auto fs-5">Ver Comandas Canceladas</button>
-    <button onclick="window.location.href='<?php echo e(route('comandas.entregues')); ?>'" class="btn btn-danger mb-3 align-self-end w-auto fs-5">Ver Comandas Entregues</button>
-</div>
+    <div class="d-flex justify-content-between w-50">
+        <button onclick="window.location.href='<?php echo e(route('comandas.entregues')); ?>'" class="btn btn-info mb-3 align-self-start w-auto fs-5">Ver Comandas Entregues</button>
+        <button onclick="window.location.href='<?php echo e(route('comandas.canceladas')); ?>'" class="btn btn-danger mb-3 align-self-end w-auto fs-5">Ver Comandas Canceladas</button>
+
+    </div>
 <?php $__env->stopSection(); ?>
 <?php echo $__env->make('layouts.main', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\DrihAh\resources\views/home.blade.php ENDPATH**/ ?>
