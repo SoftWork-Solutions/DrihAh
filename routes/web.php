@@ -42,6 +42,7 @@ Route::controller(ClienteController::class)->prefix('clientes')->group(function 
 
 Route::controller(ComandaController::class)->prefix('comandas')->group(function () {
     Route::get('/', [ComandaController::class, 'index'])->name('comandas');
+    Route::get('/entregues', [ComandaController::class, 'entregues'])->name('comandas.entregues');
     Route::get('/canceladas', [ComandaController::class, 'canceladas'])->name('comandas.canceladas');
     Route::get('/create', [ComandaController::class, 'create'])->name('comandas.create');
     Route::post('/', [ComandaController::class, 'store'])->name('comandas.store');

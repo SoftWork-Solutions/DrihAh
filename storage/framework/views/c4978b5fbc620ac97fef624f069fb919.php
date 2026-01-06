@@ -1,13 +1,46 @@
+<?php
+$user = Auth::user();
+?>
+
 <nav class="navbar navbar-dark bg-dark" id="navbar">
-    <div class="d-flex justify-content-md-start">
-        <button class="navbar-toggler ms-2 " type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar" aria-controls="offcanvasDarkNavbar" aria-label="Toggle navigation">
+    <div class="d-flex justify-content-md-start container-fluid">
+        <button class="navbar-toggler ms-4 " type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar" aria-controls="offcanvasDarkNavbar" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <a class="navbar-brand ms-2 p-2" href="#">
             <img src="/img/image.png" alt="Logo" width="30" height="30"
                 class="d-inline-block align-text-top">
-                Driah
+            Driah
         </a>
+
+        <div class="ms-auto d-flex flex-row">
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(auth()->guard()->check()): ?>
+            <form action="/logout" method="POST">
+                <?php echo csrf_field(); ?>
+                <a href="/logout" class="nav-link text-white m-2 me-3" onclick="event.preventDefault(); 
+                            this.closest('form').submit();">Sair</a>
+            </form>
+
+            <img class="ms-auto rounded" src="<?php echo e($user->profile_photo_url); ?>" alt="user profile" height="40" width="40">
+            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(auth()->guard()->guest()): ?>
+            <form action="/login" method="GET"
+                <?php echo csrf_field(); ?>
+                <a href="/login" class="nav-link text-white m-2 me-3" onclick="event.preventDefault(); 
+                this.closest('form').submit();">Logar</a>
+            </form>
+
+            <form action="/register" method="GET"
+                <?php echo csrf_field(); ?>
+                <a href="/register" class="nav-link text-white m-2 me-4" onclick="event.preventDefault(); 
+                this.closest('form').submit();">Criar perfil</a>
+            </form>
+
+            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+        </div>
+
+
         <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar" aria-labelledby="offcanvasDarkNavbarLabel">
             <div class="offcanvas-header">
                 <h5 class="offcanvas-title" id="offcanvasDarkNavbarLabel">Viajar por Driah</h5>
@@ -27,24 +60,7 @@
                     <li class="nav-item">
                         <a class="nav-link active" aria-current="page" href="<?php echo e(route('comandas')); ?>">Comandas</a>
                     </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Dropdown
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-dark">
-                            <li><a class="dropdown-item" href="#">Action</a></li>
-                            <li><a class="dropdown-item" href="#">Another action</a></li>
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-                            <li><a class="dropdown-item" href="#">Something else here</a></li>
-                        </ul>
-                    </li>
                 </ul>
-                <form class="d-flex mt-3" role="search">
-                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
-                    <button class="btn btn-success" type="submit">Search</button>
-                </form>
             </div>
         </div>
     </div>

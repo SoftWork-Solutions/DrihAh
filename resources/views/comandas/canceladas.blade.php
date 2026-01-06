@@ -37,7 +37,7 @@
                 <div class="comandas-grid px-2">
                     <div class="card border border-black">
                         <div class="card-body">
-                            <h5 class="card-title">Nenhuma comanda encontrada.</h5>
+                            <h5 class="card-title">Não há comandas do tipo</h5>
                             <span class="badge bg-danger p-2 fs-6">Cancelado</span>
                             <p class="card-text">Por enquanto não há comandas canceladas.</p>
                         </div>
