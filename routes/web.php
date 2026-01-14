@@ -7,7 +7,7 @@ use App\Models\Cliente;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
+Route::get('https://softwork-solutions.github.io/DrihAh/', function () {
     return view('home');
 })->name('home');
 
