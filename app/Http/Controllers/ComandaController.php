@@ -7,13 +7,47 @@ use App\Models\Cliente;
 use App\Models\Servico;
 use Illuminate\Http\Request;
 
+use function Laravel\Prompts\search;
+
 class ComandaController extends Controller
 {
     public function index()
     {
-        $comandas = Comanda::all();
+        $search = request()->get('search');
+
+        if ($search) {
+            $comandas = Comanda::where([
+                ['id', 'like', '%' . $search . '%']
+            ])->orWhereHas('cliente', function ($query) use ($search) {
+                $query->where('nome', 'like', '%' . $search . '%');
+            })->orWhereHas('servico', function ($query) use ($search) {
+                $query->where('nome', 'like', '%' . $search . '%');
+            })
+            ->get();
+        } else {
+            $comandas = Comanda::all();
+        }
         //$comandas = Comanda::with(['cliente', 'servico'])->orderBy('created_at', 'desc')->get();
-        return view('comandas.index', compact('comandas'));
+        return view('comandas.index', compact('comandas', 'search'));
+    }
+
+    public function canceladas()
+    {
+        $search = request()->get('search');
+
+        if ($search) {
+            $comandas = Comanda::where([
+                ['id', 'like', '%' . $search . '%']
+            ])->orWhereHas('cliente', function ($query) use ($search) {
+                $query->where('nome', 'like', '%' . $search . '%');
+            })->orWhereHas('servico', function ($query) use ($search) {
+                $query->where('nome', 'like', '%' . $search . '%');
+            })->get();
+        } else {
+            $comandas = Comanda::query()->where('status', 4)->get();
+        }
+
+        return view('comandas.canceladas', compact('comandas', 'search'));
     }
 
     public function create()
@@ -39,13 +73,6 @@ class ComandaController extends Controller
 
         //return redirect()->route('comandas')->with('success', 'Comanda criada com sucesso.');
         return redirect('/comandas')->with("msg", "Comanda criada com sucesso.");
-    }
-
-    public function show(string $id)
-    {
-        $comanda = Comanda::findOrFail($id);
-        $comanda->load(['cliente', 'servico']);
-        return view('comandas.show', compact('comanda'));
     }
 
     public function edit(string $id)

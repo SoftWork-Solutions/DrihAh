@@ -3,6 +3,17 @@
 @section('title', 'Comandas')
 
 @section('content')
+
+<div id="search-container" class="col-md-12 mb-4 mt-5 pt-5">
+    <form action="/comandas" method="GET">
+        <h1>Busque uma comanda: {{ request()->get('search') }}</h1>
+        <div class="input-group">
+            <input type="text" name="search" id="search" class="form-control" placeholder="Buscar comanda por id, nome do cliente ou serviço..." value="{{ request()->get('search') }}">
+            <button type="submit" class="btn btn-primary">Buscar</button>
+        </div>
+    </form>
+</div>
+
 <div class="container mt-5 pt-5">
     <h1 class="mb-4">@include('layouts.cabecalho', ['titulo' => 'Lista de Comandas', 'rota' => 'home'])</h1>
     <div class="d-flex justify-content-end mb-3">
@@ -24,9 +35,16 @@
             </tr>
         </thead>
         <tbody>
+            
+            @if (count($comandas) == 0)
+            <tr class="">
+                <td colspan="20" class="text-center">Nenhuma comanda encontrada.</td>
+            </tr>
+            @else
+
             @foreach($comandas as $comanda)
             <tr class="align-middle">
-                <th>{{ $comanda->id }}</td>
+                <th id="comandaId{{ $comanda->id }}">{{ $comanda->id }}</td>
                 <td>{{ $comanda->cliente->nome ?? '-' }}</td>
                 <td>{{ $comanda->servico->nome ?? '-' }}</td>
                 <td>{{ $comanda->preco_final ?? '-' }}</td>
@@ -59,10 +77,11 @@
                     <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#detalhesModal-{{ $comanda->id }}">
                         Detalhes
                     </button>
-                    <button type="button" onclick="window.location.href='/comandas/{{ $comanda->id }}/edit'" class="btn btn-outline-primary p-2">Editar</button>
+                    <button type="button" class="btn btn-outline-primary" onclick="window.location.href='/pdf/{{ $comanda->id }}'">Exportar</button>
+                    <button type="button" onclick="window.location.href='{{ route('comandas.edit', $comanda->id) }}'" class="btn btn-outline-primary p-2">Editar</button>
 
                     <button type="button"
-                        onclick="if (confirm('Tem certeza que deseja excluir essa Comanda?')) { window.location.href='/comandas/{{ $comanda->id }}/delete'; }"
+                        onclick="if (confirm('Tem certeza que deseja excluir essa Comanda?')) { window.location.href='/comandas/{{ $comanda->id }}/destroy'; }"
                         class="btn btn-outline-danger p-2">Excluir
                     </button>
                 </td>
@@ -109,7 +128,7 @@
                             @endif
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-secondary me-auto " data-bs-dismiss="modal">Close</button>
                         </div>
                     </div>
                 </div>
@@ -117,6 +136,7 @@
 
 
             @endforeach
+            @endif
         </tbody>
     </table>
 </div>
