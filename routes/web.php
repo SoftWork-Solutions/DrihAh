@@ -3,17 +3,21 @@
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ServicoController;
 use App\Http\Controllers\ComandaController;
+use App\Http\Controllers\InvoicePdf;
 use App\Models\Cliente;
+use App\Models\Comanda;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('home');
+    $comandas = Comanda::all();
+    return view('home', compact('comandas'));
 })->name('home');
 
 Route::get('/dashboard', function () {
     $user = Auth::user();
-    return view('home', compact('user'));
+    $comandas = Comanda::all();
+    return view('home', compact('user', 'comandas'));
 })->name('dashboard');
 
 Route::controller(ServicoController::class)->group(function () {
@@ -39,10 +43,14 @@ Route::controller(ClienteController::class)->prefix('clientes')->group(function 
 
 Route::controller(ComandaController::class)->prefix('comandas')->group(function () {
     Route::get('/', [ComandaController::class, 'index'])->name('comandas');
+    Route::get('/canceladas', [ComandaController::class, 'canceladas'])->name('comandas.canceladas');
     Route::get('/create', [ComandaController::class, 'create'])->name('comandas.create');
     Route::post('/', [ComandaController::class, 'store'])->name('comandas.store');
-    Route::get('/{id}', [ComandaController::class, 'show'])->name('comandas.show');
     Route::get('/{id}/edit', [ComandaController::class, 'edit'])->name('comandas.edit');
     Route::post('/{id}', [ComandaController::class, 'update'])->name('comandas.update');
-    Route::get('/{id}', [ComandaController::class, 'destroy'])->name('comandas.destroy');
+    Route::get('/{id}/destroy', [ComandaController::class, 'destroy'])->name('comandas.destroy');
+});
+
+Route::controller(InvoicePdf::class)->prefix('pdf')->group(function () {
+    Route::get('/{id}', 'generate')->name('invoices.generate');
 });
