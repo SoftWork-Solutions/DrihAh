@@ -15,7 +15,7 @@
     <table class="table table-striped">
         <thead>
             <tr>
-                <th >ID</th>
+                <th>ID</th>
                 <th>Nome</th>
                 <th>Preço</th>
                 <th>Tempo Estimado</th>
@@ -35,12 +35,12 @@
                 <td class="align-middle"><?php echo e($servico->preco); ?></td>
                 <td class="align-middle"><?php echo e($servico->tempo_estimado); ?></td>
                 <td class="align-middle">
-                    <a href="/servicos/<?php echo e($servico->id); ?>/edit" style="text-decoration: none;">
-                        <button type="button" class="btn btn-outline-primary p-2">Editar</button>
-                    </a>
-                    <a href="/servicos/<?php echo e($servico->id); ?>/delete" style="text-decoration: none;">
-                        <button type="button" class="btn btn-outline-danger p-2" onclick="return confirm('Tem certeza que deseja excluir esse serviço?')">Excluir</button>
-                    </a>
+                    <button type="button" onclick="window.location.href='/servicos/<?php echo e($servico->id); ?>/edit'" class="btn btn-outline-primary p-2">Editar</button>
+
+                    <button type="button"
+                        onclick="if (confirm('Tem certeza que deseja excluir esse serviço?')) { window.location.href='/servicos/<?php echo e($servico->id); ?>/delete'; }"
+                        class="btn btn-outline-danger p-2">Excluir
+                    </button>
                 </td>
             </tr>
             <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>

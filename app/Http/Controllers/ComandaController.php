@@ -31,6 +31,25 @@ class ComandaController extends Controller
         return view('comandas.index', compact('comandas', 'search'));
     }
 
+    public function entregues()
+    {
+        $search = request()->get('search');
+
+        if ($search) {
+            $comandas = Comanda::where([
+                ['id', 'like', '%' . $search . '%']
+            ])->orWhereHas('cliente', function ($query) use ($search) {
+                $query->where('nome', 'like', '%' . $search . '%');
+            })->orWhereHas('servico', function ($query) use ($search) {
+                $query->where('nome', 'like', '%' . $search . '%');
+            })->get();
+        } else {
+            $comandas = Comanda::query()->where('status', 3)->get();
+        }
+
+        return view('comandas.entregues', compact('comandas', 'search'));
+    }
+
     public function canceladas()
     {
         $search = request()->get('search');
