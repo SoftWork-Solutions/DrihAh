@@ -13,11 +13,13 @@ $user = Auth::user();
             <p class="m-auto ms-2 fs-5">Driah</p>
         </a>
 
+        @if ( 1 == 5)
+        <!-- LOGIN -->
         <div class="ms-auto d-flex flex-row">
             @auth
             <form action="/logout" method="POST">
                 @csrf
-                <a href="/logout" class="nav-link text-white m-2 me-3 fs-5"  onclick="event.preventDefault(); 
+                <a href="/logout" class="nav-link text-white m-2 me-3 fs-5" onclick="event.preventDefault(); 
                             this.closest('form').submit();">Sair</a>
             </form>
 
@@ -39,7 +41,7 @@ $user = Auth::user();
 
             @endguest
         </div>
-
+        @endif
 
         <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar" aria-labelledby="offcanvasDarkNavbarLabel">
             <div class="offcanvas-header">
@@ -55,7 +57,7 @@ $user = Auth::user();
                         <a class="nav-link active fs-5" aria-current="page" href="{{ route('servicos.index') }}">Serviços</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active fs-5"  aria-current="page" href="{{ route('clientes') }}">Clientes</a>
+                        <a class="nav-link active fs-5" aria-current="page" href="{{ route('clientes') }}">Clientes</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link active fs-5" aria-current="page" href="{{ route('comandas') }}">Comandas</a>
