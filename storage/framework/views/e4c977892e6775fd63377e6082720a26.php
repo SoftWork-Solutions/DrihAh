@@ -35,7 +35,7 @@
             </tr>
         </thead>
         <tbody>
-            
+
             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(count($comandas) == 0): ?>
             <tr class="">
                 <td colspan="20" class="text-center">Nenhuma comanda encontrada.</td>
@@ -80,10 +80,8 @@
                     <button type="button" class="btn btn-outline-primary" onclick="window.location.href='/pdf/<?php echo e($comanda->id); ?>'">Exportar</button>
                     <button type="button" onclick="window.location.href='<?php echo e(route('comandas.edit', $comanda->id)); ?>'" class="btn btn-outline-primary p-2">Editar</button>
 
-                    <button type="button"
-                        onclick="if (confirm('Tem certeza que deseja excluir essa Comanda?')) { window.location.href='/comandas/<?php echo e($comanda->id); ?>/destroy'; }"
-                        class="btn btn-outline-danger p-2">Excluir
-                    </button>
+                  
+
                 </td>
             </tr>
 

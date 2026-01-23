@@ -67,7 +67,7 @@
 
                 <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($entregues->isEmpty()): ?>
                 <div class="comandas-grid px-2">
-                    <div class="card border border-black" >
+                    <div class="card border border-black">
                         <div class="card-body">
                             <h5 class="card-title">Não há comanda do tipo</h5>
                             <span class="badge bg-info p-2 fs-6">Entregue</span>
@@ -79,25 +79,25 @@
 
                 <div id="comandasGrid" class="comandas-grid px-2">
                     <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__currentLoopData = $entregues; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $comanda): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                    <div class="card border border-black h-100" style="width: 18rem; height: auto; min-height: 18rem;">
-                        <div class="card-body">
-                            <h5 class="card-title">Comanda id: <?php echo e($comanda->id); ?></h5>
-                            <h5 class="card-title">Cliente: <?php echo e($comanda->cliente->nome); ?></h5>
-                            <span class="badge bg-info p-2 fs-6">Entregue</span>
-                            <p class="card-text">Telefone: <?php echo e($comanda->cliente->telefone); ?></p>
-                            <p class="card-text">Criação do Pedido: <?php echo e($comanda->created_at->format('d/m/Y')); ?></p>
-                            <p class="card-text"><?php echo e($comanda->descricao ?? 'não há descrição para essa comanda.'); ?></p>
-                            <a href="/comandas?search=<?php echo e($comanda->id); ?>" class="btn btn-info align-self-end mt-auto text-white fs-6">Visualizar comanda <?php echo e($comanda->id); ?></a>
-                        </div>
+                    <div class="card border border-black h-100" style="width: 18rem; height: auto; min-height: 18rem;" >
+                        <div class=" card-body">
+                        <h5 class="card-title">Comanda id: <?php echo e($comanda->id); ?></h5>
+                        <h5 class="card-title">Cliente: <?php echo e($comanda->cliente->nome); ?></h5>
+                        <span class="badge bg-info p-2 fs-6">Entregue</span>
+                        <p class="card-text">Telefone: <?php echo e($comanda->cliente->telefone); ?></p>
+                        <p class="card-text">Criação do Pedido: <?php echo e($comanda->created_at->format('d/m/Y')); ?></p>
+                        <p class="card-text"><?php echo e($comanda->descricao ?? 'Não há descrição para essa comanda.'); ?></p>
+                        <a href="/comandas?search=<?php echo e($comanda->id); ?>" class="btn btn-info align-self-end mt-auto text-white">Visualizar comanda <?php echo e($comanda->id); ?></a>
                     </div>
-                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                 </div>
-
-                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
             </div>
 
+            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
         </div>
+
     </div>
+</div>
 </div>
 <?php $__env->stopSection(); ?>
 <?php echo $__env->make('layouts.main', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH K:\Programming\DrihAh\resources\views/comandas/entregues.blade.php ENDPATH**/ ?>

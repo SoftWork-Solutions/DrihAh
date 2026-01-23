@@ -7,15 +7,15 @@ $user = Auth::user();
         <button class="navbar-toggler ms-4 " type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar" aria-controls="offcanvasDarkNavbar" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
-        <a class="navbar-brand ms-2 p-2 d-flex flex-row" href="#">
+        <a class="navbar-brand ms-2 p-2 d-flex flex-row" href="/">
             <img src="/img/logo.png" alt="Logo" width="50" height="50"
                 class="d-inline-block align-text-top">
             <p class="m-auto ms-2 fs-5">Driah</p>
         </a>
 
-        @if ( 1 == 5)
+ 
         <!-- LOGIN -->
-        <div class="ms-auto d-flex flex-row">
+{{--       <div class="ms-auto d-flex flex-row">
             @auth
             <form action="/logout" method="POST">
                 @csrf
@@ -40,8 +40,8 @@ $user = Auth::user();
             </form>
 
             @endguest
-        </div>
-        @endif
+        </div> --}}
+   
 
         <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar" aria-labelledby="offcanvasDarkNavbarLabel">
             <div class="offcanvas-header">

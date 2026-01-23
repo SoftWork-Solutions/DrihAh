@@ -4,13 +4,45 @@
 @section('content')
 
 <style>
-    .comandas-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 1rem; }
-    @media (min-width: 576px) { .comandas-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 768px) { .comandas-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (min-width: 992px) { .comandas-grid { grid-template-columns: repeat(4, 1fr); } }
-    @media (min-width: 1200px) { .comandas-grid { grid-template-columns: repeat(5, 1fr); } }
-    .comandas-grid .card { display: flex; flex-direction: column; }
-    .comandas-grid .card .card-body { display: flex; flex-direction: column; }
+    .comandas-grid {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 1rem;
+    }
+
+    @media (min-width: 576px) {
+        .comandas-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (min-width: 768px) {
+        .comandas-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media (min-width: 992px) {
+        .comandas-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+
+    @media (min-width: 1200px) {
+        .comandas-grid {
+            grid-template-columns: repeat(5, 1fr);
+        }
+    }
+
+    .comandas-grid .card {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .comandas-grid .card .card-body {
+        display: flex;
+        flex-direction: column;
+    }
 </style>
 
 <div id="search-container" class="col-md-12 mb-4 mt-5 pt-5">
@@ -47,24 +79,24 @@
 
                 <div id="comandasGrid" class="comandas-grid px-2">
                     @foreach ($entregues as $comanda)
-                    <div class="card border border-black h-100">
-                        <div class="card-body">
-                            <h5 class="card-title">Comanda id: {{ $comanda->id }}</h5>
-                            <h5 class="card-title">Cliente: {{ $comanda->cliente->nome }}</h5>
-                            <span class="badge bg-info p-2 fs-6">Entregue</span>
-                            <p class="card-text">Telefone: {{ $comanda->cliente->telefone }}</p>
-                            <p class="card-text">Criação do Pedido: {{ $comanda->created_at->format('d/m/Y') }}</p>
-                            <p class="card-text">{{ $comanda->descricao ?? 'não há descrição para essa comanda.' }}</p>
-                            <a href="/comandas?search={{ $comanda->id }}" class="btn btn-info align-self-end mt-auto">Visualizar comanda id: {{ $comanda->id }}</a>
-                        </div>
+                    <div class="card border border-black h-100" style="width: 18rem; height: auto; min-height: 18rem;" >
+                        <div class=" card-body">
+                        <h5 class="card-title">Comanda id: {{ $comanda->id }}</h5>
+                        <h5 class="card-title">Cliente: {{ $comanda->cliente->nome }}</h5>
+                        <span class="badge bg-info p-2 fs-6">Entregue</span>
+                        <p class="card-text">Telefone: {{ $comanda->cliente->telefone }}</p>
+                        <p class="card-text">Criação do Pedido: {{ $comanda->created_at->format('d/m/Y') }}</p>
+                        <p class="card-text">{{ $comanda->descricao ?? 'Não há descrição para essa comanda.' }}</p>
+                        <a href="/comandas?search={{ $comanda->id }}" class="btn btn-info align-self-end mt-auto text-white">Visualizar comanda {{ $comanda->id }}</a>
                     </div>
-                    @endforeach
                 </div>
-
-                @endif
+                @endforeach
             </div>
 
+            @endif
         </div>
+
     </div>
+</div>
 </div>
 @endsection

@@ -47,15 +47,15 @@
 
                 <div id="comandasGrid" class="comandas-grid px-2">
                     @foreach ($canceladas as $comanda)
-                    <div class="card border border-black h-100">
+                    <div class="card border border-black h-100" style="width: 18rem; height: auto; min-height: 18rem;">
                         <div class="card-body">
                             <h5 class="card-title">Comanda id: {{ $comanda->id }}</h5>
                             <h5 class="card-title">Cliente: {{ $comanda->cliente->nome }}</h5>
                             <span class="badge bg-danger p-2 fs-6">Cancelado</span>
                             <p class="card-text">Telefone: {{ $comanda->cliente->telefone }}</p>
                             <p class="card-text">Criação do Pedido: {{ $comanda->created_at->format('d/m/Y') }}</p>
-                            <p class="card-text">{{ $comanda->descricao ?? 'não há descrição para essa comanda.' }}</p>
-                            <a href="/comandas?search={{ $comanda->id }}" class="btn btn-danger align-self-end mt-auto">Visualizar comanda id: {{ $comanda->id }}</a>
+                            <p class="card-text">{{ $comanda->descricao ?? 'Não há descrição para essa comanda.' }}</p>
+                            <a href="/comandas?search={{ $comanda->id }}" class="btn btn-danger align-self-end mt-auto">Visualizar comanda {{ $comanda->id }}</a>
                         </div>
                     </div>
                     @endforeach
