@@ -9,6 +9,7 @@ use App\Models\Comanda;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
+Route::group(['middleware' => ['auth']], function () {
 Route::get('/', function () {
     $comandas = Comanda::all();
     return view('home', compact('comandas'));
@@ -54,4 +55,6 @@ Route::controller(ComandaController::class)->prefix('comandas')->group(function 
 
 Route::controller(InvoicePdf::class)->prefix('pdf')->group(function () {
     Route::get('/{id}', 'generate')->name('invoices.generate');
+});
+
 });

@@ -15,7 +15,28 @@ $user = Auth::user();
 
  
         <!-- LOGIN -->
+       <div class="ms-auto d-flex flex-row">
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(auth()->guard()->check()): ?>
+            <form action="/logout" method="POST">
+                <?php echo csrf_field(); ?>
+                <a href="/logout" class="nav-link text-white m-2 me-3 fs-5" onclick="event.preventDefault(); 
+                            this.closest('form').submit();">Sair</a>
+            </form>
 
+            <img class="ms-auto rounded" src="<?php echo e($user->profile_photo_url); ?>" alt="user profile" height="50" width="50">
+            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(auth()->guard()->guest()): ?>
+            <form action="/login" method="GET"
+                <?php echo csrf_field(); ?>
+                <a href="/login" class="nav-link text-white m-2 me-3 fs-5" onclick="event.preventDefault(); 
+                this.closest('form').submit();">Logar</a>
+            </form>
+
+           
+
+            <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+        </div>
    
 
         <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar" aria-labelledby="offcanvasDarkNavbarLabel">

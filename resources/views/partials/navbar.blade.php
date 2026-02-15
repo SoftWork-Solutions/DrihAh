@@ -15,7 +15,7 @@ $user = Auth::user();
 
  
         <!-- LOGIN -->
-{{--       <div class="ms-auto d-flex flex-row">
+       <div class="ms-auto d-flex flex-row">
             @auth
             <form action="/logout" method="POST">
                 @csrf
@@ -33,14 +33,14 @@ $user = Auth::user();
                 this.closest('form').submit();">Logar</a>
             </form>
 
-            <form action="/register" method="GET"
+           {{-- <form action="/register" method="GET"
                 @csrf
                 <a href="/register" class="nav-link text-white m-2 me-4 fs-5" onclick="event.preventDefault(); 
                 this.closest('form').submit();">Criar perfil</a>
-            </form>
+            </form> --}}
 
             @endguest
-        </div> --}}
+        </div>
    
 
         <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar" aria-labelledby="offcanvasDarkNavbarLabel">
