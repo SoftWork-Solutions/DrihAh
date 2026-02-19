@@ -53,7 +53,7 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
             <label for="descricao" class="form-label">Descrição</label>
             <textarea class="form-control" id="descricao" name="descricao" rows="3" placeholder="Descreva um pouco sobre o serviço (opional)"></textarea>
         </div>
-        <button type="submit" class="btn btn-primary">Criar</button>
+        <button type="submit" class="btn btn-primary">Salvar</button>
         <button type="reset" onclick="window.location.href='/servicos'" class="btn btn-danger">Cancelar</button>
 
     </form>
@@ -82,6 +82,7 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
         const number = Number(digits) / 100;
         e.target.value = fmt.format(number);
     });
+
 </script>
 
 <?php $__env->stopSection(); ?>

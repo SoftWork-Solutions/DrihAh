@@ -62,7 +62,9 @@
                 <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 
                 <h2 class="mb-4"><?php echo $__env->yieldContent('cabecalho'); ?></h2>
-                <?php echo $__env->yieldContent('content'); ?>
+                <div class="mb-5">
+                    <?php echo $__env->yieldContent('content'); ?>
+                </div>
             </div>
         </div>
     </main>

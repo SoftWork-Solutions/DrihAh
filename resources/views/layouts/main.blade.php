@@ -60,7 +60,9 @@
                 @endif
 
                 <h2 class="mb-4">@yield('cabecalho')</h2>
-                @yield('content')
+                <div class="mb-5">
+                    @yield('content')
+                </div>
             </div>
         </div>
     </main>

@@ -37,7 +37,7 @@
                 <div class="comandas-grid px-2">
                     <div class="card border border-black">
                         <div class="card-body">
-                            <h5 class="card-title">Nenhuma comanda encontrada.</h5>
+                            <h5 class="card-title">Não há comandas do tipo</h5>
                             <span class="badge bg-danger p-2 fs-6">Cancelado</span>
                             <p class="card-text">Por enquanto não há comandas canceladas.</p>
                         </div>
@@ -47,15 +47,15 @@
 
                 <div id="comandasGrid" class="comandas-grid px-2">
                     <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__currentLoopData = $canceladas; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $comanda): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                    <div class="card border border-black h-100">
+                    <div class="card border border-black h-100" style="width: 18rem; height: auto; min-height: 18rem;">
                         <div class="card-body">
                             <h5 class="card-title">Comanda id: <?php echo e($comanda->id); ?></h5>
                             <h5 class="card-title">Cliente: <?php echo e($comanda->cliente->nome); ?></h5>
                             <span class="badge bg-danger p-2 fs-6">Cancelado</span>
                             <p class="card-text">Telefone: <?php echo e($comanda->cliente->telefone); ?></p>
                             <p class="card-text">Criação do Pedido: <?php echo e($comanda->created_at->format('d/m/Y')); ?></p>
-                            <p class="card-text"><?php echo e($comanda->descricao ?? 'não há descrição para essa comanda.'); ?></p>
-                            <a href="/comandas?search=<?php echo e($comanda->id); ?>" class="btn btn-danger align-self-end mt-auto">Visualizar comanda id: <?php echo e($comanda->id); ?></a>
+                            <p class="card-text"><?php echo e($comanda->descricao ?? 'Não há descrição para essa comanda.'); ?></p>
+                            <a href="/comandas?search=<?php echo e($comanda->id); ?>" class="btn btn-danger align-self-end mt-auto">Visualizar comanda <?php echo e($comanda->id); ?></a>
                         </div>
                     </div>
                     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>

@@ -9,6 +9,7 @@ use App\Models\Comanda;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
+Route::group(['middleware' => ['auth']], function () {
 Route::get('/', function () {
     $comandas = Comanda::all();
     return view('home', compact('comandas'));
@@ -43,6 +44,7 @@ Route::controller(ClienteController::class)->prefix('clientes')->group(function 
 
 Route::controller(ComandaController::class)->prefix('comandas')->group(function () {
     Route::get('/', [ComandaController::class, 'index'])->name('comandas');
+    Route::get('/entregues', [ComandaController::class, 'entregues'])->name('comandas.entregues');
     Route::get('/canceladas', [ComandaController::class, 'canceladas'])->name('comandas.canceladas');
     Route::get('/create', [ComandaController::class, 'create'])->name('comandas.create');
     Route::post('/', [ComandaController::class, 'store'])->name('comandas.store');
@@ -53,4 +55,6 @@ Route::controller(ComandaController::class)->prefix('comandas')->group(function 
 
 Route::controller(InvoicePdf::class)->prefix('pdf')->group(function () {
     Route::get('/{id}', 'generate')->name('invoices.generate');
+});
+
 });

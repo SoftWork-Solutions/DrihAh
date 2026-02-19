@@ -7,17 +7,19 @@ $user = Auth::user();
         <button class="navbar-toggler ms-4 " type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar" aria-controls="offcanvasDarkNavbar" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
-        <a class="navbar-brand ms-2 p-2 d-flex flex-row" href="#">
+        <a class="navbar-brand ms-2 p-2 d-flex flex-row" href="/">
             <img src="/img/logo.png" alt="Logo" width="50" height="50"
                 class="d-inline-block align-text-top">
             <p class="m-auto ms-2 fs-5">Driah</p>
         </a>
 
-        <div class="ms-auto d-flex flex-row">
+ 
+        <!-- LOGIN -->
+       <div class="ms-auto d-flex flex-row">
             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(auth()->guard()->check()): ?>
             <form action="/logout" method="POST">
                 <?php echo csrf_field(); ?>
-                <a href="/logout" class="nav-link text-white m-2 me-3 fs-5"  onclick="event.preventDefault(); 
+                <a href="/logout" class="nav-link text-white m-2 me-3 fs-5" onclick="event.preventDefault(); 
                             this.closest('form').submit();">Sair</a>
             </form>
 
@@ -31,15 +33,11 @@ $user = Auth::user();
                 this.closest('form').submit();">Logar</a>
             </form>
 
-            <form action="/register" method="GET"
-                <?php echo csrf_field(); ?>
-                <a href="/register" class="nav-link text-white m-2 me-4 fs-5" onclick="event.preventDefault(); 
-                this.closest('form').submit();">Criar perfil</a>
-            </form>
+           
 
             <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
         </div>
-
+   
 
         <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar" aria-labelledby="offcanvasDarkNavbarLabel">
             <div class="offcanvas-header">
@@ -55,7 +53,7 @@ $user = Auth::user();
                         <a class="nav-link active fs-5" aria-current="page" href="<?php echo e(route('servicos.index')); ?>">Serviços</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active fs-5"  aria-current="page" href="<?php echo e(route('clientes')); ?>">Clientes</a>
+                        <a class="nav-link active fs-5" aria-current="page" href="<?php echo e(route('clientes')); ?>">Clientes</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link active fs-5" aria-current="page" href="<?php echo e(route('comandas')); ?>">Comandas</a>
