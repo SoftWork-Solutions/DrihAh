@@ -54,7 +54,7 @@
                         Exibir Pedidos
                     </button>
 
-                    <button type="button" onclick="window.location.href='/clientes/{{ $cliente->id }}/edit'" class="btn btn-outline-primary p-2">Editar</button>
+                    <a href="/clientes/{{ $cliente->id }}/edit" class="btn btn-outline-primary p-2">Editar</a>
 
                     <button type="button"
                         onclick="if (confirm('Tem certeza que deseja excluir esse cliente?')) { window.location.href='/clientes/{{ $cliente->id }}/delete'; }"
@@ -108,6 +108,10 @@
                         </p>
                         <p class="fw-bold">Observações: </p>
                         <textarea name="obs" id="obs" style="width: 100%; resize: none;" rows="5" class="text-center" readonly placeholder="--">{{ $comanda->descricao }}</textarea>
+                        <div class="d-flex justify-content-end">
+                            <a href="comandas?search={{ $comanda->id }}" class="btn btn-primary align-self-end mt-auto">Visualizar comanda id: {{ $comanda->id }}</a>
+
+                        </div>
                     </div>
                     @endif
 

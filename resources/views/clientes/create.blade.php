@@ -40,7 +40,7 @@
         </div>
 
         <button type="submit" class="btn btn-primary">Salvar</button>
-        <button type="reset" onclick="window.location.href='/clientes'" class="btn btn-danger">Cancelar</button>
+        <a href="/clientes" class="btn btn-danger">Cancelar</a>
 
     </form>
 </div>

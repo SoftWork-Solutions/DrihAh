@@ -1,23 +1,23 @@
 @extends('layouts.main')
 
-@section('title', 'Comandas')
+@section('title', 'Ordens de Serviço')
 
 @section('content')
 
 <div id="search-container" class="col-md-12 mb-4 mt-5 pt-5">
     <form action="/comandas" method="GET">
-        <h1>Busque uma comanda: {{ request()->get('search') }}</h1>
+        <h1>Busque uma ordem de serviço: {{ request()->get('search') }}</h1>
         <div class="input-group">
-            <input type="text" name="search" id="search" class="form-control" placeholder="Buscar comanda por id, nome do cliente ou serviço..." value="{{ request()->get('search') }}">
+            <input type="text" name="search" id="search" class="form-control" placeholder="Buscar ordem de serviço por id, nome do cliente ou serviço..." value="{{ request()->get('search') }}">
             <button type="submit" class="btn btn-primary">Buscar</button>
         </div>
     </form>
 </div>
 
 <div class="container mt-5 pt-5">
-    <h1 class="mb-4">@include('layouts.cabecalho', ['titulo' => 'Lista de Comandas', 'rota' => 'home'])</h1>
+    <h1 class="mb-4">@include('layouts.cabecalho', ['titulo' => 'Lista de Ordens de Serviço', 'rota' => 'home'])</h1>
     <div class="d-flex justify-content-end mb-3">
-        <a href="{{ route('comandas.create') }}" class="btn btn-primary">Criar Comanda</a>
+        <a href="{{ route('comandas.create') }}" class="btn btn-primary">Criar Ordem de Serviço</a>
     </div>
 
     <table class="table table-striped table-hover">
@@ -38,13 +38,13 @@
 
             @if (count($comandas) == 0)
             <tr class="">
-                <td colspan="20" class="text-center">Nenhuma comanda encontrada.</td>
+                <td colspan="20" class="text-center">Nenhuma ordem de serviço encontrada.</td>
             </tr>
             @else
 
             @foreach($comandas as $comanda)
             <tr class="align-middle">
-                <th id="comandaId{{ $comanda->id }}">{{ $comanda->id }}</td>
+                <th id="comandaId{{ $comanda->id }}">{{ $comanda->id }}</th>
                 <td>{{ $comanda->cliente->nome ?? '-' }}</td>
                 <td>{{ $comanda->servico->nome ?? '-' }}</td>
                 <td>{{ $comanda->preco_final ?? '-' }}</td>
@@ -77,8 +77,8 @@
                     <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#detalhesModal-{{ $comanda->id }}">
                         Detalhes
                     </button>
-                    <button type="button" class="btn btn-outline-primary" onclick="window.location.href='/pdf/{{ $comanda->id }}'">Exportar</button>
-                    <button type="button" onclick="window.location.href='{{ route('comandas.edit', $comanda->id) }}'" class="btn btn-outline-primary p-2">Editar</button>
+                    <a href="/pdf/{{ $comanda->id }}" class="btn btn-outline-primary">Exportar</a>
+                    <a href="{{ route('comandas.edit', $comanda->id) }}" class="btn btn-outline-primary p-2">Editar</a>
 
                   {{-- <button type="button"
                         onclick="if (confirm('Tem certeza que deseja excluir essa Comanda?')) { window.location.href='/comandas/{{ $comanda->id }}/destroy'; }"
@@ -93,12 +93,12 @@
                 <div class="modal-dialog modal-dialog-centered">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h1 class="modal-title fs-5" id="detalhesModalLabel">Descrição da Comanda: #{{ $comanda->id }}</h1>
+                            <h1 class="modal-title fs-5" id="detalhesModalLabel">Descrição da Ordem de Serviço: #{{ $comanda->id }}</h1>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
                             <div class="p-3 mb-3 bg-info bg-opacity-10 border border-info rounded">
-                                <p class="fw-bold">Comanda #Id {{ $comanda->id }} || Serviço prestado: {{ $comanda->servico->nome }}</p>
+                                <p class="fw-bold">Ordem de Serviço #Id {{ $comanda->id }} || Serviço prestado: {{ $comanda->servico->nome }}</p>
                                 <p class="fw-bold">Id do CLiente: {{ $comanda->cliente->id }} || Telefone do Cliente: {{ $comanda->cliente->telefone }}</p>
                                 <p class="fw-bold">Nome do Cliente: {{ $comanda->cliente->nome }}</p>
                                 <p class="fw-bold">Preço Final: {{ $comanda->preco_final }} || Sinal pago: {{ $comanda->sinal }}</p>
@@ -118,7 +118,7 @@
                 <div class="modal-dialog modal-dialog-centered">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h1 class="modal-title fs-5" id="descricaoModalLabel">Descrição da Comanda: #{{ $comanda->id }}</h1>
+                            <h1 class="modal-title fs-5" id="descricaoModalLabel">Descrição da ordem de serviço: #{{ $comanda->id }}</h1>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">

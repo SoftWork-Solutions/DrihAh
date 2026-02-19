@@ -35,7 +35,7 @@
                 <td class="align-middle">{{ $servico->preco }}</td>
                 <td class="align-middle">{{ $servico->tempo_estimado }}</td>
                 <td class="align-middle">
-                    <button type="button" onclick="window.location.href='/servicos/{{ $servico->id }}/edit'" class="btn btn-outline-primary p-2">Editar</button>
+                    <a href="/servicos/{{ $servico->id }}/edit" class="btn btn-outline-primary p-2">Editar</a>
 
                     <button type="button"
                         onclick="if (confirm('Tem certeza que deseja excluir esse serviço?')) { window.location.href='/servicos/{{ $servico->id }}/delete'; }"

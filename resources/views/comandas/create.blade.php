@@ -1,11 +1,11 @@
 @extends('layouts.main')
 
-@section('title', 'Criar Comanda')
+@section('title', 'Criar Ordem de Serviço')
 
 @section('content')
 @include('layouts.erros')
 <div class="container mt-5 pt-5">
-    <h1 class="mb-4">@include('layouts.cabecalho', ['titulo' => 'Criar Comanda', 'rota' => 'comandas'])</h1>
+    <h1 class="mb-4">@include('layouts.cabecalho', ['titulo' => 'Criar Ordem de Serviço', 'rota' => 'comandas'])</h1>
 
     <form action="{{ route('comandas.store') }}" method="POST">
         @csrf
@@ -86,7 +86,7 @@
         </div>
 
         <button class="btn btn-primary">Salvar</button>
-        <button type="reset" onclick="window.location.href='/comandas'" class="btn btn-danger">Cancelar</button>
+        <a href="/comandas" class="btn btn-danger">Cancelar</a>
 
     </form>
 </div>

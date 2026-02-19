@@ -124,8 +124,8 @@ $user = Auth::user();
         Caso não tenha localizado a comanda desejada acima, verifique se ela já foi entregue ou se foi cancelada.
     </p>
     <div class="d-flex justify-content-between w-50">
-        <button onclick="window.location.href='{{ route('comandas.entregues') }}'" class="btn btn-info mb-3 align-self-start w-auto fs-5 text-white">Ver Comandas Entregues</button>
-        <button onclick="window.location.href='{{ route('comandas.canceladas') }}'" class="btn btn-danger mb-3 align-self-end w-auto fs-5">Ver Comandas Canceladas</button>
+        <a href="{{ route('comandas.entregues') }}" class="btn btn-info mb-3 align-self-start w-auto fs-5 text-white">Ver Comandas Entregues</a>
+        <a href="{{ route('comandas.canceladas') }}" class="btn btn-danger mb-3 align-self-end w-auto fs-5">Ver Comandas Canceladas</a>
 
     </div>
 @endsection

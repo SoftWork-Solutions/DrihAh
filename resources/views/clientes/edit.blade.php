@@ -32,7 +32,7 @@
             <textarea class="form-control" id="descricao" name="descricao" rows="3" placeholder="Descreva um pouco sobre o Cliente (opional)">{{ $cliente->descricao }}</textarea>
         </div>
         <button type="submit" class="btn btn-primary">Atualizar</button>
-        <button type="reset" onclick="window.location.href='/clientes'" class="btn btn-danger">Cancelar</button>
+        <a href="/clientes" class="btn btn-danger">Cancelar</a>
     </form>
 </div>
 

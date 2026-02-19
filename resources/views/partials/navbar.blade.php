@@ -60,7 +60,7 @@ $user = Auth::user();
                         <a class="nav-link active fs-5" aria-current="page" href="{{ route('clientes') }}">Clientes</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active fs-5" aria-current="page" href="{{ route('comandas') }}">Comandas</a>
+                        <a class="nav-link active fs-5" aria-current="page" href="{{ route('comandas') }}">Ordens de Serviço</a>
                     </li>
                 </ul>
             </div>
