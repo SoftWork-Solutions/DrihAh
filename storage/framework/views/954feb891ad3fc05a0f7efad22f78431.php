@@ -160,7 +160,17 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
 </div>
 
 
-<script id="servicos-catalogo-json" type="application/json"><?php echo json_encode($servicos->map(fn($servico) => ['id' => $servico->id, 'nome' => $servico->nome, 'preco' => 'R$ ' . number_format((float) $servico->preco) ?></script>
+<?php
+    $servicosCatalogoJson = $servicos->map(function ($servico) {
+        return [
+            'id' => $servico->id,
+            'nome' => $servico->nome,
+            'preco' => 'R$ ' . number_format((float) $servico->preco, 2, ',', '.'),
+        ];
+    })->values();
+?>
+
+<script id="servicos-catalogo-json" type="application/json"><?php echo json_encode($servicosCatalogoJson, 15, 512) ?></script>
 <script id="itens-iniciais-json" type="application/json"><?php echo json_encode($itensParaFormulario ?? [], 15, 512) ?></script>
 <script>
     const servicosCatalogo = JSON.parse(document.getElementById('servicos-catalogo-json').textContent);

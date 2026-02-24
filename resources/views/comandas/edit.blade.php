@@ -104,7 +104,17 @@
 </div>
 
 
-<script id="servicos-catalogo-json" type="application/json">@json($servicos->map(fn($servico) => ['id' => $servico->id, 'nome' => $servico->nome, 'preco' => 'R$ ' . number_format((float) $servico->preco, 2, ',', '.')])->values())</script>
+@php
+    $servicosCatalogoJson = $servicos->map(function ($servico) {
+        return [
+            'id' => $servico->id,
+            'nome' => $servico->nome,
+            'preco' => 'R$ ' . number_format((float) $servico->preco, 2, ',', '.'),
+        ];
+    })->values();
+@endphp
+
+<script id="servicos-catalogo-json" type="application/json">@json($servicosCatalogoJson)</script>
 <script id="itens-iniciais-json" type="application/json">@json($itensParaFormulario ?? [])</script>
 <script>
     const servicosCatalogo = JSON.parse(document.getElementById('servicos-catalogo-json').textContent);
