@@ -1,6 +1,6 @@
 DOCUMENTAÇÃO TÉCNICA DETALHADA DA BRANCH
 Branch: feature/multiplos-servicos-os
-Data de geração: 20/02/2026
+Data de geração: 24/02/2026
 Status de commits na branch: sem commits (apenas alterações locais)
 
 ====================================================================
@@ -354,29 +354,32 @@ Porquê: refletir corretamente OS multi-serviço na visualização operacional.
 
 4.13) resources/views/pdf/invoice.blade.php
 Ranges alterados detectados:
-- ajuste de fundo para área de anotação (`#anotacao`) em vez do `body`
-- CSS de linhas de serviço adicionada/ajustada
-- bloco Observações removido
-- quantidade de linhas de anotação ajustada de 18 para 16
-- inclusão de aviso final fixo de retirada/doação
+- reestruturação para duas vias da OS na mesma página (lado a lado)
+- ajuste de altura útil da OS para reduzir espaço em branco inferior
+- correção de quebra de página indevida ao imprimir OS com múltiplos serviços
+- atualização do limite de linhas de anotação para equilíbrio do layout
 Mudança linha a linha:
-- `body` mantém tipografia/layout base sem fundo.
-- `#anotacao` passa a receber `background-image`, `background-size: 780px` e posicionamento de fundo.
-- .service-row/.service-name/.service-price: layout para itemização legível.
-- remove #line6 e bloco de observações para abrir espaço no template.
-- cria bloco @php com:
+- bloco `@page` ajustado para margem menor, aproveitando melhor área do A4 em paisagem.
+- criação de container `.sheet` e colunas `.copy-column` para renderizar duas vias idênticas.
+- substituição de estratégia com tabela/inline-block por colunas com `float: left` e largura segura para o DomPDF.
+- manutenção da estrutura visual da via (`topo`, campos da comanda, itens, aviso final e `base`) em cada coluna.
+- área `.anotacao` elevada para aumentar a altura visual da OS e reduzir faixa em branco no rodapé.
+- bloco de itens com `@php` atualizado para:
   - $itens
-  - $limiteLinhas = 16
+  - $limiteLinhas = 24
   - $itensNasLinhas
   - $linhasRestantes
-- renderiza cada item com:
-  - nome + quantidade + unitário
-  - total da linha
-- completa com linhas vazias até 16.
-- adiciona linha final fixa: “Mercadorias não retiradas em até 30 dias serão encaminhadas para doação”.
-Porquê: manter o padrão visual do formulário físico, preservar espaço para anotação e incluir orientação operacional no rodapé da área de itens.
+- inclusão de `clear: both` ao final do container para estabilizar fechamento do fluxo das colunas.
+Porquê: viabilizar impressão de duas vias no mesmo PDF, evitar páginas em branco quando há múltiplos serviços e manter aproveitamento vertical melhor da folha.
 
-4.14) resources/views/clientes/create.blade.php
+4.14) app/Http/Controllers/InvoicePdf.php (complemento de layout de impressão)
+Ranges alterados detectados:
+- configuração explícita de papel e orientação no render do PDF
+Mudança linha a linha:
+- `loadView(...)->setPaper('a4', 'landscape')`.
+Porquê: garantir que o template de duas vias seja gerado em formato horizontal de forma consistente.
+
+4.15) resources/views/clientes/create.blade.php
 Ranges alterados detectados:
 - correção de typo em pattern (attern -> pattern)
 - script de máscara refatorado com função formatarTelefone
@@ -386,7 +389,7 @@ Mudança linha a linha:
 - mantém apenas máscara visual no input.
 Porquê: padronização e confiabilidade da validação no cliente.
 
-4.15) resources/views/clientes/edit.blade.php
+4.16) resources/views/clientes/edit.blade.php
 Ranges alterados detectados:
 - script de máscara refatorado
 - formatação inicial do valor carregado (tel.value = formatarTelefone(tel.value))
@@ -396,7 +399,7 @@ Mudança linha a linha:
 - formata o telefone já existente ao abrir tela.
 Porquê: banco agora guarda dígitos puros; tela precisa apresentar formato amigável.
 
-4.16) resources/views/clientes/index.blade.php
+4.17) resources/views/clientes/index.blade.php
 Ranges alterados detectados:
 - bloco @php com função formatarTelefone
 - placeholder de busca atualizado para telefone
@@ -408,14 +411,14 @@ Mudança linha a linha:
 - aplica no campo telefone dentro do modal.
 Porquê: consistência visual do telefone em toda a index sem alterar persistência.
 
-4.17) resources/views/layouts/main.blade.php
+4.18) resources/views/layouts/main.blade.php
 Ranges alterados detectados:
 - bloco de flash warning adicionado
 Mudança linha a linha:
 - adiciona `@if (session('warning'))` com `alert alert-warning` e botão de fechamento.
 Porquê: permitir feedback contextual sem tratar como erro de validação/bloqueio.
 
-4.18) app/Http/Controllers/ComandaController.php (complemento: regra de flash)
+4.19) app/Http/Controllers/ComandaController.php (complemento: regra de flash)
 Ranges alterados detectados:
 - store: cálculo de flag `sinal abaixo de 50%` e envio de `session('warning')`
 - update: mesma lógica de store
@@ -475,6 +478,10 @@ Próximos passos recomendados:
 [OK] index indicando múltiplos serviços
 [OK] detalhes mostrando lista de serviços e quantidade
 [OK] PDF com quantidade + unitário + total por item
+[OK] PDF em A4 paisagem (landscape)
+[OK] PDF com 2 vias idênticas na mesma folha
+[OK] correção de páginas em branco com múltiplos serviços na impressão
+[OK] ajuste de altura da OS para reduzir espaço em branco inferior
 [OK] salvar nomes em Title Case
 [OK] busca sem acento
 [OK] telefone salvo sem máscara no banco
