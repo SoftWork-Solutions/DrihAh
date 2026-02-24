@@ -39,7 +39,8 @@ class InvoicePdf extends Controller
 
         $filename = 'comanda' . $id . 'cliente' . $comanda->cliente->nome . 'criado' . $comanda->created_at->format('dmY') . '.pdf';
         // Exemplo: buscar a comanda com ID 1
-        $pdf = Pdf::loadView('pdf.invoice', compact('comanda', 'itensPdf'));
+        $pdf = Pdf::loadView('pdf.invoice', compact('comanda', 'itensPdf'))
+            ->setPaper('a4', 'landscape');
         return $pdf->stream($filename);
         // return $pdf->download('invoice.pdf') ;
 
