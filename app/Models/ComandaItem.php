@@ -20,6 +20,12 @@ class ComandaItem extends Model
         'ordem',
     ];
 
+    protected $casts = [
+        'valor' => 'decimal:2',
+        'quantidade' => 'integer',
+        'ordem' => 'integer',
+    ];
+
     public function comanda()
     {
         return $this->belongsTo(Comanda::class);

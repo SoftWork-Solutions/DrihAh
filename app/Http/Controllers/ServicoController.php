@@ -12,9 +12,25 @@ class ServicoController extends Controller
      */
     public function index()
     {
-        //
-        $servicos = Servico::all();
-        return view('servicos.index', compact('servicos'));
+        $sort = request('sort', 'id');
+        $direction = request('direction', 'desc');
+
+        $allowedSorts = ['id', 'nome', 'preco', 'tempo_estimado', 'created_at'];
+
+        if (!in_array($sort, $allowedSorts, true)) {
+            $sort = 'id';
+        }
+
+        if (!in_array($direction, ['asc', 'desc'], true)) {
+            $direction = 'desc';
+        }
+
+        $servicos = Servico::query()
+            ->orderBy($sort, $direction)
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('servicos.index', compact('servicos', 'sort', 'direction'));
     }
 
     /**
@@ -30,9 +46,13 @@ class ServicoController extends Controller
      */
     public function store(Request $request)
     {
+        $request->merge([
+            'preco' => $this->normalizarValorMonetario($request->input('preco')),
+        ]);
+
         $validate = $request->validate([
             'nome' => 'required|min:3|max:255|string',
-            'preco' => 'required|string|min:0',
+            'preco' => 'required|numeric|min:0',
         ]);
 
         $servico = new Servico();
@@ -68,9 +88,13 @@ class ServicoController extends Controller
      */
     public function update(Request $request, string $id)
     {
+        $request->merge([
+            'preco' => $this->normalizarValorMonetario($request->input('preco')),
+        ]);
+
         $validate = $request->validate([
             'nome' => 'required|min:3|max:255|string',
-            'preco' => 'required|string|min:0',
+            'preco' => 'required|numeric|min:0',
         ]);
 
         $servico = Servico::findOrFail($id);
@@ -91,5 +115,28 @@ class ServicoController extends Controller
         $servico = Servico::findOrFail($id);
         $servico->delete();
         return redirect('/servicos')->with("msg", "Evento excluido com sucesso.");
+    }
+
+    private function normalizarValorMonetario($valor): float
+    {
+        $limpo = preg_replace('/[^\d,.-]/', '', (string) $valor);
+
+        if ($limpo === '' || $limpo === null) {
+            return 0.0;
+        }
+
+        if (str_contains($limpo, ',') && str_contains($limpo, '.')) {
+            if (strrpos($limpo, ',') > strrpos($limpo, '.')) {
+                $limpo = str_replace('.', '', $limpo);
+                $limpo = str_replace(',', '.', $limpo);
+            } else {
+                $limpo = str_replace(',', '', $limpo);
+            }
+        } elseif (str_contains($limpo, ',')) {
+            $limpo = str_replace('.', '', $limpo);
+            $limpo = str_replace(',', '.', $limpo);
+        }
+
+        return round((float) $limpo, 2);
     }
 }

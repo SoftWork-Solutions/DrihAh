@@ -18,6 +18,10 @@ class Servico extends Model
         'tempo_estimado',
     ];
 
+    protected $casts = [
+        'preco' => 'decimal:2',
+    ];
+
     public function comandaItens()
     {
         return $this->hasMany(ComandaItem::class);

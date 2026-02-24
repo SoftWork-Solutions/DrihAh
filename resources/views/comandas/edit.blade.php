@@ -41,7 +41,7 @@
         <div class="mb-3">
             <label class="form-label">Preço Final</label>
             <input id="preco_final" name="preco_final" class="form-control {{ $errors->has('preco_final') ? 'is-invalid' : '' }}" type="text"
-                inputmode="numeric" value="{{ $comanda->preco_final }}" required>
+                inputmode="numeric" value="{{ 'R$ ' . number_format((float) $comanda->preco_final, 2, ',', '.') }}" required>
             @error('preco_final')
             <div class="invalid-feedback">{{ $message }}</div>
             @enderror
@@ -56,7 +56,7 @@
         <div class="mb-3">
             <label class="form-label">Sinal</label>
             <input id="sinal" name="sinal" class="form-control {{ $errors->has('sinal') ? 'is-invalid' : '' }}" type="text"
-                inputmode="numeric" value="{{ $comanda->sinal }}" placeholder="R$ 0,00" required>
+                inputmode="numeric" value="{{ 'R$ ' . number_format((float) $comanda->sinal, 2, ',', '.') }}" placeholder="R$ 0,00" required>
             @error('sinal')
             <div class="invalid-feedback">{{ $message }}</div>
             @enderror
@@ -104,7 +104,7 @@
 </div>
 
 
-<script id="servicos-catalogo-json" type="application/json">@json($servicos->map(fn($servico) => ['id' => $servico->id, 'nome' => $servico->nome, 'preco' => $servico->preco])->values())</script>
+<script id="servicos-catalogo-json" type="application/json">@json($servicos->map(fn($servico) => ['id' => $servico->id, 'nome' => $servico->nome, 'preco' => 'R$ ' . number_format((float) $servico->preco, 2, ',', '.')])->values())</script>
 <script id="itens-iniciais-json" type="application/json">@json($itensParaFormulario ?? [])</script>
 <script>
     const servicosCatalogo = JSON.parse(document.getElementById('servicos-catalogo-json').textContent);

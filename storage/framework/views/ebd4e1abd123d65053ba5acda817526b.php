@@ -18,6 +18,22 @@ $formatarTelefone = function ($telefone) {
 
     return $telefone;
 };
+
+$sortAtual = $sort ?? request('sort', 'id');
+$directionAtual = $direction ?? request('direction', 'desc');
+
+$sortUrl = function (string $coluna) use ($sortAtual, $directionAtual) {
+    $novaDirection = ($sortAtual === $coluna && $directionAtual === 'asc') ? 'desc' : 'asc';
+    return request()->fullUrlWithQuery(['sort' => $coluna, 'direction' => $novaDirection, 'page' => 1]);
+};
+
+$sortIcon = function (string $coluna) use ($sortAtual, $directionAtual) {
+    if ($sortAtual !== $coluna) {
+        return '';
+    }
+
+    return $directionAtual === 'asc' ? ' ↑' : ' ↓';
+};
 ?>
 
 <div id="search-container" class="col-md-12 mb-4 mt-5 pt-5">
@@ -42,10 +58,10 @@ $formatarTelefone = function ($telefone) {
 
         <thead>
             <tr>
-                <th>ID</th>
-                <th class="w-25 ">Nome</th>
-                <th class="w-25 ">Telefone</th>
-                <th class="">Descrição</th>
+                <th><a href="<?php echo e($sortUrl('id')); ?>" class="text-decoration-none text-dark">ID<?php echo e($sortIcon('id')); ?></a></th>
+                <th class="w-25 "><a href="<?php echo e($sortUrl('nome')); ?>" class="text-decoration-none text-dark">Nome<?php echo e($sortIcon('nome')); ?></a></th>
+                <th class="w-25 "><a href="<?php echo e($sortUrl('telefone')); ?>" class="text-decoration-none text-dark">Telefone<?php echo e($sortIcon('telefone')); ?></a></th>
+                <th class=""><a href="<?php echo e($sortUrl('descricao')); ?>" class="text-decoration-none text-dark">Descrição<?php echo e($sortIcon('descricao')); ?></a></th>
                 <th class="w-25 ms-3 ">Ações</th>
             </tr>
         </thead>
@@ -103,7 +119,7 @@ $formatarTelefone = function ($telefone) {
                         <p class="fw-bold">Comanda #Id <?php echo e($comanda->id); ?> || Serviço prestado: <?php echo e($comanda->servico->nome); ?></p>
                         <p class="fw-bold">Id do CLiente: <?php echo e($comanda->cliente->id); ?> || Telefone do Cliente: <?php echo e($formatarTelefone($comanda->cliente->telefone)); ?></p>
                         <p class="fw-bold">Nome do Cliente: <?php echo e($comanda->cliente->nome); ?></p>
-                        <p class="fw-bold">Preço Final: <?php echo e($comanda->preco_final); ?> || Sinal pago: <?php echo e($comanda->sinal); ?></p>
+                        <p class="fw-bold">Preço Final: <?php echo e($comanda->preco_final !== null ? 'R$ ' . number_format((float) $comanda->preco_final, 2, ',', '.') : '-'); ?> || Sinal pago: <?php echo e($comanda->sinal !== null ? 'R$ ' . number_format((float) $comanda->sinal, 2, ',', '.') : '-'); ?></p>
                         <p class="fw-bold">Tipo de pagamento: <?php echo e($comanda->tipo_pagamento); ?> || Status:
                             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php switch($comanda->status):
                             case ('1'): ?>
@@ -139,7 +155,12 @@ $formatarTelefone = function ($telefone) {
             </div>
         </div>
     </div>
-</div>
 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+
+    <div class="mt-3 d-flex justify-content-center">
+        <?php echo e($clientes->links()); ?>
+
+    </div>
+</div>
 <?php $__env->stopSection(); ?>
 <?php echo $__env->make('layouts.main', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\SoftWorkSolutions\v0.2\DrihAh\resources\views/clientes/index.blade.php ENDPATH**/ ?>

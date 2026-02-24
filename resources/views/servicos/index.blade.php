@@ -4,6 +4,24 @@
 
 @section('content')
 
+@php
+    $sortAtual = $sort ?? request('sort', 'id');
+    $directionAtual = $direction ?? request('direction', 'desc');
+
+    $sortUrl = function (string $coluna) use ($sortAtual, $directionAtual) {
+        $novaDirection = ($sortAtual === $coluna && $directionAtual === 'asc') ? 'desc' : 'asc';
+        return request()->fullUrlWithQuery(['sort' => $coluna, 'direction' => $novaDirection, 'page' => 1]);
+    };
+
+    $sortIcon = function (string $coluna) use ($sortAtual, $directionAtual) {
+        if ($sortAtual !== $coluna) {
+            return '';
+        }
+
+        return $directionAtual === 'asc' ? ' ↑' : ' ↓';
+    };
+@endphp
+
 <div class="container mt-5 pt-5">
     <h1 class="mb-4"> @include('layouts.cabecalho', ['titulo' => 'Lista de Serviços', 'rota' => 'home'])</h1>
     <div class="d-flex justify-content-end">
@@ -15,10 +33,10 @@
     <table class="table table-striped">
         <thead>
             <tr>
-                <th>ID</th>
-                <th>Nome</th>
-                <th>Preço</th>
-                <th>Tempo Estimado</th>
+                <th><a href="{{ $sortUrl('id') }}" class="text-decoration-none text-dark">ID{{ $sortIcon('id') }}</a></th>
+                <th><a href="{{ $sortUrl('nome') }}" class="text-decoration-none text-dark">Nome{{ $sortIcon('nome') }}</a></th>
+                <th><a href="{{ $sortUrl('preco') }}" class="text-decoration-none text-dark">Preço{{ $sortIcon('preco') }}</a></th>
+                <th><a href="{{ $sortUrl('tempo_estimado') }}" class="text-decoration-none text-dark">Tempo Estimado{{ $sortIcon('tempo_estimado') }}</a></th>
                 <th>Ações</th>
             </tr>
         </thead>
@@ -32,7 +50,7 @@
             <tr>
                 <td class="align-middle">{{ $servico->id }}</td>
                 <td class="align-middle">{{ $servico->nome }}</td>
-                <td class="align-middle">{{ $servico->preco }}</td>
+                <td class="align-middle">{{ 'R$ ' . number_format((float) $servico->preco, 2, ',', '.') }}</td>
                 <td class="align-middle">{{ $servico->tempo_estimado }}</td>
                 <td class="align-middle">
                     <a href="/servicos/{{ $servico->id }}/edit" class="btn btn-outline-primary p-2">Editar</a>
@@ -47,5 +65,9 @@
             @endif
         </tbody>
     </table>
+
+    <div class="mt-3 d-flex justify-content-center">
+        {{ $servicos->links() }}
+    </div>
 </div>
 @endsection

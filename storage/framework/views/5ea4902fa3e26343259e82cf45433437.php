@@ -27,13 +27,27 @@ $user = Auth::user();
             <span class="badge bg-warning p-2 fs-5">Pendentes</span>
 
             <div class="col">
+                <?php $pendentes = $comandas->where('status', 1); ?>
                 <div id="comandasScroller" class="horizontal-scroll d-flex gap-3 overflow-auto px-2">
-                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__currentLoopData = $comandas; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $comanda): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($comanda->status == 1): ?>
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($pendentes->isEmpty()): ?>
+                    <div class="card border border-black flex-shrink-0" style="width: 18rem; height: 18rem;">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">
+                                Não há ordens de serviço do tipo
+                            </h5>
+                            <span class="badge bg-warning p-2 fs-6">Pendente</span>
+                            <p class="card-text">
+                                Por enquanto não há ordens de serviço pendentes.
+                            </p>
+                            <a href="<?php echo e(route('comandas.create')); ?>" class="btn btn-primary align-self-end mt-auto">Criar OS</a>
+                        </div>
+                    </div>
+                    <?php else: ?>
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__currentLoopData = $pendentes; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $comanda): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                     <div class="card border border-black flex-shrink-0" style="width: 18rem; height: auto; min-height: 18rem;">
                         <div class="card-body d-flex flex-column">
                             <h5 class="card-title">
-                                Comanda id: <?php echo e($comanda->id); ?>
+                                OS #<?php echo e($comanda->id); ?>
 
                             </h5>
                             <h5 class="card-title">
@@ -44,31 +58,14 @@ $user = Auth::user();
                               <p class="card-text">Telefone: <?php echo e($comanda->cliente->telefone); ?></p>
                             <p class="card-text">Criação do Pedido: <?php echo e($comanda->created_at->format('d/m/Y')); ?></p>
                             <p class="card-text">
-                                <?php echo e($comanda->descricao ?? 'Não há descrição para essa comanda.'); ?>
+                                <?php echo e($comanda->descricao ?? 'Não há descrição para essa OS.'); ?>
 
                             </p>
-                            <a href="comandas?search=<?php echo e($comanda->id); ?>" class="btn btn-primary align-self-end mt-auto">Visualizar comanda id: <?php echo e($comanda->id); ?></a>
+                            <a href="comandas?search=<?php echo e($comanda->id); ?>" class="btn btn-primary align-self-end mt-auto">Visualizar OS #<?php echo e($comanda->id); ?></a>
                         </div>
                     </div>
-                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
-
-
-                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($loop->last && !$comandas->where('status', 1)->count()): ?>
-                    <div class="card border border-black flex-shrink-0" style="width: 18rem; height: 18rem;">
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title">
-                                Não há comandas do tipo
-                            </h5>
-                            <span class="badge bg-warning p-2 fs-6">Pendente</span>
-                            <p class="card-text">
-                                Por enquanto não há comandas pendentes.
-                            </p>
-                            <a href="<?php echo e(route('comandas.create')); ?>" class="btn btn-primary align-self-end mt-auto">Criar Comanda</a>
-                        </div>
-                    </div>
-
-                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                 </div>
             </div>
 
@@ -80,13 +77,27 @@ $user = Auth::user();
 
             <span class="badge bg-success p-2 fs-5">Finalizado</span>
             <div class="col">
+                <?php $finalizadas = $comandas->where('status', 2); ?>
                 <div id="comandasScroller" class="horizontal-scroll d-flex gap-3 overflow-auto px-2">
-                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__currentLoopData = $comandas; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $comanda): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($comanda->status == 2): ?>
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($finalizadas->isEmpty()): ?>
+                    <div class="card border border-black flex-shrink-0" style="width: 18rem; height: 18rem;">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">
+                                Não há ordens de serviço do tipo
+                            </h5>
+                            <span class="badge bg-success p-2 fs-6">Finalizado</span>
+                            <p class="card-text">
+                                Por enquanto não há ordens de serviço finalizadas.
+                            </p>
+                            <a href="<?php echo e(route('comandas.create')); ?>" class="btn btn-primary align-self-end mt-auto">Criar OS</a>
+                        </div>
+                    </div>
+                    <?php else: ?>
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__currentLoopData = $finalizadas; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $comanda): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                     <div class="card border border-black flex-shrink-0" style="width: 18rem; height: auto; min-height: 18rem;">
                         <div class="card-body d-flex flex-column">
                             <h5 class="card-title">
-                                Comanda id: <?php echo e($comanda->id); ?>
+                                OS #<?php echo e($comanda->id); ?>
 
                             </h5>
                             <h5 class="card-title">
@@ -97,42 +108,26 @@ $user = Auth::user();
                             <p class="card-text">Telefone: <?php echo e($comanda->cliente->telefone); ?></p>
                             <p class="card-text">Criação do Pedido: <?php echo e($comanda->created_at->format('d/m/Y')); ?></p>
                             <p class="card-text">
-                                <?php echo e($comanda->descricao ?? 'Não há descrição para essa comanda.'); ?>
+                                <?php echo e($comanda->descricao ?? 'Não há descrição para essa OS.'); ?>
 
                             </p>
-                            <a href="comandas?search=<?php echo e($comanda->id); ?>" class="btn btn-primary align-self-end mt-auto">Visualizar comanda id: <?php echo e($comanda->id); ?></a>
+                            <a href="comandas?search=<?php echo e($comanda->id); ?>" class="btn btn-primary align-self-end mt-auto">Visualizar OS #<?php echo e($comanda->id); ?></a>
                         </div>
                     </div>
 
-                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
-
-                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($loop->last && !$comandas->where('status', 2)->count()): ?>
-                    <div class="card border border-black flex-shrink-0" style="width: 18rem; height: 18rem;">
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title">
-                                Não há comandas do tipo
-                            </h5>
-                            <span class="badge bg-success p-2 fs-6">Finalizado</span>
-                            <p class="card-text">
-                                Por enquanto não há comandas finalizadas.
-                            </p>
-                            <a href="<?php echo e(route('comandas.create')); ?>" class="btn btn-primary align-self-end mt-auto">Criar Comanda</a>
-                        </div>
-                    </div>
-
-                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                 </div>
             </div>
 
         </div>
     </div>
     <p >
-        Caso não tenha localizado a comanda desejada acima, verifique se ela já foi entregue ou se foi cancelada.
+        Caso não tenha localizado a OS desejada acima, verifique se ela já foi entregue ou se foi cancelada.
     </p>
     <div class="d-flex justify-content-between w-50">
-        <a href="<?php echo e(route('comandas.entregues')); ?>" class="btn btn-info mb-3 align-self-start w-auto fs-5 text-white">Ver Comandas Entregues</a>
-        <a href="<?php echo e(route('comandas.canceladas')); ?>" class="btn btn-danger mb-3 align-self-end w-auto fs-5">Ver Comandas Canceladas</a>
+        <a href="<?php echo e(route('comandas.entregues')); ?>" class="btn btn-info mb-3 align-self-start w-auto fs-5 text-white">Ver OS Entregues</a>
+        <a href="<?php echo e(route('comandas.canceladas')); ?>" class="btn btn-danger mb-3 align-self-end w-auto fs-5">Ver OS Canceladas</a>
 
     </div>
 <?php $__env->stopSection(); ?>

@@ -4,11 +4,29 @@
 
 @section('content')
 
+@php
+    $sortAtual = $sort ?? request('sort', 'created_at');
+    $directionAtual = $direction ?? request('direction', 'desc');
+
+    $sortUrl = function (string $coluna) use ($sortAtual, $directionAtual) {
+        $novaDirection = ($sortAtual === $coluna && $directionAtual === 'asc') ? 'desc' : 'asc';
+        return request()->fullUrlWithQuery(['sort' => $coluna, 'direction' => $novaDirection, 'page' => 1]);
+    };
+
+    $sortIcon = function (string $coluna) use ($sortAtual, $directionAtual) {
+        if ($sortAtual !== $coluna) {
+            return '';
+        }
+
+        return $directionAtual === 'asc' ? ' ↑' : ' ↓';
+    };
+@endphp
+
 <div id="search-container" class="col-md-12 mb-4 mt-5 pt-5">
     <form action="/comandas" method="GET">
         <h1>Busque uma ordem de serviço: {{ request()->get('search') }}</h1>
         <div class="input-group">
-            <input type="text" name="search" id="search" class="form-control" placeholder="Buscar ordem de serviço por id, nome ou telefone do cliente ou serviço..." value="{{ request()->get('search') }}">
+            <input type="text" name="search" id="search" class="form-control" placeholder="Buscar OS por id, nome ou telefone do cliente ou serviço..." value="{{ request()->get('search') }}">
             <button type="submit" class="btn btn-primary">Buscar</button>
         </div>
     </form>
@@ -23,13 +41,13 @@
     <table class="table table-striped table-hover">
         <thead>
             <tr>
-                <th>#</th>
-                <th>Cliente</th>
+                <th><a href="{{ $sortUrl('id') }}" class="text-decoration-none text-dark">#{{ $sortIcon('id') }}</a></th>
+                <th><a href="{{ $sortUrl('cliente') }}" class="text-decoration-none text-dark">Cliente{{ $sortIcon('cliente') }}</a></th>
                 <th>Serviço</th>
-                <th>Preço Final</th>
-                <th>Sinal</th>
-                <th>Tipo de pagamento:</th>
-                <th>Status</th>
+                <th><a href="{{ $sortUrl('preco_final') }}" class="text-decoration-none text-dark">Preço Final{{ $sortIcon('preco_final') }}</a></th>
+                <th><a href="{{ $sortUrl('sinal') }}" class="text-decoration-none text-dark">Sinal{{ $sortIcon('sinal') }}</a></th>
+                <th><a href="{{ $sortUrl('tipo_pagamento') }}" class="text-decoration-none text-dark">Tipo de pagamento{{ $sortIcon('tipo_pagamento') }}</a>:</th>
+                <th><a href="{{ $sortUrl('status') }}" class="text-decoration-none text-dark">Status{{ $sortIcon('status') }}</a></th>
                 <th>Descrição</th>
                 <th>Ações</th>
             </tr>
@@ -38,7 +56,7 @@
 
             @if (count($comandas) == 0)
             <tr class="">
-                <td colspan="20" class="text-center">Nenhuma ordem de serviço encontrada.</td>
+                <td colspan="20" class="text-center">Nenhuma OS encontrada.</td>
             </tr>
             @else
 
@@ -57,8 +75,8 @@
                     {{ $comanda->servico->nome ?? '-' }}
                     @endif
                 </td>
-                <td>{{ $comanda->preco_final ?? '-' }}</td>
-                <td>{{ $comanda->sinal ?? '-' }}</td>
+                <td>{{ $comanda->preco_final !== null ? 'R$ ' . number_format((float) $comanda->preco_final, 2, ',', '.') : '-' }}</td>
+                <td>{{ $comanda->sinal !== null ? 'R$ ' . number_format((float) $comanda->sinal, 2, ',', '.') : '-' }}</td>
                 <td>{{ $comanda->tipo_pagamento ?? '-' }}</td>
                 <td>
                     @switch($comanda->status)
@@ -111,7 +129,7 @@
                                 <p class="fw-bold">Ordem de Serviço #Id {{ $comanda->id }}</p>
                                 <p class="fw-bold">Id do CLiente: {{ $comanda->cliente->id }} || Telefone do Cliente: {{ $comanda->cliente->telefone }}</p>
                                 <p class="fw-bold">Nome do Cliente: {{ $comanda->cliente->nome }}</p>
-                                <p class="fw-bold">Preço Final: {{ $comanda->preco_final }} || Sinal pago: {{ $comanda->sinal }}</p>
+                                <p class="fw-bold">Preço Final: {{ $comanda->preco_final !== null ? 'R$ ' . number_format((float) $comanda->preco_final, 2, ',', '.') : '-' }} || Sinal pago: {{ $comanda->sinal !== null ? 'R$ ' . number_format((float) $comanda->sinal, 2, ',', '.') : '-' }}</p>
                                 <p class="fw-bold">Tipo de pagamento: {{ $comanda->tipo_pagamento }} || Status: {{ $comanda->status }}</p>
                                 <p class="fw-bold mb-1">Serviços:</p>
                                 @if ($comanda->itens && $comanda->itens->count())
@@ -161,5 +179,9 @@
             @endif
         </tbody>
     </table>
+
+    <div class="mt-3 d-flex justify-content-center">
+        {{ $comandas->links() }}
+    </div>
 </div>
 @endsection

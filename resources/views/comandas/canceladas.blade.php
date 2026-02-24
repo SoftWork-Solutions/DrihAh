@@ -15,16 +15,16 @@
 
 <div id="search-container" class="col-md-12 mb-4 mt-5 pt-5">
     <form action="/comandas" method="GET">
-        <h1>Busque por uma comanda cancelada: {{ request()->get('search') }}</h1>
+        <h1>Busque por uma ordem de serviço cancelada: {{ request()->get('search') }}</h1>
         <div class="input-group">
-            <input type="text" name="search" id="search" class="form-control form-control-lg " placeholder="Buscar comanda por id, nome do cliente ou serviço..." value="{{ request()->get('search') }}">
+            <input type="text" name="search" id="search" class="form-control form-control-lg " placeholder="Buscar ordem de serviço por id, nome do cliente ou serviço..." value="{{ request()->get('search') }}">
             <button type="submit" class="btn btn-primary fs-5">Buscar</button>
         </div>
     </form>
 </div>
 
 <div class="container mt-5 pt-5">
-    <h1 class="mb-4">@include('layouts.cabecalho', ['titulo' => 'Comandas Canceladas', 'rota' => 'home'])</h1>
+    <h1 class="mb-4">@include('layouts.cabecalho', ['titulo' => 'Ordens de Serviço Canceladas', 'rota' => 'home'])</h1>
 
     <div class="container py-3">
         <div class="row align-items-center g-2">
@@ -37,9 +37,9 @@
                 <div class="comandas-grid px-2">
                     <div class="card border border-black">
                         <div class="card-body">
-                            <h5 class="card-title">Não há comandas do tipo</h5>
+                            <h5 class="card-title">Não há ordens de serviço do tipo</h5>
                             <span class="badge bg-danger p-2 fs-6">Cancelado</span>
-                            <p class="card-text">Por enquanto não há comandas canceladas.</p>
+                            <p class="card-text">Por enquanto não há ordens de serviço canceladas.</p>
                         </div>
                     </div>
                 </div>
@@ -49,13 +49,13 @@
                     @foreach ($canceladas as $comanda)
                     <div class="card border border-black h-100" style="width: 18rem; height: auto; min-height: 18rem;">
                         <div class="card-body">
-                            <h5 class="card-title">Comanda id: {{ $comanda->id }}</h5>
+                            <h5 class="card-title">Ordem de Serviço #{{ $comanda->id }}</h5>
                             <h5 class="card-title">Cliente: {{ $comanda->cliente->nome }}</h5>
                             <span class="badge bg-danger p-2 fs-6">Cancelado</span>
                             <p class="card-text">Telefone: {{ $comanda->cliente->telefone }}</p>
                             <p class="card-text">Criação do Pedido: {{ $comanda->created_at->format('d/m/Y') }}</p>
-                            <p class="card-text">{{ $comanda->descricao ?? 'Não há descrição para essa comanda.' }}</p>
-                            <a href="/comandas?search={{ $comanda->id }}" class="btn btn-danger align-self-end mt-auto">Visualizar comanda {{ $comanda->id }}</a>
+                            <p class="card-text">{{ $comanda->descricao ?? 'Não há descrição para essa ordem de serviço.' }}</p>
+                            <a href="/comandas?search={{ $comanda->id }}" class="btn btn-danger align-self-end mt-auto">Visualizar OS #{{ $comanda->id }}</a>
                         </div>
                     </div>
                     @endforeach

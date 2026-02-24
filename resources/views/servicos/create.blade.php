@@ -53,6 +53,28 @@
         currency: 'BRL'
     });
 
+    const parseMoney = (value) => {
+        const clean = String(value || '').replace(/[^\d,.-]/g, '');
+
+        if (!clean) {
+            return 0;
+        }
+
+        if (clean.includes(',') && clean.includes('.')) {
+            if (clean.lastIndexOf(',') > clean.lastIndexOf('.')) {
+                return Number(clean.replace(/\./g, '').replace(',', '.')) || 0;
+            }
+
+            return Number(clean.replace(/,/g, '')) || 0;
+        }
+
+        if (clean.includes(',')) {
+            return Number(clean.replace(/\./g, '').replace(',', '.')) || 0;
+        }
+
+        return Number(clean) || 0;
+    };
+
     input.addEventListener('input', (e) => {
         // Mantém somente dígitos
         let digits = e.target.value.replace(/\D/g, '');
@@ -68,6 +90,10 @@
         const number = Number(digits) / 100;
         e.target.value = fmt.format(number);
     });
+
+    if (input.value) {
+        input.value = fmt.format(parseMoney(input.value));
+    }
 
 </script>
 

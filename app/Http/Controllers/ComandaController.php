@@ -13,6 +13,18 @@ class ComandaController extends Controller
     public function index()
     {
         $search = request('search');
+        $sort = request('sort', 'created_at');
+        $direction = request('direction', 'desc');
+
+        $allowedSorts = ['id', 'cliente', 'preco_final', 'sinal', 'tipo_pagamento', 'status', 'created_at'];
+
+        if (!in_array($sort, $allowedSorts, true)) {
+            $sort = 'created_at';
+        }
+
+        if (!in_array($direction, ['asc', 'desc'], true)) {
+            $direction = 'desc';
+        }
 
         $query = Comanda::with(['cliente', 'servico', 'itens']);
 
@@ -39,10 +51,18 @@ class ComandaController extends Controller
             });
         }
 
-        $comandas = $query->get();
+        if ($sort === 'cliente') {
+            $query->leftJoin('clientes', 'clientes.id', '=', 'comandas.cliente_id')
+                ->select('comandas.*')
+                ->orderBy('clientes.nome', $direction);
+        } else {
+            $query->orderBy('comandas.' . $sort, $direction);
+        }
+
+        $comandas = $query->paginate(10)->withQueryString();
 
         //$comandas = Comanda::with(['cliente', 'servico'])->orderBy('created_at', 'desc')->get();
-        return view('comandas.index', compact('comandas', 'search'));
+        return view('comandas.index', compact('comandas', 'search', 'sort', 'direction'));
     }
 
     public function entregues()
@@ -69,7 +89,7 @@ class ComandaController extends Controller
             });
         }
 
-        $comandas = $query->get();
+        $comandas = $query->with(['cliente', 'servico', 'itens'])->orderBy('created_at', 'desc')->paginate(10)->withQueryString();
 
         return view('comandas.entregues', compact('comandas', 'search'));
     }
@@ -98,7 +118,7 @@ class ComandaController extends Controller
             });
         }
 
-        $comandas = $query->get();
+        $comandas = $query->with(['cliente', 'servico', 'itens'])->orderBy('created_at', 'desc')->paginate(10)->withQueryString();
 
         return view('comandas.canceladas', compact('comandas', 'search'));
     }
@@ -112,15 +132,32 @@ class ComandaController extends Controller
 
     public function store(Request $request)
     {
+        $servicosSanitizados = collect($request->input('servicos', []))
+            ->map(function ($item) {
+                return [
+                    'servico_id' => $item['servico_id'] ?? null,
+                    'valor' => $this->normalizarValorMonetario($item['valor'] ?? null),
+                    'quantidade' => $item['quantidade'] ?? 1,
+                ];
+            })
+            ->values()
+            ->all();
+
+        $request->merge([
+            'preco_final' => $this->normalizarValorMonetario($request->input('preco_final')),
+            'sinal' => $this->normalizarValorMonetario($request->input('sinal')),
+            'servicos' => $servicosSanitizados,
+        ]);
+
         $data = $request->validate([
             'cliente_id' => 'required|exists:clientes,id',
             'servicos' => 'required|array|min:1',
             'servicos.*.servico_id' => 'required|exists:servicos,id',
-            'servicos.*.valor' => 'required|string',
+            'servicos.*.valor' => 'required|numeric|min:0',
             'servicos.*.quantidade' => 'nullable|integer|min:1',
             'descricao' => 'nullable|string',
-            'preco_final' => 'nullable|string',
-            'sinal' => 'nullable|string',
+            'preco_final' => 'nullable|numeric|min:0',
+            'sinal' => 'nullable|numeric|min:0',
             'tipo_pagamento' => 'required|string',
             'status' => 'nullable|integer',
         ]);
@@ -135,14 +172,14 @@ class ComandaController extends Controller
             return [
                 'servico_id' => (int) $item['servico_id'],
                 'nome_servico' => $servico?->nome ?? 'Serviço',
-                'valor' => $item['valor'],
+                'valor' => round((float) $item['valor'], 2),
                 'quantidade' => max(1, (int) ($item['quantidade'] ?? 1)),
                 'ordem' => $index + 1,
             ];
         })->all();
 
         $totalCalculado = $this->somarTotalItens($itens);
-        $precoFinal = $data['preco_final'] ?: $this->formatarMoeda($totalCalculado);
+        $precoFinal = isset($data['preco_final']) ? (float) $data['preco_final'] : $totalCalculado;
         $this->validarSinalNaoSuperiorAoTotal($precoFinal, $data['sinal'] ?? null);
         $deveExibirAvisoSinal = $this->sinalAbaixoDeMetade($precoFinal, $data['sinal'] ?? null);
         $servicoPrincipal = $itens[0]['servico_id'] ?? null;
@@ -151,8 +188,8 @@ class ComandaController extends Controller
             'cliente_id' => $data['cliente_id'],
             'servico_id' => $servicoPrincipal,
             'descricao' => $data['descricao'] ?? null,
-            'preco_final' => $precoFinal,
-            'sinal' => $data['sinal'] ?? null,
+            'preco_final' => round($precoFinal, 2),
+            'sinal' => isset($data['sinal']) ? round((float) $data['sinal'], 2) : null,
             'tipo_pagamento' => $data['tipo_pagamento'] ?? null,
             'status' => $data['status'] ?? null,
         ]);
@@ -178,7 +215,7 @@ class ComandaController extends Controller
             ->map(function ($item) {
                 return [
                     'servico_id' => $item->servico_id,
-                    'valor' => $item->valor,
+                    'valor' => $this->formatarMoeda((float) $item->valor),
                     'quantidade' => $item->quantidade ?? 1,
                 ];
             })
@@ -188,7 +225,7 @@ class ComandaController extends Controller
             $itensParaFormulario = collect([
                 [
                     'servico_id' => $comanda->servico_id,
-                    'valor' => $comanda->preco_final,
+                    'valor' => $this->formatarMoeda((float) $comanda->preco_final),
                     'quantidade' => 1,
                 ]
             ]);
@@ -200,15 +237,33 @@ class ComandaController extends Controller
     public function update(Request $request, string $id)
     {
         $comanda = Comanda::findOrFail($id);
+
+        $servicosSanitizados = collect($request->input('servicos', []))
+            ->map(function ($item) {
+                return [
+                    'servico_id' => $item['servico_id'] ?? null,
+                    'valor' => $this->normalizarValorMonetario($item['valor'] ?? null),
+                    'quantidade' => $item['quantidade'] ?? 1,
+                ];
+            })
+            ->values()
+            ->all();
+
+        $request->merge([
+            'preco_final' => $this->normalizarValorMonetario($request->input('preco_final')),
+            'sinal' => $this->normalizarValorMonetario($request->input('sinal')),
+            'servicos' => $servicosSanitizados,
+        ]);
+
         $data = $request->validate([
             'cliente_id' => 'required|exists:clientes,id',
             'servicos' => 'required|array|min:1',
             'servicos.*.servico_id' => 'required|exists:servicos,id',
-            'servicos.*.valor' => 'required|string',
+            'servicos.*.valor' => 'required|numeric|min:0',
             'servicos.*.quantidade' => 'nullable|integer|min:1',
             'descricao' => 'nullable|string',
-            'preco_final' => 'nullable|string',
-            'sinal' => 'nullable|string',
+            'preco_final' => 'nullable|numeric|min:0',
+            'sinal' => 'nullable|numeric|min:0',
             'tipo_pagamento' => 'required|string',
             'status' => 'nullable|integer',
         ]);
@@ -223,14 +278,14 @@ class ComandaController extends Controller
             return [
                 'servico_id' => (int) $item['servico_id'],
                 'nome_servico' => $servico?->nome ?? 'Serviço',
-                'valor' => $item['valor'],
+                'valor' => round((float) $item['valor'], 2),
                 'quantidade' => max(1, (int) ($item['quantidade'] ?? 1)),
                 'ordem' => $index + 1,
             ];
         })->all();
 
         $totalCalculado = $this->somarTotalItens($itens);
-        $precoFinal = $data['preco_final'] ?: $this->formatarMoeda($totalCalculado);
+        $precoFinal = isset($data['preco_final']) ? (float) $data['preco_final'] : $totalCalculado;
         $this->validarSinalNaoSuperiorAoTotal($precoFinal, $data['sinal'] ?? null);
         $deveExibirAvisoSinal = $this->sinalAbaixoDeMetade($precoFinal, $data['sinal'] ?? null);
         $servicoPrincipal = $itens[0]['servico_id'] ?? null;
@@ -239,8 +294,8 @@ class ComandaController extends Controller
             'cliente_id' => $data['cliente_id'],
             'servico_id' => $servicoPrincipal,
             'descricao' => $data['descricao'] ?? null,
-            'preco_final' => $precoFinal,
-            'sinal' => $data['sinal'] ?? null,
+            'preco_final' => round($precoFinal, 2),
+            'sinal' => isset($data['sinal']) ? round((float) $data['sinal'], 2) : null,
             'tipo_pagamento' => $data['tipo_pagamento'] ?? null,
             'status' => $data['status'] ?? null,
         ]);
@@ -294,7 +349,7 @@ class ComandaController extends Controller
             $limpo = str_replace(',', '.', $limpo);
         }
 
-        return (float) $limpo;
+        return round((float) $limpo, 2);
     }
 
     private function formatarMoeda(float $valor): string

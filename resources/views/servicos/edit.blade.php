@@ -17,7 +17,7 @@
 
         <div class="mb-3">
             <label for="preco" class="form-label">Preço</label>
-            <input id="preco" name="preco" class="form-control {{ $errors->has('preco') ? 'is-invalid' : '' }}" type="text" inputmode="numeric" value="{{ $servico->preco }}" placeholder="R$ 0,00" required>
+            <input id="preco" name="preco" class="form-control {{ $errors->has('preco') ? 'is-invalid' : '' }}" type="text" inputmode="numeric" value="{{ 'R$ ' . number_format((float) $servico->preco, 2, ',', '.') }}" placeholder="R$ 0,00" required>
 
         </div>
 
@@ -45,6 +45,28 @@
         currency: 'BRL'
     });
 
+    const parseMoney = (value) => {
+        const clean = String(value || '').replace(/[^\d,.-]/g, '');
+
+        if (!clean) {
+            return 0;
+        }
+
+        if (clean.includes(',') && clean.includes('.')) {
+            if (clean.lastIndexOf(',') > clean.lastIndexOf('.')) {
+                return Number(clean.replace(/\./g, '').replace(',', '.')) || 0;
+            }
+
+            return Number(clean.replace(/,/g, '')) || 0;
+        }
+
+        if (clean.includes(',')) {
+            return Number(clean.replace(/\./g, '').replace(',', '.')) || 0;
+        }
+
+        return Number(clean) || 0;
+    };
+
     input.addEventListener('input', (e) => {
         // Mantém somente dígitos
         let digits = e.target.value.replace(/\D/g, '');
@@ -60,6 +82,10 @@
         const number = Number(digits) / 100;
         e.target.value = fmt.format(number);
     });
+
+    if (input.value) {
+        input.value = fmt.format(parseMoney(input.value));
+    }
 </script>
 
 @endsection

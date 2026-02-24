@@ -18,13 +18,29 @@ $formatarTelefone = function ($telefone) {
 
     return $telefone;
 };
+
+$sortAtual = $sort ?? request('sort', 'id');
+$directionAtual = $direction ?? request('direction', 'desc');
+
+$sortUrl = function (string $coluna) use ($sortAtual, $directionAtual) {
+    $novaDirection = ($sortAtual === $coluna && $directionAtual === 'asc') ? 'desc' : 'asc';
+    return request()->fullUrlWithQuery(['sort' => $coluna, 'direction' => $novaDirection, 'page' => 1]);
+};
+
+$sortIcon = function (string $coluna) use ($sortAtual, $directionAtual) {
+    if ($sortAtual !== $coluna) {
+        return '';
+    }
+
+    return $directionAtual === 'asc' ? ' ↑' : ' ↓';
+};
 @endphp
 
 <div id="search-container" class="col-md-12 mb-4 mt-5 pt-5">
     <form action="/clientes" method="GET">
         <h1>Busque um Cliente: {{ request()->get('search') }}</h1>
         <div class="input-group">
-            <input type="text" name="search" id="search" class="form-control form-control-lg " placeholder="Buscar comanda por id, nome do cliente ou telefone..." value="{{ request()->get('search') }}">
+            <input type="text" name="search" id="search" class="form-control form-control-lg " placeholder="Buscar OS por id, nome do cliente ou telefone..." value="{{ request()->get('search') }}">
             <button type="submit" class="btn btn-primary fs-5">Buscar</button>
         </div>
     </form>
@@ -42,10 +58,10 @@ $formatarTelefone = function ($telefone) {
 
         <thead>
             <tr>
-                <th>ID</th>
-                <th class="w-25 ">Nome</th>
-                <th class="w-25 ">Telefone</th>
-                <th class="">Descrição</th>
+                <th><a href="{{ $sortUrl('id') }}" class="text-decoration-none text-dark">ID{{ $sortIcon('id') }}</a></th>
+                <th class="w-25 "><a href="{{ $sortUrl('nome') }}" class="text-decoration-none text-dark">Nome{{ $sortIcon('nome') }}</a></th>
+                <th class="w-25 "><a href="{{ $sortUrl('telefone') }}" class="text-decoration-none text-dark">Telefone{{ $sortIcon('telefone') }}</a></th>
+                <th class=""><a href="{{ $sortUrl('descricao') }}" class="text-decoration-none text-dark">Descrição{{ $sortIcon('descricao') }}</a></th>
                 <th class="w-25 ms-3 ">Ações</th>
             </tr>
         </thead>
@@ -67,7 +83,7 @@ $formatarTelefone = function ($telefone) {
                 <td class="align-middle ">
 
                     <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#comandasModal-{{ $cliente->id }}">
-                        Exibir Pedidos
+                        Exibir OS
                     </button>
 
                     <a href="/clientes/{{ $cliente->id }}/edit" class="btn btn-outline-primary p-2">Editar</a>
@@ -91,7 +107,7 @@ $formatarTelefone = function ($telefone) {
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="comandasModalLabel">Lista de Comandas do Cliente {{ $cliente->nome }} #Id {{ $cliente->id }}</h1>
+                    <h1 class="modal-title fs-5" id="comandasModalLabel">Lista de OS do Cliente {{ $cliente->nome }} #Id {{ $cliente->id }}</h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body ">
@@ -100,10 +116,10 @@ $formatarTelefone = function ($telefone) {
                     @continue
                     @else
                     <div class="p-3 mb-3 bg-info bg-opacity-10 border border-info rounded">
-                        <p class="fw-bold">Comanda #Id {{ $comanda->id }} || Serviço prestado: {{ $comanda->servico->nome }}</p>
+                        <p class="fw-bold">OS #{{ $comanda->id }} || Serviço prestado: {{ $comanda->servico->nome }}</p>
                         <p class="fw-bold">Id do CLiente: {{ $comanda->cliente->id }} || Telefone do Cliente: {{ $formatarTelefone($comanda->cliente->telefone) }}</p>
                         <p class="fw-bold">Nome do Cliente: {{ $comanda->cliente->nome }}</p>
-                        <p class="fw-bold">Preço Final: {{ $comanda->preco_final }} || Sinal pago: {{ $comanda->sinal }}</p>
+                        <p class="fw-bold">Preço Final: {{ $comanda->preco_final !== null ? 'R$ ' . number_format((float) $comanda->preco_final, 2, ',', '.') : '-' }} || Sinal pago: {{ $comanda->sinal !== null ? 'R$ ' . number_format((float) $comanda->sinal, 2, ',', '.') : '-' }}</p>
                         <p class="fw-bold">Tipo de pagamento: {{ $comanda->tipo_pagamento }} || Status:
                             @switch($comanda->status)
                             @case('1')
@@ -125,7 +141,7 @@ $formatarTelefone = function ($telefone) {
                         <p class="fw-bold">Observações: </p>
                         <textarea name="obs" id="obs" style="width: 100%; resize: none;" rows="5" class="text-center" readonly placeholder="--">{{ $comanda->descricao }}</textarea>
                         <div class="d-flex justify-content-end">
-                            <a href="comandas?search={{ $comanda->id }}" class="btn btn-primary align-self-end mt-auto">Visualizar comanda id: {{ $comanda->id }}</a>
+                            <a href="comandas?search={{ $comanda->id }}" class="btn btn-primary align-self-end mt-auto">Visualizar OS #{{ $comanda->id }}</a>
 
                         </div>
                     </div>
@@ -139,6 +155,10 @@ $formatarTelefone = function ($telefone) {
             </div>
         </div>
     </div>
-</div>
 @endforeach
+
+    <div class="mt-3 d-flex justify-content-center">
+        {{ $clientes->links() }}
+    </div>
+</div>
 @endsection

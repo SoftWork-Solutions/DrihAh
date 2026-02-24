@@ -167,9 +167,17 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
 
     </form>
 </div>
+<?php
+    $servicosCatalogoJson = $servicos->map(function ($servico) {
+        return [
+            'id' => $servico->id,
+            'nome' => $servico->nome,
+            'preco' => 'R$ ' . number_format((float) $servico->preco, 2, ',', '.'),
+        ];
+    })->values();
+?>
 
-
-<script id="servicos-catalogo-json" type="application/json"><?php echo json_encode($servicos->map(fn($servico) => ['id' => $servico->id, 'nome' => $servico->nome, 'preco' => $servico->preco])->values()) ?></script>
+<script id="servicos-catalogo-json" type="application/json"><?php echo json_encode($servicosCatalogoJson, 15, 512) ?></script>
 <script>
     const servicosCatalogo = JSON.parse(document.getElementById('servicos-catalogo-json').textContent);
     const servicosContainer = document.getElementById('servicos-container');
@@ -308,7 +316,7 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
                 <input type="number" min="1" step="1" class="form-control servico-quantidade" name="servicos[${index}][quantidade]" value="${quantidade}">
             </div>
             <div class="col-md-1 d-grid">
-                <button type="button" class="btn btn-outline-danger remover-servico">-</button>
+                <button type="button" class="btn btn-outline-danger remover-servico">X</button>
             </div>
         `;
 

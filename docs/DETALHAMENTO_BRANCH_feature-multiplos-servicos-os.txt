@@ -490,4 +490,168 @@ Próximos passos recomendados:
 [OK] flash de aviso quando sinal < 50% (sem bloqueio)
 [OK] bloqueio de segurança quando sinal > total (frontend + backend)
 
+====================================================================
+9) ATUALIZAÇÕES COMPLEMENTARES (24/02/2026 - PÓS VERSÃO INICIAL)
+====================================================================
+
+9.1) Dados de apoio (factories, seeders e model de entradas)
+Arquivos incluídos/ajustados:
+- app/Models/Entrada.php
+- database/factories/ClienteFactory.php
+- database/factories/ServicoFactory.php
+- database/factories/ComandaFactory.php
+- database/factories/ComandaItemFactory.php
+- database/factories/EntradaFactory.php
+- database/seeders/ServicoSeeder.php
+- database/seeders/ClienteSeeder.php
+- database/seeders/ComandaSeeder.php
+- database/seeders/EntradaSeeder.php
+- database/seeders/DatabaseSeeder.php
+
+Resumo técnico:
+- Criação/normalização do model `Entrada` com:
+  - fillable: comanda_id, valor, tipo_pagamento, parcelas, observacao
+  - casts: valor decimal:2, parcelas integer
+  - relacionamento belongsTo com `Comanda`
+- Factories completas para popular entidades principais e itens/entradas com valores coerentes.
+- Seeders especializados para serviços base + dados randômicos e cenários de comanda com múltiplos itens.
+- `DatabaseSeeder` orquestrando execução nesta ordem:
+  1) ServicoSeeder
+  2) ClienteSeeder
+  3) ComandaSeeder
+  4) EntradaSeeder
+
+Porquê:
+- Garantir ambiente de desenvolvimento/teste com massa de dados realista para validar:
+  - múltiplos serviços por OS
+  - listagens paginadas
+  - ordenação por colunas
+  - comportamento monetário e entradas financeiras
+
+9.2) Evolução de estrutura monetária para tipo numérico (decimal)
+Arquivos incluídos/ajustados:
+- database/migrations/2026_02_24_170000_convert_money_columns_to_decimal.php
+- database/migrations/2026_02_24_171000_alter_entradas_valor_to_decimal.php
+- app/Models/Servico.php
+- app/Models/Comanda.php
+- app/Models/ComandaItem.php
+- app/Models/Entrada.php
+- app/Http/Controllers/ServicoController.php
+- app/Http/Controllers/ComandaController.php
+
+Resumo técnico:
+- Conversão de colunas legadas (string/moeda mascarada) para `DECIMAL(10,2)`:
+  - `servicos.preco`
+  - `comandas.preco_final`
+  - `comandas.sinal`
+  - `comanda_itens.valor`
+  - `entradas.valor`
+- Migração com estratégia segura de transição:
+  - cria colunas temporárias decimal
+  - converte dados existentes via normalização
+  - remove colunas antigas
+  - renomeia colunas novas para os nomes finais
+- Ajuste de casts nos models para leitura/escrita consistente.
+- Backend normalizando entradas monetárias mascaradas antes de validar/salvar.
+
+Porquê:
+- Corrigir ordenação incorreta por valores monetários textuais.
+- Melhorar consistência de cálculo e comparações financeiras no backend.
+
+9.3) Paginação em clientes/comandas/serviços + internacionalização
+Arquivos incluídos/ajustados:
+- app/Http/Controllers/ClienteController.php
+- app/Http/Controllers/ComandaController.php
+- app/Http/Controllers/ServicoController.php
+- resources/views/clientes/index.blade.php
+- resources/views/comandas/index.blade.php
+- resources/views/servicos/index.blade.php
+- app/Providers/AppServiceProvider.php
+- lang/pt_BR/pagination.php
+- lang/pt_BR.json
+- .env (locale)
+
+Resumo técnico:
+- Implementação de paginação nas listagens principais com preservação de query string.
+- Padronização visual da paginação para Bootstrap (tema global do paginator).
+- Tradução de paginação para pt_BR:
+  - labels previous/next
+  - textos agregados como “Showing ... to ... of ... results”.
+
+Porquê:
+- Melhorar performance/UX em listagens grandes e manter coerência visual/idioma da interface.
+
+9.4) Ordenação por colunas (sort by)
+Arquivos incluídos/ajustados:
+- app/Http/Controllers/ClienteController.php
+- app/Http/Controllers/ComandaController.php
+- app/Http/Controllers/ServicoController.php
+- resources/views/clientes/index.blade.php
+- resources/views/comandas/index.blade.php
+- resources/views/servicos/index.blade.php
+
+Resumo técnico:
+- Inclusão de parâmetros de ordenação (`sort`, `direction`) com:
+  - whitelist de colunas permitidas
+  - toggle asc/desc nos headers
+  - preservação de filtros/busca durante navegação
+- Indicadores visuais de direção nas colunas clicáveis.
+
+Porquê:
+- Permitir análise operacional rápida sem depender de filtros adicionais.
+
+9.5) Ajustes de home e padronização de termos na UI
+Arquivos incluídos/ajustados:
+- resources/views/home.blade.php
+- resources/views/clientes/index.blade.php
+- resources/views/comandas/index.blade.php
+- resources/views/comandas/canceladas.blade.php
+
+Resumo técnico:
+- Restauração dos cards de estado vazio na home para pendentes/finalizado usando `isEmpty()`.
+- Padronização textual em telas para “Ordem de Serviço / OS” em vez de termos antigos.
+
+Porquê:
+- Melhorar clareza da nomenclatura no fluxo operacional e evitar regressão visual de estado vazio.
+
+9.6) Correção de robustez em Blade (comandas/create)
+Arquivo ajustado:
+- resources/views/comandas/create.blade.php
+
+Resumo técnico:
+- Correção do erro de compilação Blade/PHP:
+  - `syntax error, unexpected token ";", expecting "]"`
+- Refatoração do trecho de serialização JSON:
+  - removido uso inline de map com arrow function dentro do `@json(...)`
+  - adotado bloco `@php` para montar coleção intermediária e serialização segura subsequente
+
+Porquê:
+- Eliminar falha em tempo de renderização da tela de criação de OS.
+
+====================================================================
+10) AJUSTE DE STATUS (RISCOS/PRÓXIMOS PASSOS)
+====================================================================
+Atualização do item 7 deste documento:
+- O ponto “Migrar valores monetários para decimal(10,2)” foi CONCLUÍDO nesta branch.
+- Próximos passos recomendados passam a ser:
+  - reforçar cobertura de testes automatizados para regras de cálculo monetário e ordenação
+  - revisar uso de enums para status/tipo_pagamento
+  - manter exclusão de artefatos compilados (`storage/framework/views`) do versionamento
+
+====================================================================
+11) CHECKLIST COMPLEMENTAR DE COBERTURA
+====================================================================
+[OK] factories para entidades principais (cliente/serviço/comanda/item/entrada)
+[OK] seeders dedicados com encadeamento no DatabaseSeeder
+[OK] model Entrada com relacionamento e casts
+[OK] migração de valores monetários para DECIMAL(10,2)
+[OK] ajuste de entradas.valor para decimal
+[OK] normalização backend para inputs monetários mascarados
+[OK] paginação em clientes/comandas/serviços
+[OK] paginação em português (pt_BR) com tema Bootstrap
+[OK] ordenação por colunas com whitelist e toggle
+[OK] cards de vazio restaurados na home (pendentes/finalizado)
+[OK] padronização de nomenclatura para OS/Ordem de Serviço em telas principais
+[OK] correção do erro de sintaxe em resources/views/comandas/create.blade.php
+
 Fim do documento.

@@ -4,11 +4,29 @@
 
 <?php $__env->startSection('content'); ?>
 
+<?php
+    $sortAtual = $sort ?? request('sort', 'created_at');
+    $directionAtual = $direction ?? request('direction', 'desc');
+
+    $sortUrl = function (string $coluna) use ($sortAtual, $directionAtual) {
+        $novaDirection = ($sortAtual === $coluna && $directionAtual === 'asc') ? 'desc' : 'asc';
+        return request()->fullUrlWithQuery(['sort' => $coluna, 'direction' => $novaDirection, 'page' => 1]);
+    };
+
+    $sortIcon = function (string $coluna) use ($sortAtual, $directionAtual) {
+        if ($sortAtual !== $coluna) {
+            return '';
+        }
+
+        return $directionAtual === 'asc' ? ' ↑' : ' ↓';
+    };
+?>
+
 <div id="search-container" class="col-md-12 mb-4 mt-5 pt-5">
     <form action="/comandas" method="GET">
         <h1>Busque uma ordem de serviço: <?php echo e(request()->get('search')); ?></h1>
         <div class="input-group">
-            <input type="text" name="search" id="search" class="form-control" placeholder="Buscar ordem de serviço por id, nome ou telefone do cliente ou serviço..." value="<?php echo e(request()->get('search')); ?>">
+            <input type="text" name="search" id="search" class="form-control" placeholder="Buscar OS por id, nome ou telefone do cliente ou serviço..." value="<?php echo e(request()->get('search')); ?>">
             <button type="submit" class="btn btn-primary">Buscar</button>
         </div>
     </form>
@@ -23,13 +41,13 @@
     <table class="table table-striped table-hover">
         <thead>
             <tr>
-                <th>#</th>
-                <th>Cliente</th>
+                <th><a href="<?php echo e($sortUrl('id')); ?>" class="text-decoration-none text-dark">#<?php echo e($sortIcon('id')); ?></a></th>
+                <th><a href="<?php echo e($sortUrl('cliente')); ?>" class="text-decoration-none text-dark">Cliente<?php echo e($sortIcon('cliente')); ?></a></th>
                 <th>Serviço</th>
-                <th>Preço Final</th>
-                <th>Sinal</th>
-                <th>Tipo de pagamento:</th>
-                <th>Status</th>
+                <th><a href="<?php echo e($sortUrl('preco_final')); ?>" class="text-decoration-none text-dark">Preço Final<?php echo e($sortIcon('preco_final')); ?></a></th>
+                <th><a href="<?php echo e($sortUrl('sinal')); ?>" class="text-decoration-none text-dark">Sinal<?php echo e($sortIcon('sinal')); ?></a></th>
+                <th><a href="<?php echo e($sortUrl('tipo_pagamento')); ?>" class="text-decoration-none text-dark">Tipo de pagamento<?php echo e($sortIcon('tipo_pagamento')); ?></a>:</th>
+                <th><a href="<?php echo e($sortUrl('status')); ?>" class="text-decoration-none text-dark">Status<?php echo e($sortIcon('status')); ?></a></th>
                 <th>Descrição</th>
                 <th>Ações</th>
             </tr>
@@ -38,7 +56,7 @@
 
             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if(count($comandas) == 0): ?>
             <tr class="">
-                <td colspan="20" class="text-center">Nenhuma ordem de serviço encontrada.</td>
+                <td colspan="20" class="text-center">Nenhuma OS encontrada.</td>
             </tr>
             <?php else: ?>
 
@@ -59,8 +77,8 @@
 
                     <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                 </td>
-                <td><?php echo e($comanda->preco_final ?? '-'); ?></td>
-                <td><?php echo e($comanda->sinal ?? '-'); ?></td>
+                <td><?php echo e($comanda->preco_final !== null ? 'R$ ' . number_format((float) $comanda->preco_final, 2, ',', '.') : '-'); ?></td>
+                <td><?php echo e($comanda->sinal !== null ? 'R$ ' . number_format((float) $comanda->sinal, 2, ',', '.') : '-'); ?></td>
                 <td><?php echo e($comanda->tipo_pagamento ?? '-'); ?></td>
                 <td>
                     <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php switch($comanda->status):
@@ -110,7 +128,7 @@
                                 <p class="fw-bold">Ordem de Serviço #Id <?php echo e($comanda->id); ?></p>
                                 <p class="fw-bold">Id do CLiente: <?php echo e($comanda->cliente->id); ?> || Telefone do Cliente: <?php echo e($comanda->cliente->telefone); ?></p>
                                 <p class="fw-bold">Nome do Cliente: <?php echo e($comanda->cliente->nome); ?></p>
-                                <p class="fw-bold">Preço Final: <?php echo e($comanda->preco_final); ?> || Sinal pago: <?php echo e($comanda->sinal); ?></p>
+                                <p class="fw-bold">Preço Final: <?php echo e($comanda->preco_final !== null ? 'R$ ' . number_format((float) $comanda->preco_final, 2, ',', '.') : '-'); ?> || Sinal pago: <?php echo e($comanda->sinal !== null ? 'R$ ' . number_format((float) $comanda->sinal, 2, ',', '.') : '-'); ?></p>
                                 <p class="fw-bold">Tipo de pagamento: <?php echo e($comanda->tipo_pagamento); ?> || Status: <?php echo e($comanda->status); ?></p>
                                 <p class="fw-bold mb-1">Serviços:</p>
                                 <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($comanda->itens && $comanda->itens->count()): ?>
@@ -160,6 +178,11 @@
             <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
         </tbody>
     </table>
+
+    <div class="mt-3 d-flex justify-content-center">
+        <?php echo e($comandas->links()); ?>
+
+    </div>
 </div>
 <?php $__env->stopSection(); ?>
 <?php echo $__env->make('layouts.main', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\SoftWorkSolutions\v0.2\DrihAh\resources\views/comandas/index.blade.php ENDPATH**/ ?>

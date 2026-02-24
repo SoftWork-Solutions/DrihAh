@@ -168,11 +168,11 @@
                                     </span>
 
                                     <span class="fw-bold"> Valor Total:
-                                        <span class="line line-total">{{ $comanda->preco_final }}</span>
+                                        <span class="line line-total">{{ 'R$ ' . number_format((float) $comanda->preco_final, 2, ',', '.') }}</span>
                                     </span>
 
                                     <span class="fw-bold"> Sinal:
-                                        <span class="line line-sinal">{{ $comanda->sinal }}</span>
+                                        <span class="line line-sinal">{{ $comanda->sinal !== null ? 'R$ ' . number_format((float) $comanda->sinal, 2, ',', '.') : '-' }}</span>
                                     </span>
                                 </div>
 

@@ -15,6 +15,18 @@ class ClienteController extends Controller
     public function index()
     {
         $search = request('search');
+        $sort = request('sort', 'id');
+        $direction = request('direction', 'desc');
+
+        $allowedSorts = ['id', 'nome', 'telefone', 'descricao', 'created_at'];
+
+        if (!in_array($sort, $allowedSorts, true)) {
+            $sort = 'id';
+        }
+
+        if (!in_array($direction, ['asc', 'desc'], true)) {
+            $direction = 'desc';
+        }
 
         $query = Cliente::query();
 
@@ -34,10 +46,10 @@ class ClienteController extends Controller
             });
         }
 
-        $clientes = $query->get();
+        $clientes = $query->orderBy($sort, $direction)->paginate(10)->withQueryString();
         $comandas = Comanda::all();
 
-        return view('clientes.index', compact('clientes', 'comandas', 'search'));
+        return view('clientes.index', compact('clientes', 'comandas', 'search', 'sort', 'direction'));
     }
 
     /**
