@@ -16,7 +16,7 @@ class ClienteFactory extends Factory
     {
         return [
             'nome' => fake('pt_BR')->name(),
-            'telefone' => (string) fake()->numerify('###########'),
+            'telefone' => (string) fake('pt_BR')->numerify('###########'),
             'descricao' => fake('pt_BR')->optional()->sentence(),
         ];
     }
