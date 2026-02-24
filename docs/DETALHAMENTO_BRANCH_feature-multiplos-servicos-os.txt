@@ -1,0 +1,486 @@
+DOCUMENTAÇÃO TÉCNICA DETALHADA DA BRANCH
+Branch: feature/multiplos-servicos-os
+Data de geração: 20/02/2026
+Status de commits na branch: sem commits (apenas alterações locais)
+
+====================================================================
+1) ESCOPO DOCUMENTADO
+====================================================================
+Este documento cobre TODAS as mudanças de código-fonte detectadas na branch:
+- Controllers:
+  - app/Http/Controllers/ClienteController.php
+  - app/Http/Controllers/ComandaController.php
+  - app/Http/Controllers/InvoicePdf.php
+- Models:
+  - app/Models/Cliente.php
+  - app/Models/Comanda.php
+  - app/Models/Servico.php
+  - app/Models/ComandaItem.php (novo)
+- Migrations:
+  - database/migrations/2026_02_20_000001_create_comanda_itens_table.php (nova)
+  - database/migrations/2026_02_20_000002_add_quantidade_to_comanda_itens_table.php (nova)
+- Views:
+  - resources/views/layouts/main.blade.php
+  - resources/views/comandas/create.blade.php
+  - resources/views/comandas/edit.blade.php
+  - resources/views/comandas/index.blade.php
+  - resources/views/pdf/invoice.blade.php
+  - resources/views/clientes/create.blade.php
+  - resources/views/clientes/edit.blade.php
+  - resources/views/clientes/index.blade.php
+
+Também foram detectados artefatos compilados de Blade em storage/framework/views.
+Eles NÃO são fonte canônica e não representam regra de negócio nova.
+
+====================================================================
+2) ORDEM DE IMPLEMENTAÇÃO (DEPENDÊNCIA TEMPORAL)
+====================================================================
+Ordem lógica adotada e motivo:
+
+(1) Estrutura de dados para múltiplos serviços por OS
+    - criar tabela de itens da comanda (comanda_itens)
+    - criar model ComandaItem
+    - ligar relacionamentos em Comanda e Servico
+    Dependência: sem isso não existe suporte real para N serviços por OS.
+
+(2) Regras de negócio do backend da comanda
+    - validação de array de serviços em store/update
+    - cálculo de total por soma(valor_item * quantidade)
+    - persistência de itens e fallback de legado no edit
+    Dependência: exige relacionamentos e tabela do passo (1).
+
+(3) UI de criação/edição de comanda
+    - linhas dinâmicas de serviços
+    - quantidade opcional por item
+    - total automático e edição manual opcional
+    - sinal automático (50%) e override manual
+    Dependência: exige contrato de payload do backend do passo (2).
+
+(4) Listagem e detalhes de comanda
+    - mostrar “N serviços”
+    - detalhar itens e total de produção
+    Dependência: exige itens persistidos nos passos (1) e (2).
+
+(5) PDF de comanda itemizado
+    - quantidade, valor unitário e subtotal por serviço
+    - manter linhas em branco restantes no layout
+    Dependência: exige itens e normalização monetária do backend.
+
+(6) Qualidade de dados: nome e telefone
+    - salvar nome em Title Case
+    - salvar telefone sem máscara
+    - manter máscara apenas no frontend
+    Dependência: pode ser independente, mas melhora consistência global.
+
+(7) Busca robusta
+    - busca sem acento (cliente/comanda)
+    - busca de telefone independente de máscara
+    Dependência: se beneficia da sanitização do passo (6).
+
+(8) Ajuste visual final
+    - máscara também na index de clientes
+    Dependência: usa o novo padrão de telefone sem máscara no banco.
+
+(9) Mensageria pós-operação de sinal
+  - ao salvar/atualizar com sinal abaixo de 50%, exibir flash de aviso
+  - sem bloquear operação
+  Dependência: usa cálculo de total/sinal no backend e renderização de flash no layout.
+
+====================================================================
+3) GRAFO DE DEPENDÊNCIAS (O QUE DEPENDE DE QUÊ)
+====================================================================
+- ComandaController::store/update com múltiplos itens depende de:
+  - Model Comanda::itens()
+  - Model ComandaItem
+  - Migration comanda_itens
+- Cálculo de total por quantidade depende de:
+  - campo quantidade na migration 000002
+  - inputs servicos[*][quantidade] nas views create/edit
+- PDF itemizado depende de:
+  - Comanda::with(['itens'])
+  - montagem de itensPdf no InvoicePdf
+  - loop de itens em resources/views/pdf/invoice.blade.php
+- Busca sem acento em comandas depende de:
+  - helpers adicionados no ComandaController
+  - whereHas em cliente/servico/itens
+- Busca sem acento em clientes depende de:
+  - helpers adicionados no ClienteController
+- Telefone sem máscara no banco depende de:
+  - setTelefoneAttribute em Cliente
+  - merge/sanitização pré-validação no ClienteController
+- Máscara visual no frontend (create/edit/index clientes) depende de:
+  - função JS/Blade formatadora local em cada view
+- Flash de aviso de sinal abaixo de 50% depende de:
+  - cálculo backend em ComandaController
+  - renderização de session('warning') no layout principal
+
+====================================================================
+4) DETALHAMENTO POR ARQUIVO (LINHAS, MUDANÇAS E PORQUÊ)
+====================================================================
+
+4.1) database/migrations/2026_02_20_000001_create_comanda_itens_table.php (NOVO)
+Linhas afetadas: 1-39 (arquivo novo)
+Mudança linha a linha (por bloco):
+- Linhas 13-29: criação da tabela comanda_itens.
+  - id: chave primária do item.
+  - comanda_id foreignId com cascade delete/update: garante integridade e remoção automática de itens órfãos.
+  - servico_id nullable com nullOnDelete: permite preservar histórico textual do item mesmo se serviço for removido.
+  - nome_servico e valor como snapshot textual: impede alteração retroativa de histórico por edição do cadastro mestre.
+  - ordem: preserva sequência visual dos serviços na OS.
+Solução escolhida: desacoplar item de comanda do campo único servico_id existente em comandas.
+
+4.2) database/migrations/2026_02_20_000002_add_quantidade_to_comanda_itens_table.php (NOVO)
+Linhas afetadas: 1-28 (arquivo novo)
+Mudança linha a linha (por bloco):
+- Linhas 13-16: adiciona quantidade unsignedInteger default(1) após valor.
+- Linhas 23-25: rollback removendo a coluna.
+Solução escolhida: permitir multiplicação valor unitário x quantidade sem quebrar registros antigos (default 1).
+
+4.3) app/Models/ComandaItem.php (NOVO)
+Linhas afetadas: 1-32 (arquivo novo)
+Mudança linha a linha (por bloco):
+- Linhas 10-20: definição de tabela e fillable (comanda_id, servico_id, nome_servico, valor, quantidade, ordem).
+- Linhas 22-30: relações belongsTo com Comanda e Servico.
+Solução escolhida: model dedicada para representar itens de OS e centralizar persistência relacional.
+
+4.4) app/Models/Comanda.php
+Ranges alterados detectados:
+- + linha 9 (use App\Models\ComandaItem)
+- + linhas 37-41 (método itens)
+Mudança linha a linha:
+- Linha use ComandaItem: habilita referência tipada da relação.
+- Método itens(): hasMany(ComandaItem::class)->orderBy('ordem').
+Porquê: permite carregar e persistir múltiplos itens com ordem estável no formulário, index e PDF.
+
+4.5) app/Models/Servico.php
+Ranges alterados detectados:
+- + linha 8 (use App\Models\ComandaItem)
+- + linhas 20-32 (comandaItens + setNomeAttribute)
+Mudança linha a linha:
+- comandaItens(): relação inversa para rastrear uso do serviço em itens de OS.
+- setNomeAttribute(): trim + lowercase + mb_convert_case(MB_CASE_TITLE).
+Porquê: padronizar cadastro de serviço (Title Case) e dar suporte a consultas/relatórios consistentes.
+
+4.6) app/Models/Cliente.php
+Range alterado detectado:
+- + linhas 25-37 (setNomeAttribute e setTelefoneAttribute)
+Mudança linha a linha:
+- setNomeAttribute(): normaliza nome para Title Case com suporte UTF-8.
+- setTelefoneAttribute(): remove tudo que não for dígito.
+Porquê: garantir consistência de dados na origem (model), independentemente da tela/controlador.
+
+4.7) app/Http/Controllers/ComandaController.php
+Ranges alterados (principais):
+- index: região inicial (busca) reestruturada
+- entregues/canceladas: filtros por status com busca sem acento
+- store: validação/persistência por array de serviços
+- edit: carrega itens e fallback legado
+- update: espelha store e recria itens
+- + utilitários privados: soma/normalização/acento/telefone
+
+Mudanças linha a linha (por bloco funcional):
+A) Busca global de comanda (index)
+- Troca request()->get('search') por request('search').
+- Cria query com eager loading: with(['cliente','servico','itens']).
+- Introduz normalização:
+  - $searchLimpo
+  - $searchSemAcento
+  - $searchTelefone (somente dígitos)
+- Encapsula filtros em where(function ...):
+  - id like
+  - orWhereHas cliente (nome sem acento + telefone sem máscara)
+  - orWhereHas servico (nome sem acento)
+  - orWhereHas itens (nome_servico sem acento)
+Porquê: resolver busca incompleta, sensível a acento e sensível à máscara.
+
+B) Entregues / Canceladas
+- Base query fixa por status (3 e 4).
+- Aplica o mesmo padrão de busca sem acento e por itens.
+Porquê: manter comportamento consistente com index principal.
+
+C) Store
+- Substitui servico_id único por payload servicos[]:
+  - servicos.*.servico_id
+  - servicos.*.valor
+  - servicos.*.quantidade
+- tipo_pagamento passa a required.
+- Carrega serviços usados com whereIn(...)->keyBy('id').
+- Mapeia itens com snapshot:
+  - servico_id
+  - nome_servico
+  - valor
+  - quantidade (mínimo 1)
+  - ordem
+- Calcula total com somarTotalItens.
+- Define servicoPrincipal como primeiro item (compatibilidade legado em comandas.servico_id).
+- Cria comanda e createMany(itens).
+Porquê: requisito de múltiplos serviços por OS + cálculo correto por quantidade.
+
+D) Edit
+- findOrFail com with('itens').
+- Constrói itensParaFormulario a partir dos itens persistidos.
+- Fallback: se não houver itens e existir servico_id legado, cria item sintético para edição.
+Porquê: compatibilidade retroativa com OS antigas.
+
+E) Update
+- Revalida no mesmo formato de store.
+- Remapeia itens com snapshot atualizado.
+- Recalcula total e atualiza campos principais.
+- Remove itens antigos e recria em lote.
+Porquê: simplificar consistência (fonte única = payload atual da tela).
+
+F) Métodos utilitários privados adicionados
+- somarTotalItens(array): soma valor normalizado * quantidade.
+- normalizarValorMonetario(string): parse robusto para formatos com vírgula e ponto.
+- formatarMoeda(float): padrão BRL textual.
+- adicionarFiltroSemAcento/expressaoSemAcento/normalizarTextoBusca: busca acento-insensível.
+- expressaoSomenteDigitos: busca telefone ignorando máscara.
+Porquê: evitar duplicação e garantir comportamento uniforme em todos os filtros.
+
+Solução escolhida no controller: centralização da regra de negócio no backend (não depender do JS para cálculo/validade).
+
+4.8) app/Http/Controllers/InvoicePdf.php
+Ranges alterados detectados:
+- linha de carregamento da comanda (inclui itens)
+- bloco de montagem $itensPdf
+- fallback legado para comanda antiga
+- loadView recebe itensPdf
+- métodos utilitários de moeda adicionados
+Mudança linha a linha (por bloco):
+- with(['cliente','servico','itens']): elimina N+1 e permite render itemizada.
+- map dos itens:
+  - quantidade mínima 1
+  - valor unitário normalizado
+  - subtotal calculado
+- fallback quando não há itens e há servico legado.
+- loadView('pdf.invoice', compact('comanda','itensPdf')).
+- normalizarValorMonetario + formatarMoeda.
+Porquê: PDF precisava exibir quantidade + unitário + total por linha, com precisão monetária.
+
+4.9) app/Http/Controllers/ClienteController.php
+Ranges alterados detectados:
+- index completamente reestruturado para busca robusta
+- store/update com merge de telefone sanitizado antes da validação
+- helpers privados de busca sem acento e telefone
+Mudança linha a linha (por bloco):
+A) index
+- request('search') + Cliente::query().
+- normaliza termo para busca sem acento.
+- extrai versão só dígitos para telefone.
+- where closure com:
+  - id like
+  - nome sem acento
+  - telefone sem máscara
+- $clientes = $query->get().
+Porquê: buscas agora funcionam com/sem acento e com/sem máscara de telefone.
+
+B) store e update
+- $request->merge(['telefone' => preg_replace('/\D+/', '', ...)]) antes do validate.
+Porquê: validação passa a refletir o valor real persistido (digits-only).
+
+C) Helpers privados
+- adicionarFiltroSemAcento
+- expressaoSemAcento
+- expressaoSomenteDigitos
+- normalizarTextoBusca
+Porquê: reduzir repetição e padronizar comportamento.
+
+4.10) resources/views/comandas/create.blade.php
+Ranges alterados detectados (macro):
+- bloco de serviço único removido
+- bloco de múltiplos serviços com erros por item adicionado
+- preço final manual (checkbox) adicionado
+- select de pagamento com opção vazia
+- script inteiro reestruturado para linhas dinâmicas
+Mudança linha a linha (por bloco):
+A) Formulário
+- remove select único servico_id.
+- adiciona container de linhas de serviço + botão “Adicionar serviço”.
+- adiciona @error para servicos, servicos.*.servico_id, servicos.*.valor, servicos.*.quantidade.
+- preço final inicial vazio; checkbox de edição manual.
+- tipo_pagamento: opção padrão com value vazio.
+Porquê: suportar N serviços e validação granular por índice.
+
+B) Script
+- catálogo JSON de serviços para popular selects dinamicamente.
+- parseMoney + formatMoney + applyMoneyMask.
+- buildServicoOptions.
+- renumerarItens para manter names corretos após remoção de linhas.
+- recalcularTotal somando valor*quantidade de cada linha.
+- sinal automático = 50% enquanto usuário não editar sinal manualmente.
+- adicionarLinhaServico:
+  - cria HTML de linha com serviço/valor/qtd/remover
+  - preenche preço padrão do serviço
+  - listeners de change/input
+- handlers de checkbox/manual para preço final.
+Porquê: UX pedida (multi-item, quantidade opcional, total automático, sinal automático editável).
+
+4.11) resources/views/comandas/edit.blade.php
+Ranges alterados detectados (macro):
+- mesma arquitetura da tela create
+- suporte a itens iniciais do backend (JSON)
+- fallback para ao menos uma linha
+Mudança linha a linha (por bloco):
+A) Formulário
+- mesmo padrão de múltiplos serviços e erros por item.
+- preço final inicia com valor da comanda.
+- checkbox de edição manual de preço final.
+- select de pagamento com value vazio para “Selecione”.
+Porquê: manter paridade create/edit e evitar divergência de comportamento.
+
+B) Script
+- recebe servicosCatalogo e itensIniciais via JSON script tags.
+- reaproveita funções parse/format/máscara/renumeração/recalcular.
+- adiciona linhas iniciais de acordo com itens existentes.
+- mantém máscara de sinal.
+Porquê: edição fiel dos itens persistidos, com cálculo consistente.
+
+4.12) resources/views/comandas/index.blade.php
+Ranges alterados detectados:
+- placeholder de busca menciona telefone
+- coluna de serviço passa a considerar itens (N serviços)
+- modal de detalhes passa a listar serviços com quantidade e valor
+Mudança linha a linha:
+- Placeholder: comunica corretamente escopo de busca.
+- Célula Serviço:
+  - se há itens e count>1: “N serviços”
+  - se count=1: mostra nome_servico do item
+  - fallback legado: servico->nome
+- Modal:
+  - remove texto antigo de serviço único
+  - adiciona lista de itens com xquantidade e valor
+  - total de itens para produzir via sum('quantidade')
+Porquê: refletir corretamente OS multi-serviço na visualização operacional.
+
+4.13) resources/views/pdf/invoice.blade.php
+Ranges alterados detectados:
+- ajuste de fundo para área de anotação (`#anotacao`) em vez do `body`
+- CSS de linhas de serviço adicionada/ajustada
+- bloco Observações removido
+- quantidade de linhas de anotação ajustada de 18 para 16
+- inclusão de aviso final fixo de retirada/doação
+Mudança linha a linha:
+- `body` mantém tipografia/layout base sem fundo.
+- `#anotacao` passa a receber `background-image`, `background-size: 780px` e posicionamento de fundo.
+- .service-row/.service-name/.service-price: layout para itemização legível.
+- remove #line6 e bloco de observações para abrir espaço no template.
+- cria bloco @php com:
+  - $itens
+  - $limiteLinhas = 16
+  - $itensNasLinhas
+  - $linhasRestantes
+- renderiza cada item com:
+  - nome + quantidade + unitário
+  - total da linha
+- completa com linhas vazias até 16.
+- adiciona linha final fixa: “Mercadorias não retiradas em até 30 dias serão encaminhadas para doação”.
+Porquê: manter o padrão visual do formulário físico, preservar espaço para anotação e incluir orientação operacional no rodapé da área de itens.
+
+4.14) resources/views/clientes/create.blade.php
+Ranges alterados detectados:
+- correção de typo em pattern (attern -> pattern)
+- script de máscara refatorado com função formatarTelefone
+Mudança linha a linha:
+- corrige atributo pattern para validação HTML funcionar.
+- extrai lógica de formatação para função reutilizável.
+- mantém apenas máscara visual no input.
+Porquê: padronização e confiabilidade da validação no cliente.
+
+4.15) resources/views/clientes/edit.blade.php
+Ranges alterados detectados:
+- script de máscara refatorado
+- formatação inicial do valor carregado (tel.value = formatarTelefone(tel.value))
+Mudança linha a linha:
+- mesma função formatarTelefone da tela create.
+- listener input reaplica máscara enquanto digita.
+- formata o telefone já existente ao abrir tela.
+Porquê: banco agora guarda dígitos puros; tela precisa apresentar formato amigável.
+
+4.16) resources/views/clientes/index.blade.php
+Ranges alterados detectados:
+- bloco @php com função formatarTelefone
+- placeholder de busca atualizado para telefone
+- telefone formatado na tabela
+- telefone formatado no modal de comandas do cliente
+Mudança linha a linha:
+- define closure local para 10/11 dígitos.
+- aplica no campo telefone da listagem.
+- aplica no campo telefone dentro do modal.
+Porquê: consistência visual do telefone em toda a index sem alterar persistência.
+
+4.17) resources/views/layouts/main.blade.php
+Ranges alterados detectados:
+- bloco de flash warning adicionado
+Mudança linha a linha:
+- adiciona `@if (session('warning'))` com `alert alert-warning` e botão de fechamento.
+Porquê: permitir feedback contextual sem tratar como erro de validação/bloqueio.
+
+4.18) app/Http/Controllers/ComandaController.php (complemento: regra de flash)
+Ranges alterados detectados:
+- store: cálculo de flag `sinal abaixo de 50%` e envio de `session('warning')`
+- update: mesma lógica de store
+- novo método privado `sinalAbaixoDeMetade(...)`
+Mudança linha a linha:
+- após calcular `precoFinal`, calcula flag booleana para sinal abaixo de metade.
+- mantém bloqueio existente apenas para `sinal > total`.
+- no redirect de sucesso, adiciona `with('warning', ...)` quando a flag for verdadeira.
+- cria método reutilizável para evitar duplicação da regra.
+Porquê: atender requisito de alertar sem impedir conclusão da operação.
+
+====================================================================
+5) ARTEFATOS NÃO-FONTE (STORAGE/FRAMEWORK/VIEWS)
+====================================================================
+Arquivos alterados/criados em storage/framework/views são compilados temporários do Blade.
+- Devem ser ignorados em revisão funcional.
+- Não devem entrar em commit de feature.
+- Dependem automaticamente das views fonte em resources/views.
+
+====================================================================
+6) JUSTIFICATIVA DA SOLUÇÃO ESCOLHIDA (POR QUE ESSA E NÃO OUTRA)
+====================================================================
+- Escolha por tabela de itens (comanda_itens) em vez de campo JSON em comandas:
+  - favorece integridade referencial, consulta, filtro, agregação e evolução.
+- Snapshot de nome_servico e valor no item:
+  - preserva histórico da OS mesmo se o serviço mestre mudar futuramente.
+- Cálculo de total no backend:
+  - evita inconsistência por manipulação front-end e garante auditoria.
+- Mutators no model para nome/telefone:
+  - centralizam regra em uma camada única, cobrindo qualquer entrada de dados.
+- Busca sem acento via SQL replace + normalização de termo:
+  - solução compatível com cenário sem dependência obrigatória de collation específica.
+- Máscara somente no frontend e dígitos no banco:
+  - melhora busca, validação e integração externa.
+
+====================================================================
+7) RISCOS, LIMITAÇÕES E PRÓXIMOS PASSOS RECOMENDADOS
+====================================================================
+Riscos/Limitações atuais:
+- Busca sem acento baseada em REPLACE pode ter custo maior em grandes volumes.
+- Campos monetários em string mantêm legado, mas não são o ideal para consistência financeira.
+- Status ainda usa inteiros “mágicos” (1..4) sem enum forte.
+
+Próximos passos recomendados:
+- Migrar valores monetários para decimal(10,2).
+- Indexar colunas consultadas com maior frequência e avaliar estratégia de busca sem acento por collation.
+- Adotar enum para status e tipo_pagamento.
+- Remover/ignorar storage/framework/views de versionamento, se aplicável.
+
+====================================================================
+8) CHECKLIST DE COBERTURA DE REQUISITOS
+====================================================================
+[OK] múltiplos serviços por OS
+[OK] quantidade por serviço
+[OK] total por valor * quantidade
+[OK] sinal automático (50%) com edição manual
+[OK] index indicando múltiplos serviços
+[OK] detalhes mostrando lista de serviços e quantidade
+[OK] PDF com quantidade + unitário + total por item
+[OK] salvar nomes em Title Case
+[OK] busca sem acento
+[OK] telefone salvo sem máscara no banco
+[OK] máscara de telefone apenas no frontend
+[OK] máscara aplicada também na index de clientes
+[OK] flash de aviso quando sinal < 50% (sem bloqueio)
+[OK] bloqueio de segurança quando sinal > total (frontend + backend)
+
+Fim do documento.

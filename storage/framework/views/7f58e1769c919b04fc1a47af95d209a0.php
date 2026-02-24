@@ -30,18 +30,45 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Serviço</label>
-            <select name="servico_id" class="form-select">
-                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__currentLoopData = $servicos; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $servico): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                <option value="<?php echo e($servico->id); ?>"><?php echo e($servico->nome); ?></option>
-                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
-            </select>
-            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__errorArgs = ['servico_id'];
+            <label class="form-label">Serviços da OS</label>
+            <div id="servicos-container" class="d-flex flex-column gap-2"></div>
+            <button type="button" class="btn btn-outline-primary mt-2" id="add-servico">+ Adicionar serviço</button>
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__errorArgs = ['servicos'];
 $__bag = $errors->getBag($__errorArgs[1] ?? 'default');
 if ($__bag->has($__errorArgs[0])) :
 if (isset($message)) { $__messageOriginal = $message; }
 $message = $__bag->first($__errorArgs[0]); ?>
-            <div class="invalid-feedback"><?php echo e($message); ?></div>
+            <div class="text-danger mt-1"><?php echo e($message); ?></div>
+            <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__errorArgs = ['servicos.*.servico_id'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?>
+            <div class="text-danger mt-1"><?php echo e($message); ?></div>
+            <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__errorArgs = ['servicos.*.valor'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?>
+            <div class="text-danger mt-1"><?php echo e($message); ?></div>
+            <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+            <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__errorArgs = ['servicos.*.quantidade'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?>
+            <div class="text-danger mt-1"><?php echo e($message); ?></div>
             <?php unset($message);
 if (isset($__messageOriginal)) { $message = $__messageOriginal; }
 endif;
@@ -51,7 +78,7 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
         <div class="mb-3">
             <label class="form-label">Preço Final</label>
             <input id="preco_final" name="preco_final" class="form-control <?php echo e($errors->has('preco_final') ? 'is-invalid' : ''); ?>" type="text"
-                inputmode="numeric" value="<?php echo e($servico->preco); ?>" required>
+                inputmode="numeric" value="" required>
             <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__errorArgs = ['preco_final'];
 $__bag = $errors->getBag($__errorArgs[1] ?? 'default');
 if ($__bag->has($__errorArgs[0])) :
@@ -62,6 +89,12 @@ $message = $__bag->first($__errorArgs[0]); ?>
 if (isset($__messageOriginal)) { $message = $__messageOriginal; }
 endif;
 unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+            <div class="form-check mt-2">
+                <input class="form-check-input" type="checkbox" id="preco_final_manual">
+                <label class="form-check-label" for="preco_final_manual">
+                    Editar preço final manualmente
+                </label>
+            </div>
         </div>
 
         <div class="mb-3">
@@ -78,12 +111,14 @@ $message = $__bag->first($__errorArgs[0]); ?>
 if (isset($__messageOriginal)) { $message = $__messageOriginal; }
 endif;
 unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+            <div id="sinal-warning" class="form-text text-warning d-none"></div>
+            <div id="sinal-error" class="form-text text-danger d-none"></div>
         </div>
 
         <div class="mb-3">
             <label class="form-label">Tipo de pagamento</label>
             <select name="tipo_pagamento" id="tipo_pagamento" class="form-select" required>
-                <option value="desconhecido/ausente" selected>Selecione</option>
+                <option value="" selected>Selecione</option>
                 <option value="Dinheiro">Dinheiro</option>
                 <option value="Débito">Débito</option>
                 <option value="Crédito">Crédito</option>
@@ -134,50 +169,228 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
 </div>
 
 
+<script id="servicos-catalogo-json" type="application/json"><?php echo json_encode($servicos->map(fn($servico) => ['id' => $servico->id, 'nome' => $servico->nome, 'preco' => $servico->preco])->values()) ?></script>
 <script>
-    const input = document.getElementById('preco_final');
+    const servicosCatalogo = JSON.parse(document.getElementById('servicos-catalogo-json').textContent);
+    const servicosContainer = document.getElementById('servicos-container');
+    const addServicoButton = document.getElementById('add-servico');
+    const precoFinalInput = document.getElementById('preco_final');
+    const precoFinalManual = document.getElementById('preco_final_manual');
+    const sinalInput = document.getElementById('sinal');
+    const sinalWarning = document.getElementById('sinal-warning');
+    const sinalError = document.getElementById('sinal-error');
+    let sinalAutomatico = true;
+
     const fmt = new Intl.NumberFormat('pt-BR', {
         style: 'currency',
         currency: 'BRL'
     });
 
-    input.addEventListener('input', (e) => {
-        // Mantém somente dígitos
-        let digits = e.target.value.replace(/\D/g, '');
-        // Limite opcional (até 12 dígitos -> R$ trilhões, ajuste conforme necessidade)
+    const parseMoney = (value) => {
+        const clean = String(value || '').replace(/[^\d,.-]/g, '');
+
+        if (!clean) {
+            return 0;
+        }
+
+        if (clean.includes(',') && clean.includes('.')) {
+            if (clean.lastIndexOf(',') > clean.lastIndexOf('.')) {
+                return Number(clean.replace(/\./g, '').replace(',', '.')) || 0;
+            }
+
+            return Number(clean.replace(/,/g, '')) || 0;
+        }
+
+        if (clean.includes(',')) {
+            return Number(clean.replace(/\./g, '').replace(',', '.')) || 0;
+        }
+
+        return Number(clean) || 0;
+    };
+
+    const formatMoney = (value) => fmt.format(value || 0);
+
+    const atualizarMensagensSinal = () => {
+        const total = parseMoney(precoFinalInput.value);
+        const sinal = parseMoney(sinalInput.value);
+        const metade = total / 2;
+
+        let mensagemAviso = '';
+        let mensagemErro = '';
+
+        if (total > 0 && sinal > total) {
+            mensagemErro = 'O sinal não pode ser superior ao valor total.';
+        } else if (total > 0 && sinal > 0 && sinal < metade) {
+            mensagemAviso = 'Atenção: o sinal está abaixo de 50% do valor total.';
+        }
+
+        sinalWarning.textContent = mensagemAviso;
+        sinalWarning.classList.toggle('d-none', mensagemAviso === '');
+
+        sinalError.textContent = mensagemErro;
+        sinalError.classList.toggle('d-none', mensagemErro === '');
+
+        sinalInput.setCustomValidity(mensagemErro);
+    };
+
+    const applyMoneyMask = (input) => {
+        let digits = input.value.replace(/\D/g, '');
         digits = digits.slice(0, 12);
 
         if (!digits) {
-            e.target.value = '<?php echo e($servico->preco); ?>';
+            input.value = '';
             return;
         }
 
-        // Interpreta como centavos
         const number = Number(digits) / 100;
-        e.target.value = fmt.format(number);
-    });
+        input.value = formatMoney(number);
+    };
 
-    const inputsinal = document.getElementById('sinal');
-    const fmtsinal = new Intl.NumberFormat('pt-BR', {
-        style: 'currency',
-        currency: 'BRL'
-    });
+    const buildServicoOptions = (selectedId = null) => {
+        return servicosCatalogo.map((servico) => {
+            const selected = String(selectedId) === String(servico.id) ? 'selected' : '';
+            return `<option value="${servico.id}" ${selected}>${servico.nome}</option>`;
+        }).join('');
+    };
 
-    inputsinal.addEventListener('input', (e) => {
-        // Mantém somente dígitos
-        let digits = e.target.value.replace(/\D/g, '');
-        // Limite opcional (até 12 dígitos -> R$ trilhões, ajuste conforme necessidade)
-        digits = digits.slice(0, 12);
+    const renumerarItens = () => {
+        const rows = Array.from(servicosContainer.querySelectorAll('.servico-item-row'));
 
-        if (!digits) {
-            e.target.value = '<?php echo e($servico->preco); ?>';
+        rows.forEach((row, index) => {
+            row.dataset.index = index;
+            row.querySelector('.servico-select').setAttribute('name', `servicos[${index}][servico_id]`);
+            row.querySelector('.servico-valor').setAttribute('name', `servicos[${index}][valor]`);
+            row.querySelector('.servico-quantidade').setAttribute('name', `servicos[${index}][quantidade]`);
+        });
+    };
+
+    const recalcularTotal = () => {
+        const valores = Array.from(servicosContainer.querySelectorAll('.servico-valor'));
+        const total = valores.reduce((acc, input) => {
+            const row = input.closest('.servico-item-row');
+            const quantidadeInput = row.querySelector('.servico-quantidade');
+            const quantidade = Math.max(1, Number(quantidadeInput.value || 1));
+
+            return acc + (parseMoney(input.value) * quantidade);
+        }, 0);
+
+        if (!precoFinalManual.checked) {
+            precoFinalInput.value = formatMoney(total);
+            precoFinalInput.readOnly = true;
+        }
+
+        if (sinalAutomatico) {
+            sinalInput.value = formatMoney(total / 2);
+        }
+
+        atualizarMensagensSinal();
+    };
+
+    const adicionarLinhaServico = (servicoId = null, valor = '', quantidade = 1) => {
+        const index = servicosContainer.querySelectorAll('.servico-item-row').length;
+
+        const row = document.createElement('div');
+        row.className = 'servico-item-row row g-2 align-items-end';
+        row.dataset.index = index;
+        row.innerHTML = `
+            <div class="col-md-7">
+                <label class="form-label">Serviço</label>
+                <select class="form-select servico-select" name="servicos[${index}][servico_id]">
+                    ${buildServicoOptions(servicoId)}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Valor</label>
+                <input type="text" class="form-control servico-valor" name="servicos[${index}][valor]" inputmode="numeric" value="${valor}">
+            </div>
+            <div class="col-md-1">
+                <label class="form-label">Qtd.</label>
+                <input type="number" min="1" step="1" class="form-control servico-quantidade" name="servicos[${index}][quantidade]" value="${quantidade}">
+            </div>
+            <div class="col-md-1 d-grid">
+                <button type="button" class="btn btn-outline-danger remover-servico">-</button>
+            </div>
+        `;
+
+        servicosContainer.appendChild(row);
+
+        const select = row.querySelector('.servico-select');
+        const valorInput = row.querySelector('.servico-valor');
+        const quantidadeInput = row.querySelector('.servico-quantidade');
+
+        if (!valor) {
+            const encontrado = servicosCatalogo.find((servico) => String(servico.id) === String(select.value));
+            if (encontrado?.preco) {
+                valorInput.value = encontrado.preco;
+            }
+        }
+
+        if (valorInput.value) {
+            applyMoneyMask(valorInput);
+        }
+
+        select.addEventListener('change', () => {
+            const encontrado = servicosCatalogo.find((servico) => String(servico.id) === String(select.value));
+            if (encontrado?.preco && !precoFinalManual.checked) {
+                valorInput.value = encontrado.preco;
+                applyMoneyMask(valorInput);
+            }
+            recalcularTotal();
+        });
+
+        valorInput.addEventListener('input', () => {
+            applyMoneyMask(valorInput);
+            recalcularTotal();
+        });
+
+        quantidadeInput.addEventListener('input', () => {
+            const quantidadeAtual = Math.max(1, Number(quantidadeInput.value || 1));
+            quantidadeInput.value = String(quantidadeAtual);
+            recalcularTotal();
+        });
+
+        row.querySelector('.remover-servico').addEventListener('click', () => {
+            if (servicosContainer.querySelectorAll('.servico-item-row').length <= 1) {
+                return;
+            }
+
+            row.remove();
+            renumerarItens();
+            recalcularTotal();
+        });
+
+        recalcularTotal();
+    };
+
+    addServicoButton.addEventListener('click', () => adicionarLinhaServico());
+
+    precoFinalManual.addEventListener('change', () => {
+        if (precoFinalManual.checked) {
+            precoFinalInput.readOnly = false;
             return;
         }
 
-        // Interpreta como centavos
-        const number = Number(digits) / 100;
-        e.target.value = fmtsinal.format(number);
+        precoFinalInput.readOnly = true;
+        recalcularTotal();
     });
+
+    precoFinalInput.addEventListener('input', () => {
+        if (precoFinalManual.checked) {
+            applyMoneyMask(precoFinalInput);
+        }
+
+        atualizarMensagensSinal();
+    });
+
+    adicionarLinhaServico();
+
+    sinalInput.addEventListener('input', (e) => {
+        sinalAutomatico = false;
+        applyMoneyMask(e.target);
+        atualizarMensagensSinal();
+    });
+
+    atualizarMensagensSinal();
 </script>
 <?php $__env->stopSection(); ?>
 <?php echo $__env->make('layouts.main', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\SoftWorkSolutions\v0.2\DrihAh\resources\views/comandas/create.blade.php ENDPATH**/ ?>

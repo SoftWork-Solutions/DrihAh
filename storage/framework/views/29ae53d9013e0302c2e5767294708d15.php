@@ -8,7 +8,7 @@
     <form action="/comandas" method="GET">
         <h1>Busque uma ordem de serviço: <?php echo e(request()->get('search')); ?></h1>
         <div class="input-group">
-            <input type="text" name="search" id="search" class="form-control" placeholder="Buscar ordem de serviço por id, nome do cliente ou serviço..." value="<?php echo e(request()->get('search')); ?>">
+            <input type="text" name="search" id="search" class="form-control" placeholder="Buscar ordem de serviço por id, nome ou telefone do cliente ou serviço..." value="<?php echo e(request()->get('search')); ?>">
             <button type="submit" class="btn btn-primary">Buscar</button>
         </div>
     </form>
@@ -46,7 +46,19 @@
             <tr class="align-middle">
                 <th id="comandaId<?php echo e($comanda->id); ?>"><?php echo e($comanda->id); ?></th>
                 <td><?php echo e($comanda->cliente->nome ?? '-'); ?></td>
-                <td><?php echo e($comanda->servico->nome ?? '-'); ?></td>
+                <td>
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($comanda->itens && $comanda->itens->count()): ?>
+                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($comanda->itens->count() > 1): ?>
+                    <?php echo e($comanda->itens->count()); ?> serviços
+                    <?php else: ?>
+                    <?php echo e($comanda->itens->first()->nome_servico); ?>
+
+                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                    <?php else: ?>
+                    <?php echo e($comanda->servico->nome ?? '-'); ?>
+
+                    <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                </td>
                 <td><?php echo e($comanda->preco_final ?? '-'); ?></td>
                 <td><?php echo e($comanda->sinal ?? '-'); ?></td>
                 <td><?php echo e($comanda->tipo_pagamento ?? '-'); ?></td>
@@ -95,11 +107,22 @@
                         </div>
                         <div class="modal-body">
                             <div class="p-3 mb-3 bg-info bg-opacity-10 border border-info rounded">
-                                <p class="fw-bold">Ordem de Serviço #Id <?php echo e($comanda->id); ?> || Serviço prestado: <?php echo e($comanda->servico->nome); ?></p>
+                                <p class="fw-bold">Ordem de Serviço #Id <?php echo e($comanda->id); ?></p>
                                 <p class="fw-bold">Id do CLiente: <?php echo e($comanda->cliente->id); ?> || Telefone do Cliente: <?php echo e($comanda->cliente->telefone); ?></p>
                                 <p class="fw-bold">Nome do Cliente: <?php echo e($comanda->cliente->nome); ?></p>
                                 <p class="fw-bold">Preço Final: <?php echo e($comanda->preco_final); ?> || Sinal pago: <?php echo e($comanda->sinal); ?></p>
                                 <p class="fw-bold">Tipo de pagamento: <?php echo e($comanda->tipo_pagamento); ?> || Status: <?php echo e($comanda->status); ?></p>
+                                <p class="fw-bold mb-1">Serviços:</p>
+                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($comanda->itens && $comanda->itens->count()): ?>
+                                <ul>
+                                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__currentLoopData = $comanda->itens; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                    <li><?php echo e($item->nome_servico); ?> x<?php echo e($item->quantidade ?? 1); ?> — <?php echo e($item->valor); ?></li>
+                                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                                </ul>
+                                <p class="fw-bold">Total de itens para produzir: <?php echo e($comanda->itens->sum('quantidade')); ?></p>
+                                <?php else: ?>
+                                <p><?php echo e($comanda->servico->nome ?? '-'); ?></p>
+                                <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                                 <p class="fw-bold">Observações: </p>
                                 <textarea name="obs" id="obs" style="width: 100%; resize: none;" rows="5" class="text-center rounded" readonly placeholder="--"><?php echo e($comanda->descricao); ?></textarea>
                             </div>

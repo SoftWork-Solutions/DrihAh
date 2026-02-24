@@ -14,19 +14,27 @@ class ClienteController extends Controller
      */
     public function index()
     {
-        $search = request()->get('search');
+        $search = request('search');
+
+        $query = Cliente::query();
 
         if ($search) {
-            $clientes = Cliente::where([
-                ['nome', 'like', '%' . $search . '%'],
-            ])->orWhere([
-                ['telefone', 'like', '%' . $search . '%']
-            ])->orWhere([
-                ['id', 'like', '%' . $search . '%']
-            ])->get();
-        } else {
-            $clientes = Cliente::all();
+            $searchLimpo = trim((string) $search);
+            $searchSemAcento = $this->normalizarTextoBusca($searchLimpo);
+            $searchTelefone = preg_replace('/\D+/', '', $searchLimpo);
+
+            $query->where(function ($subQuery) use ($searchLimpo, $searchSemAcento, $searchTelefone) {
+                $subQuery->where('id', 'like', '%' . $searchLimpo . '%');
+
+                $this->adicionarFiltroSemAcento($subQuery, 'nome', $searchSemAcento);
+
+                if ($searchTelefone !== '') {
+                    $subQuery->orWhereRaw($this->expressaoSomenteDigitos('telefone') . ' like ?', ['%' . $searchTelefone . '%']);
+                }
+            });
         }
+
+        $clientes = $query->get();
         $comandas = Comanda::all();
 
         return view('clientes.index', compact('clientes', 'comandas', 'search'));
@@ -45,6 +53,10 @@ class ClienteController extends Controller
      */
     public function store(Request $request)
     {
+        $request->merge([
+            'telefone' => preg_replace('/\D+/', '', (string) $request->input('telefone')),
+        ]);
+
         $validate = $request->validate([
             'nome' => 'required|min:3|max:255|string',
             'telefone' => 'required|string|min:10',
@@ -84,7 +96,10 @@ class ClienteController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //´
+        $request->merge([
+            'telefone' => preg_replace('/\D+/', '', (string) $request->input('telefone')),
+        ]);
+
         $validate = $request->validate([
             'nome' => 'required|min:3|max:255|string',
             'telefone' => 'required|string|min:10',
@@ -110,5 +125,51 @@ class ClienteController extends Controller
         $cliente->delete();
 
         return redirect('/clientes')->with("msg", "Cliente excluido com sucesso.");
+    }
+
+    private function adicionarFiltroSemAcento($query, string $coluna, string $termo): void
+    {
+        if ($termo === '') {
+            return;
+        }
+
+        $query->orWhereRaw($this->expressaoSemAcento($coluna) . ' like ?', ['%' . $termo . '%']);
+    }
+
+    private function expressaoSemAcento(string $coluna): string
+    {
+        $expressao = "LOWER($coluna)";
+        $mapa = [
+            'á' => 'a', 'à' => 'a', 'ã' => 'a', 'â' => 'a', 'ä' => 'a',
+            'é' => 'e', 'è' => 'e', 'ẽ' => 'e', 'ê' => 'e', 'ë' => 'e',
+            'í' => 'i', 'ì' => 'i', 'ĩ' => 'i', 'î' => 'i', 'ï' => 'i',
+            'ó' => 'o', 'ò' => 'o', 'õ' => 'o', 'ô' => 'o', 'ö' => 'o',
+            'ú' => 'u', 'ù' => 'u', 'ũ' => 'u', 'û' => 'u', 'ü' => 'u',
+            'ç' => 'c',
+        ];
+
+        foreach ($mapa as $comAcento => $semAcento) {
+            $expressao = "REPLACE($expressao, '$comAcento', '$semAcento')";
+        }
+
+        return $expressao;
+    }
+
+    private function expressaoSomenteDigitos(string $coluna): string
+    {
+        return "REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE($coluna, '(', ''), ')', ''), '-', ''), ' ', ''), '.', ''), '+', '')";
+    }
+
+    private function normalizarTextoBusca(string $texto): string
+    {
+        $texto = mb_strtolower(trim($texto), 'UTF-8');
+        return strtr($texto, [
+            'á' => 'a', 'à' => 'a', 'ã' => 'a', 'â' => 'a', 'ä' => 'a',
+            'é' => 'e', 'è' => 'e', 'ẽ' => 'e', 'ê' => 'e', 'ë' => 'e',
+            'í' => 'i', 'ì' => 'i', 'ĩ' => 'i', 'î' => 'i', 'ï' => 'i',
+            'ó' => 'o', 'ò' => 'o', 'õ' => 'o', 'ô' => 'o', 'ö' => 'o',
+            'ú' => 'u', 'ù' => 'u', 'ũ' => 'u', 'û' => 'u', 'ü' => 'u',
+            'ç' => 'c',
+        ]);
     }
 }

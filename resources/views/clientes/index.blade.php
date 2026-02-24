@@ -4,11 +4,27 @@
 
 @section('content')
 
+@php
+$formatarTelefone = function ($telefone) {
+    $digitos = preg_replace('/\D+/', '', (string) $telefone);
+
+    if (strlen($digitos) === 11) {
+        return preg_replace('/(\d{2})(\d{5})(\d{4})/', '($1) $2-$3', $digitos);
+    }
+
+    if (strlen($digitos) === 10) {
+        return preg_replace('/(\d{2})(\d{4})(\d{4})/', '($1) $2-$3', $digitos);
+    }
+
+    return $telefone;
+};
+@endphp
+
 <div id="search-container" class="col-md-12 mb-4 mt-5 pt-5">
     <form action="/clientes" method="GET">
         <h1>Busque um Cliente: {{ request()->get('search') }}</h1>
         <div class="input-group">
-            <input type="text" name="search" id="search" class="form-control form-control-lg " placeholder="Buscar comanda por id, nome do cliente ou serviço..." value="{{ request()->get('search') }}">
+            <input type="text" name="search" id="search" class="form-control form-control-lg " placeholder="Buscar comanda por id, nome do cliente ou telefone..." value="{{ request()->get('search') }}">
             <button type="submit" class="btn btn-primary fs-5">Buscar</button>
         </div>
     </form>
@@ -46,7 +62,7 @@
             <tr>
                 <td class="align-middle ">{{ $cliente->id }}</td>
                 <td class="align-middle ">{{ $cliente->nome }}</td>
-                <td class="align-middle ">{{ $cliente->telefone }}</td>
+                <td class="align-middle ">{{ $formatarTelefone($cliente->telefone) }}</td>
                 <td class="align-middle text-break ">{{ $cliente->descricao }}</td>
                 <td class="align-middle ">
 
@@ -85,7 +101,7 @@
                     @else
                     <div class="p-3 mb-3 bg-info bg-opacity-10 border border-info rounded">
                         <p class="fw-bold">Comanda #Id {{ $comanda->id }} || Serviço prestado: {{ $comanda->servico->nome }}</p>
-                        <p class="fw-bold">Id do CLiente: {{ $comanda->cliente->id }} || Telefone do Cliente: {{ $comanda->cliente->telefone }}</p>
+                        <p class="fw-bold">Id do CLiente: {{ $comanda->cliente->id }} || Telefone do Cliente: {{ $formatarTelefone($comanda->cliente->telefone) }}</p>
                         <p class="fw-bold">Nome do Cliente: {{ $comanda->cliente->nome }}</p>
                         <p class="fw-bold">Preço Final: {{ $comanda->preco_final }} || Sinal pago: {{ $comanda->sinal }}</p>
                         <p class="fw-bold">Tipo de pagamento: {{ $comanda->tipo_pagamento }} || Status:

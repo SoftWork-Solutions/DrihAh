@@ -10,13 +10,17 @@
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background-image: url(img/bgimg.jpeg);
-            background-size: 850px;
-            background-position: center;
-            background-repeat: no-repeat;
+
             line-height: 1.4;
             overflow-wrap: break-word;
 
+        }
+
+        #anotacao {
+            background-image: url(img/bgimg.jpeg);
+            background-size: 780px;
+            background-position: center;
+            background-repeat: no-repeat;
         }
 
         .container {
@@ -53,19 +57,64 @@
             margin-left: 5%;
             margin-right: 5%;
         }
-        
-        #line1{width: 65%;}
-        #line2{width: auto; padding-right: 18px;}
-        #line3{width: 25%;}
-        #line4{width: 18%;}
-        #line5{width: 18%; padding-right: 10px;}
-        #line6{width: 81%; padding-right: 3px;}
-        #line6 > span{font-family: 'Courier New', Courier, monospace; overflow-wrap: break-word;}
-        #line7{width: 74%; padding-right: 1px;}
-        #pagamentoRow{margin:15px 0px;}
-        
-        #header{width: 100%;}
-        #footer{ width: 100%; position: fixed; bottom: 0;}
+
+        .service-row {
+            margin-top: 15px;
+            position: relative;
+        }
+
+        .service-name {
+            display: inline-block;
+            max-width: 75%;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-wrap: break-word;
+        }
+
+        .service-price {
+            float: right;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        #line1 {
+            width: 65%;
+        }
+
+        #line2 {
+            width: auto;
+            padding-right: 18px;
+        }
+
+        #line3 {
+            width: 25%;
+        }
+
+        #line4 {
+            width: 18%;
+        }
+
+        #line5 {
+            width: 18%;
+            padding-right: 10px;
+        }
+
+        #line7 {
+            width: 74%;
+            padding-right: 1px;
+        }
+
+        #pagamentoRow {
+            margin: 15px 0px;
+        }
+
+        #header {
+            width: 100%;
+        }
+
+        #footer {
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+        }
     </style>
 
 </head>
@@ -113,20 +162,6 @@
                 </span>
             </div>
 
-            <div class="row">
-                <span class=> <strong> Observações: </strong>
-                    <div class="line" id="line6">
-                        @if ($comanda->descricao)
-                        <span >
-                            {{ $comanda->descricao }}
-                        </span>
-                        @else
-                        <span> Sem descrição</span>
-                        @endif
-                    </div>
-                </span>
-            </div>
-
             <div class="row" id="pagamentoRow">
                 <span> <strong>Tipo de pagamento: </strong>
                     <div class="line" id="line7">
@@ -137,12 +172,30 @@
 
         </div>
     </div>
+    <div id="anotacao">
 
-    
-        @foreach(range(1,18) as $i) 
-                <div class="rows"></div>
+        @php
+        $itens = collect($itensPdf ?? []);
+        $limiteLinhas = 16;
+        $itensNasLinhas = $itens->take($limiteLinhas);
+        $linhasRestantes = $limiteLinhas - $itensNasLinhas->count();
+        @endphp
+
+        @foreach($itensNasLinhas as $item)
+        <div class="rows service-row">
+            <span class="service-name">{{ $item['nome'] }} x{{ $item['quantidade'] }} | Unit: {{ $item['valor_unitario'] }}</span>
+            <span class="service-price">Total: {{ $item['valor_total'] }}</span>
+        </div>
         @endforeach
-    
+
+        @if($linhasRestantes > 0)
+        @foreach(range(1,$linhasRestantes) as $i)
+        <div class="rows"></div>
+        @endforeach
+        @endif
+        <div class="rows" style="font-size: 24px; text-align: center;">Mercadorias não retiradas em até 30 dias serão encaminhadas para doação</div>
+
+    </div>
     <img src="img/base.png" alt="base" id="footer">
 
 </body>

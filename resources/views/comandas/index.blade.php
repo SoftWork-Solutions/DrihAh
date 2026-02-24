@@ -8,7 +8,7 @@
     <form action="/comandas" method="GET">
         <h1>Busque uma ordem de serviço: {{ request()->get('search') }}</h1>
         <div class="input-group">
-            <input type="text" name="search" id="search" class="form-control" placeholder="Buscar ordem de serviço por id, nome do cliente ou serviço..." value="{{ request()->get('search') }}">
+            <input type="text" name="search" id="search" class="form-control" placeholder="Buscar ordem de serviço por id, nome ou telefone do cliente ou serviço..." value="{{ request()->get('search') }}">
             <button type="submit" class="btn btn-primary">Buscar</button>
         </div>
     </form>
@@ -46,7 +46,17 @@
             <tr class="align-middle">
                 <th id="comandaId{{ $comanda->id }}">{{ $comanda->id }}</th>
                 <td>{{ $comanda->cliente->nome ?? '-' }}</td>
-                <td>{{ $comanda->servico->nome ?? '-' }}</td>
+                <td>
+                    @if ($comanda->itens && $comanda->itens->count())
+                    @if ($comanda->itens->count() > 1)
+                    {{ $comanda->itens->count() }} serviços
+                    @else
+                    {{ $comanda->itens->first()->nome_servico }}
+                    @endif
+                    @else
+                    {{ $comanda->servico->nome ?? '-' }}
+                    @endif
+                </td>
                 <td>{{ $comanda->preco_final ?? '-' }}</td>
                 <td>{{ $comanda->sinal ?? '-' }}</td>
                 <td>{{ $comanda->tipo_pagamento ?? '-' }}</td>
@@ -98,11 +108,22 @@
                         </div>
                         <div class="modal-body">
                             <div class="p-3 mb-3 bg-info bg-opacity-10 border border-info rounded">
-                                <p class="fw-bold">Ordem de Serviço #Id {{ $comanda->id }} || Serviço prestado: {{ $comanda->servico->nome }}</p>
+                                <p class="fw-bold">Ordem de Serviço #Id {{ $comanda->id }}</p>
                                 <p class="fw-bold">Id do CLiente: {{ $comanda->cliente->id }} || Telefone do Cliente: {{ $comanda->cliente->telefone }}</p>
                                 <p class="fw-bold">Nome do Cliente: {{ $comanda->cliente->nome }}</p>
                                 <p class="fw-bold">Preço Final: {{ $comanda->preco_final }} || Sinal pago: {{ $comanda->sinal }}</p>
                                 <p class="fw-bold">Tipo de pagamento: {{ $comanda->tipo_pagamento }} || Status: {{ $comanda->status }}</p>
+                                <p class="fw-bold mb-1">Serviços:</p>
+                                @if ($comanda->itens && $comanda->itens->count())
+                                <ul>
+                                    @foreach ($comanda->itens as $item)
+                                    <li>{{ $item->nome_servico }} x{{ $item->quantidade ?? 1 }} — {{ $item->valor }}</li>
+                                    @endforeach
+                                </ul>
+                                <p class="fw-bold">Total de itens para produzir: {{ $comanda->itens->sum('quantidade') }}</p>
+                                @else
+                                <p>{{ $comanda->servico->nome ?? '-' }}</p>
+                                @endif
                                 <p class="fw-bold">Observações: </p>
                                 <textarea name="obs" id="obs" style="width: 100%; resize: none;" rows="5" class="text-center rounded" readonly placeholder="--">{{ $comanda->descricao }}</textarea>
                             </div>

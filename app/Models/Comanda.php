@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Models\Cliente;
+use App\Models\ComandaItem;
 use App\Models\Servico;
 
 class Comanda extends Model
@@ -31,6 +32,11 @@ class Comanda extends Model
     public function servico()
     {
         return $this->belongsTo(Servico::class);
+    }
+
+    public function itens()
+    {
+        return $this->hasMany(ComandaItem::class)->orderBy('ordem');
     }
 
     protected $casts = [
