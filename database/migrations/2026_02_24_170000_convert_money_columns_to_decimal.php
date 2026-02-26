@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
@@ -12,10 +13,18 @@ return new class extends Migration
             return;
         }
 
-        DB::statement('ALTER TABLE servicos ADD COLUMN preco_decimal DECIMAL(10,2) NULL AFTER preco');
-        DB::statement('ALTER TABLE comandas ADD COLUMN preco_final_decimal DECIMAL(10,2) NULL AFTER preco_final');
-        DB::statement('ALTER TABLE comandas ADD COLUMN sinal_decimal DECIMAL(10,2) NULL AFTER sinal');
-        DB::statement('ALTER TABLE comanda_itens ADD COLUMN valor_decimal DECIMAL(10,2) NULL AFTER valor');
+        Schema::table('servicos', function (Blueprint $table) {
+            $table->decimal('preco_decimal', 10, 2)->nullable()->after('preco');
+        });
+
+        Schema::table('comandas', function (Blueprint $table) {
+            $table->decimal('preco_final_decimal', 10, 2)->nullable()->after('preco_final');
+            $table->decimal('sinal_decimal', 10, 2)->nullable()->after('sinal');
+        });
+
+        Schema::table('comanda_itens', function (Blueprint $table) {
+            $table->decimal('valor_decimal', 10, 2)->nullable()->after('valor');
+        });
 
         foreach (DB::table('servicos')->select('id', 'preco')->cursor() as $servico) {
             DB::table('servicos')->where('id', $servico->id)->update([
@@ -36,15 +45,40 @@ return new class extends Migration
             ]);
         }
 
-        DB::statement('ALTER TABLE servicos DROP COLUMN preco');
-        DB::statement('ALTER TABLE comandas DROP COLUMN preco_final');
-        DB::statement('ALTER TABLE comandas DROP COLUMN sinal');
-        DB::statement('ALTER TABLE comanda_itens DROP COLUMN valor');
+        Schema::table('servicos', function (Blueprint $table) {
+            $table->dropColumn('preco');
+        });
 
-        DB::statement('ALTER TABLE servicos CHANGE COLUMN preco_decimal preco DECIMAL(10,2) NOT NULL');
-        DB::statement('ALTER TABLE comandas CHANGE COLUMN preco_final_decimal preco_final DECIMAL(10,2) NOT NULL');
-        DB::statement('ALTER TABLE comandas CHANGE COLUMN sinal_decimal sinal DECIMAL(10,2) NULL');
-        DB::statement('ALTER TABLE comanda_itens CHANGE COLUMN valor_decimal valor DECIMAL(10,2) NOT NULL');
+        Schema::table('comandas', function (Blueprint $table) {
+            $table->dropColumn(['preco_final', 'sinal']);
+        });
+
+        Schema::table('comanda_itens', function (Blueprint $table) {
+            $table->dropColumn('valor');
+        });
+
+        Schema::table('servicos', function (Blueprint $table) {
+            $table->renameColumn('preco_decimal', 'preco');
+        });
+        Schema::table('servicos', function (Blueprint $table) {
+            $table->decimal('preco', 10, 2)->nullable(false)->change();
+        });
+
+        Schema::table('comandas', function (Blueprint $table) {
+            $table->renameColumn('preco_final_decimal', 'preco_final');
+            $table->renameColumn('sinal_decimal', 'sinal');
+        });
+        Schema::table('comandas', function (Blueprint $table) {
+            $table->decimal('preco_final', 10, 2)->nullable(false)->change();
+            $table->decimal('sinal', 10, 2)->nullable()->change();
+        });
+
+        Schema::table('comanda_itens', function (Blueprint $table) {
+            $table->renameColumn('valor_decimal', 'valor');
+        });
+        Schema::table('comanda_itens', function (Blueprint $table) {
+            $table->decimal('valor', 10, 2)->nullable(false)->change();
+        });
     }
 
     public function down(): void
@@ -53,10 +87,18 @@ return new class extends Migration
             return;
         }
 
-        DB::statement('ALTER TABLE servicos ADD COLUMN preco_texto VARCHAR(255) NULL AFTER preco');
-        DB::statement('ALTER TABLE comandas ADD COLUMN preco_final_texto VARCHAR(255) NULL AFTER preco_final');
-        DB::statement('ALTER TABLE comandas ADD COLUMN sinal_texto VARCHAR(255) NULL AFTER sinal');
-        DB::statement('ALTER TABLE comanda_itens ADD COLUMN valor_texto VARCHAR(255) NULL AFTER valor');
+        Schema::table('servicos', function (Blueprint $table) {
+            $table->string('preco_texto')->nullable()->after('preco');
+        });
+
+        Schema::table('comandas', function (Blueprint $table) {
+            $table->string('preco_final_texto')->nullable()->after('preco_final');
+            $table->string('sinal_texto')->nullable()->after('sinal');
+        });
+
+        Schema::table('comanda_itens', function (Blueprint $table) {
+            $table->string('valor_texto')->nullable()->after('valor');
+        });
 
         foreach (DB::table('servicos')->select('id', 'preco')->cursor() as $servico) {
             DB::table('servicos')->where('id', $servico->id)->update([
@@ -77,15 +119,40 @@ return new class extends Migration
             ]);
         }
 
-        DB::statement('ALTER TABLE servicos DROP COLUMN preco');
-        DB::statement('ALTER TABLE comandas DROP COLUMN preco_final');
-        DB::statement('ALTER TABLE comandas DROP COLUMN sinal');
-        DB::statement('ALTER TABLE comanda_itens DROP COLUMN valor');
+        Schema::table('servicos', function (Blueprint $table) {
+            $table->dropColumn('preco');
+        });
 
-        DB::statement('ALTER TABLE servicos CHANGE COLUMN preco_texto preco VARCHAR(255) NOT NULL');
-        DB::statement('ALTER TABLE comandas CHANGE COLUMN preco_final_texto preco_final VARCHAR(255) NOT NULL');
-        DB::statement('ALTER TABLE comandas CHANGE COLUMN sinal_texto sinal VARCHAR(255) NULL');
-        DB::statement('ALTER TABLE comanda_itens CHANGE COLUMN valor_texto valor VARCHAR(255) NOT NULL');
+        Schema::table('comandas', function (Blueprint $table) {
+            $table->dropColumn(['preco_final', 'sinal']);
+        });
+
+        Schema::table('comanda_itens', function (Blueprint $table) {
+            $table->dropColumn('valor');
+        });
+
+        Schema::table('servicos', function (Blueprint $table) {
+            $table->renameColumn('preco_texto', 'preco');
+        });
+        Schema::table('servicos', function (Blueprint $table) {
+            $table->string('preco')->nullable(false)->change();
+        });
+
+        Schema::table('comandas', function (Blueprint $table) {
+            $table->renameColumn('preco_final_texto', 'preco_final');
+            $table->renameColumn('sinal_texto', 'sinal');
+        });
+        Schema::table('comandas', function (Blueprint $table) {
+            $table->string('preco_final')->nullable(false)->change();
+            $table->string('sinal')->nullable()->change();
+        });
+
+        Schema::table('comanda_itens', function (Blueprint $table) {
+            $table->renameColumn('valor_texto', 'valor');
+        });
+        Schema::table('comanda_itens', function (Blueprint $table) {
+            $table->string('valor')->nullable(false)->change();
+        });
     }
 
     private function toDecimal($value): float
