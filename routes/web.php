@@ -3,6 +3,7 @@
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ServicoController;
 use App\Http\Controllers\ComandaController;
+use App\Http\Controllers\FinanceiroController;
 use App\Http\Controllers\InvoicePdf;
 use App\Models\Cliente;
 use App\Models\Comanda;
@@ -55,6 +56,11 @@ Route::controller(ComandaController::class)->prefix('comandas')->group(function 
 
 Route::controller(InvoicePdf::class)->prefix('pdf')->group(function () {
     Route::get('/{id}', 'generate')->name('invoices.generate');
+});
+
+Route::controller(FinanceiroController::class)->group(function () {
+    Route::get('/financeiro', [FinanceiroController::class, 'index'])->name('financeiro.index');
+
 });
 
 });
