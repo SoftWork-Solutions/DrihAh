@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -12,7 +12,9 @@ return new class extends Migration
             return;
         }
 
-        DB::statement('ALTER TABLE entradas MODIFY valor DECIMAL(10,2) NOT NULL');
+        Schema::table('entradas', function (Blueprint $table) {
+            $table->decimal('valor', 10, 2)->nullable(false)->change();
+        });
     }
 
     public function down(): void
@@ -21,6 +23,8 @@ return new class extends Migration
             return;
         }
 
-        DB::statement('ALTER TABLE entradas MODIFY valor INT NOT NULL');
+        Schema::table('entradas', function (Blueprint $table) {
+            $table->integer('valor')->nullable(false)->change();
+        });
     }
 };

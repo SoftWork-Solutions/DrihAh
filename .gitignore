@@ -24,6 +24,16 @@ Homestead.json
 
 /public/build
 /storage/pail
+/database/database.sqlite
+/storage/app/*
+!/storage/app/.gitignore
+!/storage/app/public/
+/storage/framework/*
+!/storage/framework/.gitignore
+/storage/logs/*
+!/storage/logs/.gitignore
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
 .env.backup
 .env.production
 .phpactor.json

@@ -91,3 +91,35 @@ Expandir o fluxo de OS para suportar múltiplos serviços por ordem, melhorar im
 - Revisar impacto de busca sem acento em volume alto (potencial custo de query).
 - Próximo passo recomendado: ampliar testes automatizados de cálculo monetário e ordenação.
 
+---
+
+## Adendo — 26/02/2026 (compatibilidade de migrações e versionamento local)
+
+### Contexto do problema em outro ambiente
+- Ao executar `php artisan migrate:fresh --seed`, houve falha na migration `2026_02_24_171000_alter_entradas_valor_to_decimal` em ambiente com `DB_CONNECTION=sqlite`.
+- Erro observado: uso de SQL específico de MySQL (`ALTER TABLE ... MODIFY ...`), incompatível com SQLite.
+
+### Correções aplicadas
+- Migration `database/migrations/2026_02_24_171000_alter_entradas_valor_to_decimal.php`:
+	- removido `DB::statement('ALTER TABLE entradas MODIFY ...')`;
+	- adotado padrão Laravel/Eloquent com `Schema::table(...)->change()` para `up()` e `down()`.
+- Migration `database/migrations/2026_02_24_170000_convert_money_columns_to_decimal.php`:
+	- removidos SQLs brutos (`DB::statement`) em favor de `Schema::table` + `Blueprint` (add/drop/rename/change), mantendo a mesma regra de conversão de dados.
+
+### Validação executada
+- MySQL/local:
+	- `php artisan migrate:fresh --seed --force` ✅
+- SQLite (simulando ambiente do colega):
+	- `DB_CONNECTION=sqlite`
+	- `DB_DATABASE=database/database.sqlite`
+	- `php artisan migrate:fresh --seed --force` ✅
+
+### Ajuste de versionamento (Git)
+- Arquivo local de banco SQLite removido do versionamento para evitar conflitos entre máquinas:
+	- adicionado em `.gitignore`: `/database/database.sqlite`
+	- aplicado `git rm --cached database/database.sqlite` (arquivo permanece local).
+
+### Conclusão
+- A causa raiz não era cache de `storage`; era incompatibilidade de sintaxe SQL entre MySQL e SQLite.
+- Com as migrations em `Schema Builder`, o fluxo ficou portável entre ambientes de desenvolvimento.
+

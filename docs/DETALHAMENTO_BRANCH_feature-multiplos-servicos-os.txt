@@ -3,6 +3,11 @@ Branch: feature/multiplos-servicos-os
 Data de geração: 24/02/2026
 Status de commits na branch: sem commits (apenas alterações locais)
 
+ATUALIZAÇÃO TÉCNICA: 26/02/2026
+- Revisão de compatibilidade de migrations entre MySQL e SQLite.
+- Correção aplicada para eliminar SQL específico de MySQL que quebrava em SQLite.
+- Ajuste de versionamento para remover database/database.sqlite do repositório.
+
 ====================================================================
 1) ESCOPO DOCUMENTADO
 ====================================================================
@@ -258,6 +263,51 @@ Mudança linha a linha (por bloco):
 Porquê: PDF precisava exibir quantidade + unitário + total por linha, com precisão monetária.
 
 4.9) app/Http/Controllers/ClienteController.php
+
+====================================================================
+5) ADENDO TÉCNICO — COMPATIBILIDADE SQLITE/MYSQL (26/02/2026)
+====================================================================
+
+5.1) Sintoma observado
+- Em ambiente com SQLite, o comando `php artisan migrate:fresh --seed` falhava na migration:
+  - `database/migrations/2026_02_24_171000_alter_entradas_valor_to_decimal.php`
+- Erro: `near "MODIFY": syntax error`.
+
+5.2) Causa raiz
+- Uso de SQL bruto com `ALTER TABLE ... MODIFY ...`.
+- `MODIFY` é sintaxe de MySQL e não é suportada pelo SQLite.
+
+5.3) Correções aplicadas
+
+A) Migration `2026_02_24_171000_alter_entradas_valor_to_decimal.php`
+- Antes:
+  - `DB::statement('ALTER TABLE entradas MODIFY valor DECIMAL(10,2) NOT NULL')`
+  - `DB::statement('ALTER TABLE entradas MODIFY valor INT NOT NULL')`
+- Depois:
+  - `Schema::table('entradas', function (Blueprint $table) { ...->change(); })`
+  - Mantido mesmo resultado funcional para `up()` e `down()`.
+
+B) Migration `2026_02_24_170000_convert_money_columns_to_decimal.php`
+- Refatorada para padrão `Schema::table` + `Blueprint` (sem `DB::statement`).
+- Mantida a lógica de migração de dados (loops com `DB::table(...)->update(...)`).
+- Estrutura final permanece equivalente: colunas monetárias convertidas para decimal/numeric.
+
+5.4) Validação executada
+- Execução em MySQL: `php artisan migrate:fresh --seed --force` => sucesso.
+- Execução em SQLite (forçando `DB_CONNECTION=sqlite` e arquivo local) => sucesso.
+- Confirmação de schema SQLite via `PRAGMA table_info(...)`:
+  - campos monetários resultaram em afinidade `numeric`.
+
+5.5) Versionamento de ambiente local
+- Ajustado `.gitignore` para ignorar `database/database.sqlite`.
+- Remoção do índice Git sem apagar arquivo local:
+  - `git rm --cached database/database.sqlite`
+- Motivo: evitar conflitos de estado local de banco entre desenvolvedores.
+
+5.6) Conclusão do adendo
+- O problema não era cache de `storage`.
+- O problema era diferença de dialeto SQL entre bancos.
+- Com o uso de Schema Builder (`Schema::table` / `change`), as migrations ficam portáveis para ambientes distintos.
 Ranges alterados detectados:
 - index completamente reestruturado para busca robusta
 - store/update com merge de telefone sanitizado antes da validação
