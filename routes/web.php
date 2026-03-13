@@ -61,6 +61,28 @@ Route::controller(InvoicePdf::class)->prefix('pdf')->group(function () {
 Route::controller(FinanceiroController::class)->group(function () {
     Route::get('/financeiro', [FinanceiroController::class, 'index'])->name('financeiro.index');
 
+    Route::get('/financeiro/open-cash', [FinanceiroController::class, 'openCash'])->name('financeiro.open_cash');
+    Route::post('/financeiro/open-cash', [FinanceiroController::class, 'storeOpenCash'])->name('financeiro.open_cash.store');
+
+    Route::get('/financeiro/bills-to-pay', [FinanceiroController::class, 'billsToPay'])->name('financeiro.bills_to_pay');
+    Route::post('/financeiro/bills-to-pay', [FinanceiroController::class, 'storeBillsToPay'])->name('financeiro.bills_to_pay.store');
+    Route::get('/financeiro/pay-gerent', [FinanceiroController::class, 'payGerent'])->name('financeiro.pay_gerent');
+
+    Route::get('/financeiro/bills-to-receive', [FinanceiroController::class, 'billsToReceive'])->name('financeiro.bills_to_receive');
+    Route::post('/financeiro/bills-to-receive', [FinanceiroController::class, 'storeBillsToReceive'])->name('financeiro.bills_to_receive.store');
+    Route::get('/financeiro/receive-gerent', [FinanceiroController::class, 'receiveGerent'])->name('financeiro.receive_gerent');
+
+    Route::get('/financeiro/payments-cash', [FinanceiroController::class, 'paymentsCash'])->name('financeiro.payments_cash');
+    Route::post('/financeiro/payments-cash', [FinanceiroController::class, 'storePaymentsCash'])->name('financeiro.payments_cash.store');
+    Route::get('/financeiro/close-cash', [FinanceiroController::class, 'paymentsCash'])->name('financeiro.close_cash');
+
+    Route::get('/financeiro/reports', [FinanceiroController::class, 'reports'])->name('financeiro.reports');
+    Route::get('/financeiro/report-day', [FinanceiroController::class, 'reportDay'])->name('financeiro.report_day');
+    Route::get('/financeiro/report-week', [FinanceiroController::class, 'reportWeek'])->name('financeiro.report_week');
+    Route::get('/financeiro/report-month', [FinanceiroController::class, 'reportMonth'])->name('financeiro.report_month');
+    Route::get('/financeiro/report-year', [FinanceiroController::class, 'reportYear'])->name('financeiro.report_year');
+    Route::match(['get','post'], '/financeiro/report-periodic', [FinanceiroController::class, 'reportPeriodic'])->name('financeiro.report_periodic');
+
 });
 
 });
