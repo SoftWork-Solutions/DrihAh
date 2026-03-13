@@ -22,7 +22,7 @@
             <tr style="background-color: #333; color: #fff; text-align:center">
                 <td class="border-1px-table">Total de Dia: <br>R$ {{ $total ?? '0,00' }}</td>
                 <td class="border-1px-table">Total de Desconto: R$<br> {{ $discount ?? '0,00' }}</td>
-                <td class="border-1px-table">Total de Dinheiro: R$ <br>{{ $cash ?? '0,00' }}</td>
+                <td class="border-1px-table">Total de Troco: R$ <br>{{ $troco ?? '0,00' }}</td>
                 <td class="border-1px-table">Total de Troco: R$ <br>{{ $change ?? '0,00' }}</td>
             </tr>
 

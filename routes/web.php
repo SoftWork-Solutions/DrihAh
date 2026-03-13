@@ -67,10 +67,12 @@ Route::controller(FinanceiroController::class)->group(function () {
     Route::get('/financeiro/bills-to-pay', [FinanceiroController::class, 'billsToPay'])->name('financeiro.bills_to_pay');
     Route::post('/financeiro/bills-to-pay', [FinanceiroController::class, 'storeBillsToPay'])->name('financeiro.bills_to_pay.store');
     Route::get('/financeiro/pay-gerent', [FinanceiroController::class, 'payGerent'])->name('financeiro.pay_gerent');
+    Route::get('/financeiro/pay-gerent/{id}/paid', [FinanceiroController::class, 'markPaid'])->name('financeiro.pay_gerent.paid');
 
     Route::get('/financeiro/bills-to-receive', [FinanceiroController::class, 'billsToReceive'])->name('financeiro.bills_to_receive');
     Route::post('/financeiro/bills-to-receive', [FinanceiroController::class, 'storeBillsToReceive'])->name('financeiro.bills_to_receive.store');
     Route::get('/financeiro/receive-gerent', [FinanceiroController::class, 'receiveGerent'])->name('financeiro.receive_gerent');
+    Route::get('/financeiro/receive-gerent/{id}/received', [FinanceiroController::class, 'markReceived'])->name('financeiro.receive_gerent.received');
 
     Route::get('/financeiro/payments-cash', [FinanceiroController::class, 'paymentsCash'])->name('financeiro.payments_cash');
     Route::post('/financeiro/payments-cash', [FinanceiroController::class, 'storePaymentsCash'])->name('financeiro.payments_cash.store');

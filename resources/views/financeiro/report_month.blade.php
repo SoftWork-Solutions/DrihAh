@@ -24,7 +24,7 @@
             @foreach($weeks as $week)
             <tr style="background-color: #333; color: #fff; text-align:center">
                 <td class="border-1px-table">{{ $week['label'] }}</td>
-                <td class="border-1px-table">Total: R$ {{ $week['total'] ?? '0,00' }}<br> Troco: R$ {{ $week['change'] ?? '0,00' }}</td>
+                <td class="border-1px-table">Total: R$ {{ $week['total'] ?? '0,00' }}<br> Troco: R$ {{ $week['troco'] ?? '0,00' }}</td>
                 <td class="border-1px-table">Total de Desconto: <br> R$ {{ $week['discount'] ?? '0,00' }}</td>
                 <td class="border-1px-table">R$ {{ $week['credits'] ?? '0,00' }}</td>
                 <td class="border-1px-table">R$ {{ $week['debits'] ?? '0,00' }}</td>

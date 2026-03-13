@@ -3,26 +3,42 @@
 @section('title', 'Financeiro')
 
 @section('content')
-<section class="bgcolor-green-dark">
-                <header>
-                    <h1 class="fontzero">Menu de Navegação</h1>
-                    <p class="text-center link-bgcolor-green-dark font-text-light-extra font-weight-heavy">
-                        <a href="{{ route('financeiro.index') }}" >HOME</a>
-                        <a href="{{ route('financeiro.open_cash') }}" >ABERTURA</a>
-                        <a href="{{ route('financeiro.bills_to_pay') }}" >CONTAS A PAGAR</a>
-                        <a href="{{ route('financeiro.bills_to_receive') }}" >CONTAS A RECEBER</a>
-                        <a href="{{ route('financeiro.payments_cash') }}" >PAGAMENTO CAIXA</a>
-                        <a href="{{ route('financeiro.reports') }}" >RELATÓRIOS</a>
-                    </p>
-                    <div class="clear"></div>
-                </header>
-            </section>
+<section class="bgcolor-white section_main">
+    <h1 class="fontzero">Painel Financeiro</h1>
+    <div class="espaco"></div>
 
-            @yield('content')
-        </main>
+    <div class="divisor3 bgcolor-green-dark">
+        <div class="espaco"></div>
+        <p class="text-center font-text-light-extra font-weight-heavy">Saldo Atual</p>
+        <p class="text-center font-text-light-extra font-weight-normal">R$ {{ number_format($saldo ?? 0, 2, ',', '.') }}</p>
+        <div class="espaco"></div>
+    </div>
 
-        <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJ+4m+2fmb1UIyFQJ/AJ3p9BEtKzQtA2b6b4w=" crossorigin="anonymous"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js" integrity="sha512-ZHeoA2h12aKZFTUl3W4eVfR+LXuBTgV2ycnaEbWciU1larC8vQglIVVJYd0+KYz8yG41GGlc1W3g7lSIB6pF6Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-maskmoney/3.0.2/jquery.maskMoney.min.js" integrity="sha512-MC6PvY9uOoJtQ7z3XGcD4xvDfxJ2kH2s3Fp6iDWKjLe1X9b8e8ivXKUuD2U1pjevYV+6GWs8bX2ZUIw7Y6nLbg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-        <script src="{{ asset('js/financeiro.js') }}"></script>
+    <div class="divisor3 bgcolor-red-dark">
+        <div class="espaco"></div>
+        <p class="text-center font-text-light-extra font-weight-heavy">Total a Pagar</p>
+        <p class="text-center font-text-light-extra font-weight-normal">R$ {{ number_format($totalPagar ?? 0, 2, ',', '.') }}</p>
+        <div class="espaco"></div>
+    </div>
+
+    <div class="divisor3 bgcolor-blue-dark">
+        <div class="espaco"></div>
+        <p class="text-center font-text-light-extra font-weight-heavy">Total a Receber</p>
+        <p class="text-center font-text-light-extra font-weight-normal">R$ {{ number_format($totalReceber ?? 0, 2, ',', '.') }}</p>
+        <div class="espaco"></div>
+    </div>
+
+    <div class="espaco-normal"></div>
+
+    <div class="text-center">
+        <a href="{{ route('financeiro.open_cash') }}" class="link-bgcolor-green-dark-b color-white font-weight-heavy">Abrir Caixa</a>
+        <a href="{{ route('financeiro.bills_to_pay') }}" class="link-bgcolor-red-dark-b color-white font-weight-heavy">Contas a Pagar</a>
+        <a href="{{ route('financeiro.bills_to_receive') }}" class="link-bgcolor-green-dark color-white font-weight-heavy">Contas a Receber</a>
+        <a href="{{ route('financeiro.pay_gerent') }}" class="link-bgcolor-blue-dark color-white font-weight-heavy">Pagamentos Enviados</a>
+        <a href="{{ route('financeiro.receive_gerent') }}" class="link-bgcolor-blue-dark color-white font-weight-heavy">Pagamentos Recebidos</a>
+        <a href="{{ route('financeiro.reports') }}" class="link-bgcolor-yellow-dark color-white font-weight-heavy">Relatórios</a>
+    </div>
+
+    <div class="espaco-min"></div>
+</section>
 @endsection

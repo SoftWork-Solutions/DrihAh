@@ -24,7 +24,7 @@
             @foreach($months as $month)
             <tr style="background-color: #333; color: #fff; text-align:center">
                 <td class="border-1px-table">{{ $month['label'] }}</td>
-                <td class="border-1px-table">Total: R$ {{ $month['total'] ?? '0,00' }}<br> Troco: R$ {{ $month['change'] ?? '0,00' }}</td>
+                <td class="border-1px-table">Total: R$ {{ $month['total'] ?? '0,00' }}<br> Troco: R$ {{ $month['troco'] ?? '0,00' }}</td>
                 <td class="border-1px-table">Total de Desconto: <br> R$ {{ $month['discount'] ?? '0,00' }}</td>
                 <td class="border-1px-table">R$ {{ $month['credits'] ?? '0,00' }}</td>
                 <td class="border-1px-table">R$ {{ $month['debits'] ?? '0,00' }}</td>

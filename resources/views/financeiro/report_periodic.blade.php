@@ -51,7 +51,7 @@
             @foreach($period as $day)
             <tr style="background-color: #333; color: #fff; text-align:center">
                 <td class="border-1px-table">{{ $day['date'] }}</td>
-                <td class="border-1px-table">Total: R$ {{ $day['total'] ?? '0,00' }}<br> Troco: R$ {{ $day['change'] ?? '0,00' }}</td>
+                <td class="border-1px-table">Total: R$ {{ $day['total'] ?? '0,00' }}<br> Troco: R$ {{ $day['troco'] ?? '0,00' }}</td>
                 <td class="border-1px-table">Total de Desconto: <br> R$ {{ $day['discount'] ?? '0,00' }}</td>
                 <td class="border-1px-table">R$ {{ $day['credits'] ?? '0,00' }}</td>
                 <td class="border-1px-table">R$ {{ $day['debits'] ?? '0,00' }}</td>

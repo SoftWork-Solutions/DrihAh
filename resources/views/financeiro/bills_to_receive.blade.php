@@ -13,6 +13,14 @@
 
     <form method="post" action="{{ route('financeiro.bills_to_receive.store') }}">
         @csrf
+        <label class="font-weight-heavy font-text-light-extra">Cliente</label>
+        <select name="client_id" required class="border-1px font-text-light">
+            <option value="">Selecione um cliente</option>
+            @foreach($clientes as $cliente)
+                <option value="{{ $cliente->id }}">{{ $cliente->nome }}</option>
+            @endforeach
+        </select>
+
         <label class="font-weight-heavy font-text-light-extra">Descrição da Conta</label>
         <input type="text" name="description" required class="border-1px font-text-light">
 

@@ -2,73 +2,163 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AberturaCaixa;
+use App\Models\CaixaPagamento;
+use App\Models\Cliente;
+use App\Models\ContaPagar;
+use App\Models\ContaReceber;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class FinanceiroController extends Controller
 {
     public function index()
     {
-        return view('financeiro.index');
+        $saldo = AberturaCaixa::latest('created_at')->first()?->saldo ?? 0;
+
+        $totalPagar = ContaPagar::where('status', 0)->sum('valor');
+        $totalReceber = ContaReceber::where('status', 0)->sum('valor');
+
+        return view('financeiro.index', compact('saldo', 'totalPagar', 'totalReceber'));
     }
 
     public function openCash()
     {
-        return view('financeiro.open_cash');
+        $last = AberturaCaixa::latest('created_at')->first();
+
+        return view('financeiro.open_cash', [
+            'last' => $last,
+        ]);
     }
 
     public function storeOpenCash(Request $request)
     {
-        $request->validate(["cash" => "required"]);
+        $request->validate([
+            'cash' => 'required|numeric',
+        ]);
 
-        return redirect()->route('financeiro.open_cash')->with('msg', 'Caixa aberto com R$ ' . $request->input('cash'));
+        AberturaCaixa::create([
+            'saldo' => $request->input('cash'),
+            'nome' => Auth::user()?->name ?? 'Usuário',
+        ]);
+
+        return redirect()->route('financeiro.open_cash')->with('msg', 'Caixa aberto com R$ ' . number_format($request->input('cash'), 2, ',', '.'));
     }
 
     public function billsToPay()
     {
-        return view('financeiro.bills_to_pay');
+        $bills = ContaPagar::with('cliente')->orderBy('data_vencimento')->get();
+        $clientes = Cliente::orderBy('nome')->get();
+
+        return view('financeiro.bills_to_pay', compact('bills', 'clientes'));
     }
 
     public function storeBillsToPay(Request $request)
     {
-        $request->validate(["description" => "required", "value" => "required", "date" => "required"]);
+        $request->validate([
+            'client_id' => 'required|exists:clientes,id',
+            'description' => 'required|string',
+            'value' => 'required|numeric',
+            'date' => 'required|date',
+        ]);
+
+        ContaPagar::create([
+            'cliente_id' => $request->input('client_id'),
+            'descricao' => $request->input('description'),
+            'valor' => $request->input('value'),
+            'quantidade_parcelas' => 1,
+            'status' => 0,
+            'data_vencimento' => $request->input('date'),
+        ]);
 
         return redirect()->route('financeiro.bills_to_pay')->with('msg', 'Conta a pagar cadastrada.');
     }
 
     public function payGerent()
     {
-        return view('financeiro.pay_gerent', [
-            'bills' => [],
-        ]);
+        $bills = ContaPagar::with('cliente')->orderBy('data_vencimento')->get();
+
+        return view('financeiro.pay_gerent', compact('bills'));
+    }
+
+    public function markPaid(int $id)
+    {
+        $bill = ContaPagar::findOrFail($id);
+        $bill->update(['status' => 1]);
+
+        return redirect()->route('financeiro.pay_gerent')->with('msg', 'Conta marcada como paga.');
     }
 
     public function billsToReceive()
     {
-        return view('financeiro.bills_to_receive');
+        $bills = ContaReceber::with('cliente')->orderBy('data_vencimento')->get();
+        $clientes = Cliente::orderBy('nome')->get();
+
+        return view('financeiro.bills_to_receive', compact('bills', 'clientes'));
     }
 
     public function storeBillsToReceive(Request $request)
     {
-        $request->validate(["description" => "required", "value" => "required", "date" => "required"]);
+        $request->validate([
+            'client_id' => 'required|exists:clientes,id',
+            'description' => 'required|string',
+            'value' => 'required|numeric',
+            'date' => 'required|date',
+        ]);
+
+        ContaReceber::create([
+            'cliente_id' => $request->input('client_id'),
+            'descricao' => $request->input('description'),
+            'valor' => $request->input('value'),
+            'quantidade_parcelas' => 1,
+            'status' => 0,
+            'data_vencimento' => $request->input('date'),
+        ]);
 
         return redirect()->route('financeiro.bills_to_receive')->with('msg', 'Conta a receber cadastrada.');
     }
 
     public function receiveGerent()
     {
-        return view('financeiro.receive_gerent', [
-            'bills' => [],
-        ]);
+        $bills = ContaReceber::with('cliente')->orderBy('data_vencimento')->get();
+
+        return view('financeiro.receive_gerent', compact('bills'));
+    }
+
+    public function markReceived(int $id)
+    {
+        $bill = ContaReceber::findOrFail($id);
+        $bill->update(['status' => 1]);
+
+        return redirect()->route('financeiro.receive_gerent')->with('msg', 'Conta marcada como recebida.');
     }
 
     public function paymentsCash()
     {
-        return view('financeiro.payments_cash');
+        $payments = CaixaPagamento::with('cliente')->orderByDesc('created_at')->get();
+        $clientes = Cliente::orderBy('nome')->get();
+
+        return view('financeiro.payments_cash', compact('payments', 'clientes'));
     }
 
     public function storePaymentsCash(Request $request)
     {
-        $request->validate(["total" => "required", "discount" => "required", "payment" => "required"]);
+        $request->validate([
+            'client_id' => 'nullable|exists:clientes,id',
+            'total' => 'required|numeric',
+            'discount' => 'required|numeric',
+            'payment' => 'required|numeric',
+        ]);
+
+        $change = $request->input('payment') - $request->input('total');
+
+        CaixaPagamento::create([
+            'cliente_id' => $request->input('client_id'),
+            'total' => $request->input('total'),
+            'desconto' => $request->input('discount'),
+            'tipo_pagamento' => 'dinheiro',
+            'troco' => $change,
+        ]);
 
         return redirect()->route('financeiro.payments_cash')->with('msg', 'Pagamento registrado.');
     }
@@ -80,27 +170,100 @@ class FinanceiroController extends Controller
 
     public function reportDay()
     {
-        return view('financeiro.report_day');
+        $today = now()->toDateString();
+
+        $totals = CaixaPagamento::whereDate('created_at', $today)
+            ->selectRaw('SUM(total) as total, SUM(desconto) as discount, SUM(troco) as troco')
+            ->first();
+
+        return view('financeiro.report_day', [
+            'total' => $totals->total ?? 0,
+            'discount' => $totals->discount ?? 0,
+            'troco' => $totals->troco ?? 0,
+            'credits' => 0,
+            'debits' => 0,
+            'revenue' => 0,
+        ]);
     }
 
     public function reportWeek()
     {
+        $weekStart = now()->startOfWeek();
+        $weekEnd = now()->endOfWeek();
+
+        $data = [];
+        for ($day = $weekStart->copy(); $day->lte($weekEnd); $day->addDay()) {
+            $totals = CaixaPagamento::whereDate('created_at', $day)
+                ->selectRaw('SUM(total) as total, SUM(desconto) as discount, SUM(troco) as troco')
+                ->first();
+
+            $data[] = [
+                'label' => $day->format('l'),
+                'total' => $totals->total ?? 0,
+                'discount' => $totals->discount ?? 0,
+                'troco' => $totals->troco ?? 0,
+                'credits' => 0,
+                'debits' => 0,
+                'revenue' => 0,
+            ];
+        }
+
         return view('financeiro.report_week', [
-            'week' => [],
+            'week' => $data,
         ]);
     }
 
     public function reportMonth()
     {
+        $start = now()->startOfMonth();
+        $end = now()->endOfMonth();
+
+        $data = [];
+        for ($date = $start->copy(); $date->lte($end); $date->addWeek()) {
+            $totals = CaixaPagamento::whereBetween('created_at', [$date, $date->copy()->endOfWeek()])
+                ->selectRaw('SUM(total) as total, SUM(desconto) as discount, SUM(troco) as troco')
+                ->first();
+
+            $data[] = [
+                'label' => $date->format('W').'ª Semana',
+                'total' => $totals->total ?? 0,
+                'discount' => $totals->discount ?? 0,
+                'troco' => $totals->troco ?? 0,
+                'credits' => 0,
+                'debits' => 0,
+                'revenue' => 0,
+            ];
+        }
+
         return view('financeiro.report_month', [
-            'weeks' => [],
+            'weeks' => $data,
         ]);
     }
 
     public function reportYear()
     {
+        $data = [];
+        for ($m = 1; $m <= 12; $m++) {
+            $start = now()->startOfYear()->month($m);
+            $end = $start->copy()->endOfMonth();
+
+            $totals = CaixaPagamento::whereBetween('created_at', [$start, $end])
+                ->selectRaw('SUM(total) as total, SUM(desconto) as discount, SUM(troco) as troco')
+                ->first();
+
+            $data[] = [
+                'label' => $start->format('F'),
+                'total' => $totals->total ?? 0,
+                'discount' => $totals->discount ?? 0,
+                'troco' => $totals->troco ?? 0,
+                'credits' => 0,
+                'debits' => 0,
+                'revenue' => 0,
+            ];
+        }
+
         return view('financeiro.report_year', [
-            'months' => [],
+            'months' => $data,
         ]);
     }
 
@@ -112,13 +275,22 @@ class FinanceiroController extends Controller
                 'end_date' => 'required|date',
             ]);
 
+            $start = $request->input('start_date');
+            $end = $request->input('end_date');
+
+            $periodData = CaixaPagamento::whereBetween('created_at', [$start, $end])
+                ->selectRaw('DATE(created_at) as date, SUM(total) as total, SUM(desconto) as discount, SUM(troco) as troco')
+                ->groupBy('date')
+                ->orderBy('date')
+                ->get();
+
             return view('financeiro.report_periodic', [
-                'period' => [],
+                'period' => $periodData,
             ]);
         }
 
         return view('financeiro.report_periodic', [
-            'period' => [],
+            'period' => collect(),
         ]);
     }
 }

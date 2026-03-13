@@ -13,6 +13,14 @@
 
     <form method="post" action="{{ route('financeiro.payments_cash.store') }}">
         @csrf
+        <label class="font-weight-heavy font-text-light-extra">Cliente (opcional)</label>
+        <select name="client_id" class="border-1px font-text-light">
+            <option value="">Nenhum</option>
+            @foreach($clientes as $cliente)
+                <option value="{{ $cliente->id }}">{{ $cliente->nome }}</option>
+            @endforeach
+        </select>
+
         <label class="font-weight-heavy font-text-light-extra">Total da Conta</label>
         <input type="text" name="total" required class="border-1px font-text-light">
 

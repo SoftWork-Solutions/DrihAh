@@ -23,10 +23,10 @@
         <tbody>
             @forelse($bills as $bill)
                 <tr>
-                    <td class="border-1px-table">{{ $bill->description }}</td>
-                    <td class="border-1px-table">{{ $bill->value }}</td>
-                    <td class="border-1px-table">{{ $bill->due_date }}</td>
-                    <td class="border-1px-table">{{ $bill->status }}</td>
+                    <td class="border-1px-table">{{ $bill->descricao }}</td>
+                    <td class="border-1px-table">R$ {{ number_format($bill->valor, 2, ',', '.') }}</td>
+                    <td class="border-1px-table">{{ optional($bill->data_vencimento)->format('d/m/Y') }}</td>
+                    <td class="border-1px-table">{{ $bill->status ? 'Pago' : 'Pendente' }}</td>
                     <td class="border-1px-table"><p class="text-center font-text-light font-weight-heavy"><a href="#" class="link-bgcolor-green-dark color-white">Editar</a></p></td>
                     <td class="border-1px-table"><p class="text-center font-text-light font-weight-heavy"><a href="#" class="link-bgcolor-red-dark color-white">Deletar</a></p></td>
                 </tr>
