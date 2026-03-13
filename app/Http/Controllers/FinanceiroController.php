@@ -8,7 +8,7 @@ class FinanceiroController extends Controller
 {
     public function index()
     {
-        return view('financeiro.home');
+        return view('financeiro.index');
     }
 
     public function openCash()

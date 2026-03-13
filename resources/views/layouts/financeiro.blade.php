@@ -6,8 +6,6 @@
         <meta name="robots" content="index, follow"/>
         <title>@yield('title', config('app.name'))</title>
 
-        <link rel="stylesheet" href="{{ asset('css/financeiro.css') }}">
-        <link href="https://fonts.googleapis.com/css?family=Ubuntu" rel="stylesheet">
     </head>
     <body>
         <main>
@@ -15,12 +13,12 @@
                 <header>
                     <h1 class="fontzero">Menu de Navegação</h1>
                     <p class="text-center link-bgcolor-green-dark font-text-light-extra font-weight-heavy">
-                        <a href="{{ route('financeiro.index') }}" class="color-white">HOME</a>
-                        <a href="{{ route('financeiro.open_cash') }}" class="color-white">ABERTURA</a>
-                        <a href="{{ route('financeiro.bills_to_pay') }}" class="color-white">CONTAS A PAGAR</a>
-                        <a href="{{ route('financeiro.bills_to_receive') }}" class="color-white">CONTAS A RECEBER</a>
-                        <a href="{{ route('financeiro.payments_cash') }}" class="color-white">PAGAMENTO CAIXA</a>
-                        <a href="{{ route('financeiro.reports') }}" class="color-white">RELATÓRIOS</a>
+                        <a href="{{ route('financeiro.index') }}" >HOME</a>
+                        <a href="{{ route('financeiro.open_cash') }}" >ABERTURA</a>
+                        <a href="{{ route('financeiro.bills_to_pay') }}" >CONTAS A PAGAR</a>
+                        <a href="{{ route('financeiro.bills_to_receive') }}" >CONTAS A RECEBER</a>
+                        <a href="{{ route('financeiro.payments_cash') }}" >PAGAMENTO CAIXA</a>
+                        <a href="{{ route('financeiro.reports') }}" >RELATÓRIOS</a>
                     </p>
                     <div class="clear"></div>
                 </header>
