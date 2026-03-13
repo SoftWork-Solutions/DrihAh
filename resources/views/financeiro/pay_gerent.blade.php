@@ -1,4 +1,4 @@
-@extends('layouts.financeiro')
+@extends('layouts.main')
 
 @section('title', 'Gerenciar Contas a Pagar')
 

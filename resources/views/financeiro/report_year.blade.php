@@ -1,4 +1,4 @@
-@extends('layouts.financeiro')
+@extends('layouts.main')
 
 @section('title', 'Relatório do Ano')
 
