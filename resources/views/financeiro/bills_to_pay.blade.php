@@ -3,28 +3,26 @@
 @section('title', 'Contas a Pagar')
 
 @section('content')
-<section class="bgcolor-white section_main">
-    <h1 class="fontzero">Conteúdo do Site</h1>
-    <div class="espaco"></div>
+<section class=" ">
+    <h1 class=" ">Conteúdo do Site</h1>
+    <div class=" "></div>
 
-    <p class="text-left font-text-light font-weight-heavy text-margin"><a href="{{ route('financeiro.pay_gerent') }}" class="link-bgcolor-red-dark-b color-white close">Gerenciar Contas</a></p>
-    <div class="espaco-min"></div>
-    <p class="text-center font-text-hard-two font-weight-heavy">Contas a Pagar</p>
+    <p class=" "><a href="{{ route('financeiro.pay_gerent') }}" class=" ">Gerenciar Contas</a></p>
+    <div class=" "></div>
+    <p class=" ">Contas a Pagar</p>
 
     <form method="post" action="{{ route('financeiro.bills_to_pay.store') }}">
         @csrf
-        <label class="font-weight-heavy font-text-light-extra">Descrição da Conta</label>
-        <input type="text" name="description" required class="border-1px font-text-light">
+        <label class=" ">Descrição da Conta</label>
+        <input type="text" name="description" required class=" ">
 
-        <label class="font-weight-heavy font-text-light-extra">Valor da Conta </label>
-        <input type="text" name="value" required class="border-1px font-text-light">
+        <label class=" ">Valor da Conta </label>
+        <input type="text" name="value" required class=" ">
 
-        <label class="font-weight-heavy font-text-light-extra">Data de Vencimento</label><br>
-        <input type="date" name="date" required class="border-1px font-text-light">
+        <label class=" ">Data de Vencimento</label><br>
+        <input type="date" name="date" required class=" ">
 
-        <button class="link-bgcolor-green-dark-b color-white font-weight-heavy" name="btn_send">Cadastrar Conta</button>
+        <button class=" " name="btn_send">Cadastrar Conta</button>
     </form>
-
-    <div class="espaco-min"></div>
 </section>
 @endsection

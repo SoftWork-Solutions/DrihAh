@@ -3,38 +3,38 @@
 @section('title', 'Relatório por Período')
 
 @section('content')
-<section class="bgcolor-white">
-    <h1 class="fontzero">Relatório por Período</h1>
-    <p class="text-left font-text-light font-weight-heavy text-margin"><br><a href="{{ route('financeiro.reports') }}" class="link-bgcolor-red-dark-b color-white close">Voltar</a></p>
-    <div class="espaco-min"></div>
-    <p class="text-center font-text-hard-two font-weight-heavy">Relatório por Período - Fluxo de Caixa</p>
+<section class=" ">
+    <h1 class=" ">Relatório por Período</h1>
+    <p class=" "><br><a href="{{ route('financeiro.reports') }}" class=" ">Voltar</a></p>
+    <div class=" "></div>
+    <p class=" ">Relatório por Período - Fluxo de Caixa</p>
     
-    <div class="espaco-normal"></div>
+    <div class=" "></div>
     
     <form method="post" action="{{ route('financeiro.report_periodic') }}">
         @csrf
-        <div class="colunm1 bgcolor-white-dark">
-            <div class="espaco-normal"></div>
-            <h1 class="text-center font-text-light-extra font-weight-heavy">Escolha o período que deseja obter o relatório:</h1>
+        <div class=" ">
+            <div class=" "></div>
+            <h1 class=" ">Escolha o período que deseja obter o relatório:</h1>
 
-            <div class="colunm3">
-                <label class="font-weight-heavy font-text-light-extra">Data Inicial</label><br>
+            <div class=" ">
+                <label class=" ">Data Inicial</label><br>
                 <input type="date" name="start_date" class="border-1px font-text-light">
             </div>
 
-            <div class="colunm3">
-                <label class="font-weight-heavy font-text-light-extra">Data Final</label><br>
+            <div class=" ">
+                <label class=" ">Data Final</label><br>
                 <input type="date" name="end_date" class="border-1px font-text-light">
             </div>
 
-            <div class="colunm3">
-                <button class="link-bgcolor-green-dark-b color-white font-weight-heavy" type="submit">Gerar Relatório</button>
+            <div class=" ">
+                <button class=" " type="submit">Gerar Relatório</button>
             </div>
             <div class="clear"></div>
         </div>
     </form>
     
-    <div class="espaco-normal"></div>
+    <div class=" "></div>
     
     <table>
         <thead>
@@ -61,6 +61,6 @@
         </tbody>
     </table>
 
-    <div class="espaco-min"></div>
+    <div class=" "></div>
 </section>
 @endsection

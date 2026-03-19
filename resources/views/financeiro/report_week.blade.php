@@ -3,11 +3,11 @@
 @section('title', 'Relatório da Semana')
 
 @section('content')
-<section class="bgcolor-white">
-    <h1 class="fontzero">Relatório da Semana</h1>
-    <p class="text-left font-text-light font-weight-heavy text-margin"><br><a href="{{ route('financeiro.reports') }}" class="link-bgcolor-red-dark-b color-white close">Voltar</a></p>
-    <div class="espaco-min"></div>
-    <p class="text-center font-text-hard-two font-weight-heavy">Relatório da Semana - Fluxo de Caixa</p>
+<section class=" ">
+    <h1 class=" ">Relatório da Semana</h1>
+    <p class=" "><br><a href="{{ route('financeiro.reports') }}" class=" ">Voltar</a></p>
+    <div class=" "></div>
+    <p class=" ">Relatório da Semana - Fluxo de Caixa</p>
 
     <table>
         <thead>
@@ -34,6 +34,6 @@
         </tbody>
     </table>
 
-    <div class="espaco-min"></div>
+    <div class=" "></div>
 </section>
 @endsection

@@ -3,21 +3,21 @@
 @section('title', 'Relatório do Mês')
 
 @section('content')
-<section class="bgcolor-white">
-    <h1 class="fontzero">Relatório do Mês</h1>
-    <p class="text-left font-text-light font-weight-heavy text-margin"><br><a href="{{ route('financeiro.reports') }}" class="link-bgcolor-red-dark-b color-white close">Voltar</a></p>
-    <div class="espaco-min"></div>
-    <p class="text-center font-text-hard-two font-weight-heavy">Relatório do Mês - Fluxo de Caixa</p>
+<section class=" ">
+    <h1 class=" ">Relatório do Mês</h1>
+    <p class=" "><br><a href="{{ route('financeiro.reports') }}" class=" ">Voltar</a></p>
+    <div class=" "></div>
+    <p class=" ">Relatório do Mês - Fluxo de Caixa</p>
 
     <table>
         <thead>
             <tr>
-                <th class="border-1px-table">Meses</th>
-                <th class="border-1px-table">Caixa</th>
-                <th class="border-1px-table">Faturamento</th>
-                <th class="border-1px-table">Créditos</th>
-                <th class="border-1px-table">Débitos</th>
-                <th class="border-1px-table">Faturamento</th>
+                <th class=" ">Meses</th>
+                <th class=" ">Caixa</th>
+                <th class=" ">Faturamento</th>
+                <th class=" ">Créditos</th>
+                <th class=" ">Débitos</th>
+                <th class=" ">Faturamento</th>
             </tr>
         </thead>
         <tbody>
