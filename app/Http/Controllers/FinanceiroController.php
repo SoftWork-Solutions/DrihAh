@@ -89,6 +89,34 @@ class FinanceiroController extends Controller
         return redirect()->route('financeiro.pay_gerent')->with('msg', 'Conta marcada como paga.');
     }
 
+    public function editBillToPay(int $id)
+    {
+        $bill = ContaPagar::findOrFail($id);
+        $clientes = Cliente::orderBy('nome')->get();
+
+        return view('financeiro.edit_bill_to_pay', compact('bill', 'clientes'));
+    }
+
+    public function updateBillToPay(Request $request, int $id)
+    {
+        $request->validate([
+            'client_id' => 'required|exists:clientes,id',
+            'description' => 'required|string',
+            'value' => 'required|numeric',
+            'date' => 'required|date',
+        ]);
+
+        $bill = ContaPagar::findOrFail($id);
+        $bill->update([
+            'cliente_id' => $request->input('client_id'),
+            'descricao' => $request->input('description'),
+            'valor' => $request->input('value'),
+            'data_vencimento' => $request->input('date'),
+        ]);
+
+        return redirect()->route('financeiro.pay_gerent')->with('msg', 'Conta a pagar atualizada.');
+    }
+
     public function billsToReceive()
     {
         $bills = ContaReceber::with('cliente')->orderBy('data_vencimento')->get();
@@ -131,6 +159,34 @@ class FinanceiroController extends Controller
         $bill->update(['status' => 1]);
 
         return redirect()->route('financeiro.receive_gerent')->with('msg', 'Conta marcada como recebida.');
+    }
+
+    public function editBillToReceive(int $id)
+    {
+        $bill = ContaReceber::findOrFail($id);
+        $clientes = Cliente::orderBy('nome')->get();
+
+        return view('financeiro.edit_bill_to_receive', compact('bill', 'clientes'));
+    }
+
+    public function updateBillToReceive(Request $request, int $id)
+    {
+        $request->validate([
+            'client_id' => 'required|exists:clientes,id',
+            'description' => 'required|string',
+            'value' => 'required|numeric',
+            'date' => 'required|date',
+        ]);
+
+        $bill = ContaReceber::findOrFail($id);
+        $bill->update([
+            'cliente_id' => $request->input('client_id'),
+            'descricao' => $request->input('description'),
+            'valor' => $request->input('value'),
+            'data_vencimento' => $request->input('date'),
+        ]);
+
+        return redirect()->route('financeiro.receive_gerent')->with('msg', 'Conta a receber atualizada.');
     }
 
     public function paymentsCash()

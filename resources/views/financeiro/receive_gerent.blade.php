@@ -27,7 +27,7 @@
                     <td class="border-1px-table">R$ {{ number_format($bill->valor, 2, ',', '.') }}</td>
                     <td class="border-1px-table">{{ optional($bill->data_vencimento)->format('d/m/Y') }}</td>
                     <td class="border-1px-table">{{ $bill->status ? 'Recebido' : 'Pendente' }}</td>
-                    <td class="border-1px-table"><p class=" "><a href="#" class=" ">Editar</a></p></td>
+                    <td class="border-1px-table"><p class=" "><a href="{{ route('financeiro.bills_to_receive.edit', $bill->id) }}" class=" ">Editar</a></p></td>
                     <td class="border-1px-table"><p class=" "><a href="#" class=" ">Deletar</a></p></td>
                 </tr>
             @empty

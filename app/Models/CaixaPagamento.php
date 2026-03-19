@@ -21,7 +21,7 @@ class CaixaPagamento extends Model
 
     protected $casts = [
         'total' => 'decimal:2',
-        'desconto' => 'decimal:2',
+        'desconto' => 'integer',
         'troco' => 'decimal:2',
     ];
 
