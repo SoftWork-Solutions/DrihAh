@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use Carbon\Carbon;
 use App\Models\AberturaCaixa;
 use App\Models\CaixaPagamento;
 use App\Models\Cliente;
 use App\Models\ContaPagar;
 use App\Models\ContaReceber;
+use App\Models\Pagamento;
+use App\Models\Recebimento;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -219,6 +222,66 @@ class FinanceiroController extends Controller
         return redirect()->route('financeiro.payments_cash')->with('msg', 'Pagamento registrado.');
     }
 
+    public function makePayment()
+    {
+        $clientes = Cliente::orderBy('nome')->get();
+
+        return view('financeiro.make_payment', compact('clientes'));
+    }
+
+    public function storeMakePayment(Request $request)
+    {
+        $request->validate([
+            'client_id' => 'nullable|exists:clientes,id',
+            'description' => 'required|string|max:255',
+            'value' => 'required|numeric|min:0.01',
+            'date' => 'required|date',
+            'payment_method' => 'required|in:dinheiro,credito,debito,pix,transferencia,outro',
+            'notes' => 'nullable|string|max:1000',
+        ]);
+
+        Pagamento::create([
+            'cliente_id' => $request->input('client_id') ?: null,
+            'descricao' => $request->input('description'),
+            'valor' => $request->input('value'),
+            'data_pagamento' => $request->input('date'),
+            'tipo_pagamento' => $request->input('payment_method'),
+            'observacoes' => $request->input('notes'),
+        ]);
+
+        return redirect()->route('financeiro.make_payment')->with('msg', 'Pagamento único registrado com sucesso!');
+    }
+
+    public function receivePayment()
+    {
+        $clientes = Cliente::orderBy('nome')->get();
+
+        return view('financeiro.receive_payment', compact('clientes'));
+    }
+
+    public function storeReceivePayment(Request $request)
+    {
+        $request->validate([
+            'client_id' => 'nullable|exists:clientes,id',
+            'description' => 'required|string|max:255',
+            'value' => 'required|numeric|min:0.01',
+            'date' => 'required|date',
+            'payment_method' => 'required|in:dinheiro,credito,debito,pix,transferencia,outro',
+            'notes' => 'nullable|string|max:1000',
+        ]);
+
+        Recebimento::create([
+            'cliente_id' => $request->input('client_id') ?: null,
+            'descricao' => $request->input('description'),
+            'valor' => $request->input('value'),
+            'data_recebimento' => $request->input('date'),
+            'tipo_recebimento' => $request->input('payment_method'),
+            'observacoes' => $request->input('notes'),
+        ]);
+
+        return redirect()->route('financeiro.receive_payment')->with('msg', 'Recebimento único registrado com sucesso!');
+    }
+
     public function reports()
     {
         return view('financeiro.reports');
@@ -228,39 +291,56 @@ class FinanceiroController extends Controller
     {
         $today = now()->toDateString();
 
-        $totals = CaixaPagamento::whereDate('created_at', $today)
+        $caixaTotals = CaixaPagamento::whereDate('created_at', $today)
             ->selectRaw('SUM(total) as total, SUM(desconto) as discount, SUM(troco) as troco')
             ->first();
 
+        $pagamentosTotals = Pagamento::whereDate('data_pagamento', $today)
+            ->selectRaw('SUM(valor) as total')
+            ->first();
+
+        $recebimentosTotals = Recebimento::whereDate('data_recebimento', $today)
+            ->selectRaw('SUM(valor) as total')
+            ->first();
+
         return view('financeiro.report_day', [
-            'total' => $totals->total ?? 0,
-            'discount' => $totals->discount ?? 0,
-            'troco' => $totals->troco ?? 0,
-            'credits' => 0,
-            'debits' => 0,
-            'revenue' => 0,
+            'total' => $caixaTotals->total ?? 0,
+            'discount' => $caixaTotals->discount ?? 0,
+            'troco' => $caixaTotals->troco ?? 0,
+            'credits' => $recebimentosTotals->total ?? 0,
+            'debits' => $pagamentosTotals->total ?? 0,
+            'revenue' => ($recebimentosTotals->total ?? 0) - ($pagamentosTotals->total ?? 0),
         ]);
     }
 
     public function reportWeek()
     {
+        $diasSemana = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
         $weekStart = now()->startOfWeek();
         $weekEnd = now()->endOfWeek();
 
         $data = [];
         for ($day = $weekStart->copy(); $day->lte($weekEnd); $day->addDay()) {
-            $totals = CaixaPagamento::whereDate('created_at', $day)
+            $caixaTotals = CaixaPagamento::whereDate('created_at', $day)
                 ->selectRaw('SUM(total) as total, SUM(desconto) as discount, SUM(troco) as troco')
                 ->first();
 
+            $pagamentosTotals = Pagamento::whereDate('data_pagamento', $day)
+                ->selectRaw('SUM(valor) as total')
+                ->first();
+
+            $recebimentosTotals = Recebimento::whereDate('data_recebimento', $day)
+                ->selectRaw('SUM(valor) as total')
+                ->first();
+
             $data[] = [
-                'label' => $day->format('l'),
-                'total' => $totals->total ?? 0,
-                'discount' => $totals->discount ?? 0,
-                'troco' => $totals->troco ?? 0,
-                'credits' => 0,
-                'debits' => 0,
-                'revenue' => 0,
+                'label' => $diasSemana[$day->dayOfWeek],
+                'total' => $caixaTotals->total ?? 0,
+                'discount' => $caixaTotals->discount ?? 0,
+                'troco' => $caixaTotals->troco ?? 0,
+                'credits' => $recebimentosTotals->total ?? 0,
+                'debits' => $pagamentosTotals->total ?? 0,
+                'revenue' => ($recebimentosTotals->total ?? 0) - ($pagamentosTotals->total ?? 0),
             ];
         }
 
@@ -276,18 +356,28 @@ class FinanceiroController extends Controller
 
         $data = [];
         for ($date = $start->copy(); $date->lte($end); $date->addWeek()) {
-            $totals = CaixaPagamento::whereBetween('created_at', [$date, $date->copy()->endOfWeek()])
+            $weekEnd = $date->copy()->endOfWeek();
+
+            $caixaTotals = CaixaPagamento::whereBetween('created_at', [$date, $weekEnd])
                 ->selectRaw('SUM(total) as total, SUM(desconto) as discount, SUM(troco) as troco')
                 ->first();
 
+            $pagamentosTotals = Pagamento::whereBetween('data_pagamento', [$date, $weekEnd])
+                ->selectRaw('SUM(valor) as total')
+                ->first();
+
+            $recebimentosTotals = Recebimento::whereBetween('data_recebimento', [$date, $weekEnd])
+                ->selectRaw('SUM(valor) as total')
+                ->first();
+
             $data[] = [
-                'label' => $date->format('W').'ª Semana',
-                'total' => $totals->total ?? 0,
-                'discount' => $totals->discount ?? 0,
-                'troco' => $totals->troco ?? 0,
-                'credits' => 0,
-                'debits' => 0,
-                'revenue' => 0,
+                'label' => $date->translatedFormat('W').'ª Semana',
+                'total' => $caixaTotals->total ?? 0,
+                'discount' => $caixaTotals->discount ?? 0,
+                'troco' => $caixaTotals->troco ?? 0,
+                'credits' => $recebimentosTotals->total ?? 0,
+                'debits' => $pagamentosTotals->total ?? 0,
+                'revenue' => ($recebimentosTotals->total ?? 0) - ($pagamentosTotals->total ?? 0),
             ];
         }
 
@@ -298,23 +388,32 @@ class FinanceiroController extends Controller
 
     public function reportYear()
     {
+        $meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
         $data = [];
         for ($m = 1; $m <= 12; $m++) {
             $start = now()->startOfYear()->month($m);
             $end = $start->copy()->endOfMonth();
 
-            $totals = CaixaPagamento::whereBetween('created_at', [$start, $end])
+            $caixaTotals = CaixaPagamento::whereBetween('created_at', [$start, $end])
                 ->selectRaw('SUM(total) as total, SUM(desconto) as discount, SUM(troco) as troco')
                 ->first();
 
+            $pagamentosTotals = Pagamento::whereBetween('data_pagamento', [$start, $end])
+                ->selectRaw('SUM(valor) as total')
+                ->first();
+
+            $recebimentosTotals = Recebimento::whereBetween('data_recebimento', [$start, $end])
+                ->selectRaw('SUM(valor) as total')
+                ->first();
+
             $data[] = [
-                'label' => $start->format('F'),
-                'total' => $totals->total ?? 0,
-                'discount' => $totals->discount ?? 0,
-                'troco' => $totals->troco ?? 0,
-                'credits' => 0,
-                'debits' => 0,
-                'revenue' => 0,
+                'label' => $meses[$m - 1],
+                'total' => $caixaTotals->total ?? 0,
+                'discount' => $caixaTotals->discount ?? 0,
+                'troco' => $caixaTotals->troco ?? 0,
+                'credits' => $recebimentosTotals->total ?? 0,
+                'debits' => $pagamentosTotals->total ?? 0,
+                'revenue' => ($recebimentosTotals->total ?? 0) - ($pagamentosTotals->total ?? 0),
             ];
         }
 
@@ -334,11 +433,49 @@ class FinanceiroController extends Controller
             $start = $request->input('start_date');
             $end = $request->input('end_date');
 
-            $periodData = CaixaPagamento::whereBetween('created_at', [$start, $end])
+            $caixaData = CaixaPagamento::whereBetween('created_at', [$start, $end])
                 ->selectRaw('DATE(created_at) as date, SUM(total) as total, SUM(desconto) as discount, SUM(troco) as troco')
                 ->groupBy('date')
                 ->orderBy('date')
-                ->get();
+                ->get()
+                ->keyBy('date');
+
+            $pagamentosData = Pagamento::whereBetween('data_pagamento', [$start, $end])
+                ->selectRaw('DATE(data_pagamento) as date, SUM(valor) as debits')
+                ->groupBy('date')
+                ->orderBy('date')
+                ->get()
+                ->keyBy('date');
+
+            $recebimentosData = Recebimento::whereBetween('data_recebimento', [$start, $end])
+                ->selectRaw('DATE(data_recebimento) as date, SUM(valor) as credits')
+                ->groupBy('date')
+                ->orderBy('date')
+                ->get()
+                ->keyBy('date');
+
+            $allDates = collect(array_merge(
+                $caixaData->keys()->toArray(),
+                $pagamentosData->keys()->toArray(),
+                $recebimentosData->keys()->toArray()
+            ))->unique()->sort();
+
+            $periodData = collect();
+            foreach ($allDates as $date) {
+                $caixa = $caixaData->get($date);
+                $pagamentos = $pagamentosData->get($date);
+                $recebimentos = $recebimentosData->get($date);
+
+                $periodData->push([
+                    'date' => $date,
+                    'total' => $caixa->total ?? 0,
+                    'discount' => $caixa->discount ?? 0,
+                    'troco' => $caixa->troco ?? 0,
+                    'credits' => $recebimentos->credits ?? 0,
+                    'debits' => $pagamentos->debits ?? 0,
+                    'revenue' => ($recebimentos->credits ?? 0) - ($pagamentos->debits ?? 0),
+                ]);
+            }
 
             return view('financeiro.report_periodic', [
                 'period' => $periodData,
