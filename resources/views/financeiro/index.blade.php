@@ -34,8 +34,8 @@
         <a href="{{ route('financeiro.open_cash') }}" class=" ">Abrir Caixa</a>
         <a href="{{ route('financeiro.bills_to_pay') }}" class=" ">Contas a Pagar</a>
         <a href="{{ route('financeiro.bills_to_receive') }}" class=" ">Contas a Receber</a>
-        <a href="{{ route('financeiro.pay_gerent') }}" class=" ">Pagamentos Enviados</a>
-        <a href="{{ route('financeiro.receive_gerent') }}" class=" ">Pagamentos Recebidos</a>
+        <a href="{{ route('financeiro.make_payment') }}" class=" ">Efetuar Pagamento</a>
+        <a href="{{ route('financeiro.receive_payment') }}" class=" ">Receber Pagamento</a>
         <a href="{{ route('financeiro.reports') }}" class=" ">Relatórios</a>
     </div>
 
