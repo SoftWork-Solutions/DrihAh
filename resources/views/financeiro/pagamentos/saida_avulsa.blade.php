@@ -1,0 +1,70 @@
+﻿@extends('layouts.main')
+
+@section('title', 'Registrar Saída Avulsa')
+
+@section('content')
+<section class="py-4">
+    <div class="card">
+        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+            <h1 class="mb-2"> @include('layouts.cabecalho', ['titulo' => 'Registrar Saída Avulsa', 'rota' => 'financeiro.index'])</h1>
+            <a href="{{ route('financeiro.index') }}" class="btn btn-sm btn-outline-secondary fs-5">Voltar</a>
+        </div>
+        <div class="card-body">
+            <p class="text-muted">Registre uma saída unitária (avulsa e não recorrente).</p>
+
+            <form method="post" action="{{ route('financeiro.saida_avulsa.store') }}" class="row g-3">
+                @csrf
+
+                <div class="col-md-6">
+                    <label for="client_id" class="form-label">Cliente (opcional)</label>
+                    <select name="client_id" id="client_id" class="form-select">
+                        <option value="">Nenhum</option>
+                        @foreach($clientes as $cliente)
+                        <option value="{{ $cliente->id }}" @selected(old('client_id')==$cliente->id)>
+                            {{ $cliente->nome }}
+                        </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="description" class="form-label">Descrição da Saída</label>
+                    <input type="text" name="description" id="description" required class="form-control" placeholder="Ex: Pagamento de serviço" value="{{ old('description') }}">
+                </div>
+
+                <div class="col-md-4">
+                    <label for="value" class="form-label">Valor da Saída</label>
+                    <input type="number" name="value" id="value" required step="0.01" class="form-control" placeholder="0.00" value="{{ old('value') }}">
+                </div>
+
+                <div class="col-md-4">
+                    <label for="date" class="form-label">Data da Saída</label>
+                    <input type="date" name="date" id="date" required class="form-control" value="{{ old('date', now()->toDateString()) }}">
+                </div>
+
+                <div class="col-md-4">
+                    <label for="payment_method" class="form-label">Tipo de Pagamento</label>
+                    <select name="payment_method" id="payment_method" required class="form-select">
+                        <option value="">Selecione o tipo</option>
+                        <option value="dinheiro" @selected(old('payment_method')=='dinheiro' )>Dinheiro</option>
+                        <option value="credito" @selected(old('payment_method')=='credito' )>Crédito</option>
+                        <option value="debito" @selected(old('payment_method')=='debito' )>Débito</option>
+                        <option value="pix" @selected(old('payment_method')=='pix' )>PIX</option>
+                        <option value="transferencia" @selected(old('payment_method')=='transferencia' )>Transferência</option>
+                        <option value="outro" @selected(old('payment_method')=='outro' )>Outro</option>
+                    </select>
+                </div>
+
+                <div class="col-12">
+                    <label for="notes" class="form-label">Observações (opcional)</label>
+                    <textarea name="notes" id="notes" rows="3" class="form-control" placeholder="Adicione observações sobre o pagamento">{{ old('notes') }}</textarea>
+                </div>
+
+                <div class="col-12">
+                    <button class="btn btn-primary" type="submit" name="btn_send">Registrar Saída Avulsa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+@endsection

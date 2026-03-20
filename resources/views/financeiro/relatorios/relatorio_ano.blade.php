@@ -8,10 +8,11 @@
         <div class="row">
             <div class="col-12">
                 <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h1 class="h3 mb-0">
-                        <i class="fas fa-calendar fa-2x text-warning me-2"></i>
-                        Relatório do Ano
+                    <h1 class="mb-4"> @include('layouts.cabecalho', ['titulo' => 'Relatório do Ano',
+                        'rota' => 'financeiro.relatorios'])
+                        <i class="fas fa-calendar text-warning m-2"></i>
                     </h1>
+
                     <a href="{{ route('financeiro.relatorios') }}" class="btn btn-outline-secondary">
                         <i class="fas fa-arrow-left me-1"></i>
                         Voltar aos Relatórios
@@ -25,12 +26,12 @@
                 </div>
 
                 @php
-                    $totalAno = collect($months)->sum('total');
-                    $descontoAno = collect($months)->sum('discount');
-                    $trocoAno = collect($months)->sum('troco');
-                    $creditosAno = collect($months)->sum('credits');
-                    $debitosAno = collect($months)->sum('debits');
-                    $faturamentoAno = collect($months)->sum('revenue');
+                $totalAno = collect($months)->sum('total');
+                $descontoAno = collect($months)->sum('discount');
+                $trocoAno = collect($months)->sum('troco');
+                $creditosAno = collect($months)->sum('credits');
+                $debitosAno = collect($months)->sum('debits');
+                $faturamentoAno = collect($months)->sum('revenue');
                 @endphp
 
                 <div class="row g-3 mb-4">
@@ -191,16 +192,17 @@
 </section>
 
 <style>
-@media print {
-    .btn, .alert, .card-header {
-        display: none !important;
+    @media print {
+
+        .btn,
+        .alert,
+        .card-header {
+            display: none !important;
+        }
+
+        .container {
+            max-width: 100% !important;
+        }
     }
-    .container {
-        max-width: 100% !important;
-    }
-}
 </style>
 @endsection
-
-
-

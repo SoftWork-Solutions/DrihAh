@@ -1,14 +1,14 @@
 ﻿@extends('layouts.main')
 
-@section('title', 'Editar Conta a Receber')
+@section('title', 'Editar Saída Recorrente')
 
 @section('content')
 <section class=" ">
-    <h1 class=" ">Editar Conta a Receber</h1>
-    <p class=" "><a href="{{ route('financeiro.gerenciar_recebimentos') }}" class=" ">Voltar</a></p>
+    <h1 class=" ">Editar Saída Recorrente</h1>
+    <p class=" "><a href="{{ route('financeiro.gerenciar_saidas_recorrentes') }}" class=" ">Voltar</a></p>
     <div class=" "></div>
 
-    <form method="post" action="{{ route('financeiro.contas_receber.update', $bill->id) }}">
+    <form method="post" action="{{ route('financeiro.saidas_recorrentes.update', $bill->id) }}">
         @csrf
         <label class=" ">DescriÃ§Ã£o da Conta</label>
         <input type="text" name="description" value="{{ $bill->descricao }}" required class=" ">
@@ -17,9 +17,9 @@
         <input type="text" name="value" value="{{ $bill->valor }}" required class=" ">
 
         <label class=" ">Data de Vencimento</label><br>
-        <input type="date" name="date" value="{{ optional($bill->data_recebimento)->format('Y-m-d') }}" required class=" ">
+        <input type="date" name="date" value="{{ optional($bill->data_prevista_pagamento)->format('Y-m-d') }}" required class=" ">
 
-        <label class=" ">Tipo de Recebimento</label>
+        <label class=" ">Tipo de Pagamento</label>
         <select name="payment_method" class=" ">
             <option value="dinheiro" @selected(($bill->tipo_pagamento ?? '') === 'dinheiro')>Dinheiro</option>
             <option value="credito" @selected(($bill->tipo_pagamento ?? '') === 'credito')>CrÃ©dito</option>

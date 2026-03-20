@@ -1,16 +1,16 @@
 ﻿@extends('layouts.main')
 
-@section('title', 'Editar Conta a Receber')
+@section('title', 'Editar Recebimento Recorrente')
 
 @section('content')
 <section class=" ">
-    <h1 class=" ">Editar Conta a Receber</h1>
-    <p class=" "><a href="{{ route('financeiro.gerenciar_recebimentos') }}" class=" ">Voltar</a></p>
+    <h1 class=" ">Editar Recebimento Recorrente</h1>
+    <p class=" "><a href="{{ route('financeiro.gerenciar_recebimentos_recorrentes') }}" class=" ">Voltar</a></p>
     <div class=" "></div>
 
-    <form method="post" action="{{ route('financeiro.contas_receber.update', $bill->id) }}">
+    <form method="post" action="{{ route('financeiro.recebimentos_recorrentes.update', $bill->id) }}">
         @csrf
-        <label class=" ">Descrição da Conta</label>
+        <label class=" ">DescriÃ§Ã£o da Conta</label>
         <input type="text" name="description" value="{{ $bill->descricao }}" required class=" ">
 
         <label class=" ">Valor da Conta</label>
@@ -22,14 +22,14 @@
         <label class=" ">Tipo de Recebimento</label>
         <select name="payment_method" class=" ">
             <option value="dinheiro" @selected(($bill->tipo_pagamento ?? '') === 'dinheiro')>Dinheiro</option>
-            <option value="credito" @selected(($bill->tipo_pagamento ?? '') === 'credito')>Crédito</option>
-            <option value="debito" @selected(($bill->tipo_pagamento ?? '') === 'debito')>Débito</option>
+            <option value="credito" @selected(($bill->tipo_pagamento ?? '') === 'credito')>CrÃ©dito</option>
+            <option value="debito" @selected(($bill->tipo_pagamento ?? '') === 'debito')>DÃ©bito</option>
             <option value="pix" @selected(($bill->tipo_pagamento ?? '') === 'pix')>PIX</option>
-            <option value="transferencia" @selected(($bill->tipo_pagamento ?? '') === 'transferencia')>Transferência</option>
+            <option value="transferencia" @selected(($bill->tipo_pagamento ?? '') === 'transferencia')>TransferÃªncia</option>
             <option value="outro" @selected(($bill->tipo_pagamento ?? '') === 'outro')>Outro</option>
         </select>
 
-        <label class=" ">Observações</label>
+        <label class=" ">ObservaÃ§Ãµes</label>
         <textarea name="notes" rows="3" class=" ">{{ $bill->observacoes }}</textarea>
 
         <button class=" " name="btn_send">Atualizar Conta</button>
@@ -38,6 +38,4 @@
     <div class=" "></div>
 </section>
 @endsection
-
-
 

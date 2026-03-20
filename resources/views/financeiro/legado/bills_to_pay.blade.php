@@ -1,17 +1,17 @@
 ﻿@extends('layouts.main')
 
-@section('title', 'Contas a Pagar')
+@section('title', 'Saídas Recorrentes')
 
 @section('content')
 <section class=" ">
-    <h1 class=" ">Conteúdo do Site</h1>
+    <h1 class=" ">ConteÃºdo do Site</h1>
     <div class=" "></div>
 
-    <p class=" "><a href="{{ route('financeiro.gerenciar_pagamentos') }}" class=" ">Gerenciar Contas</a></p>
+    <p class=" "><a href="{{ route('financeiro.gerenciar_saidas_recorrentes') }}" class=" ">Gerenciar Saídas</a></p>
     <div class=" "></div>
-    <p class=" ">Contas a Pagar</p>
+    <p class=" ">Saídas Recorrentes</p>
 
-    <form method="post" action="{{ route('financeiro.contas_pagar.store') }}">
+    <form method="post" action="{{ route('financeiro.saidas_recorrentes.store') }}">
         @csrf
         <label class=" ">Descrição da Conta</label>
         <input type="text" name="description" required class=" ">
@@ -39,6 +39,4 @@
     </form>
 </section>
 @endsection
-
-
 

@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('entrada_recorrentes', function (Blueprint $table) {
+        Schema::create('recebimentos_recorrentes', function (Blueprint $table) {
             $table->id();
             $table->string('descricao', 255)->nullable();
             $table->decimal('total', 10, 2);
@@ -28,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('entrada_recorrentes');
+        Schema::dropIfExists('recebimentos_recorrentes');
     }
 };

@@ -14,7 +14,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('pagamentos', function (Blueprint $table) {
+        Schema::create('saidas_unitarias', function (Blueprint $table) {
             $table->id();
             $table->string('descricao')->nullable();
             $table->decimal('valor', 10, 2);
@@ -31,6 +31,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('pagamentos');
+        Schema::dropIfExists('saidas_unitarias');
     }
 };

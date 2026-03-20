@@ -1,19 +1,19 @@
 ﻿@extends('layouts.main')
 
-@section('title', 'Contas a Receber')
+@section('title', 'Recebimentos Recorrentes')
 
 @section('content')
 <section class=" ">
-    <h1 class=" ">Conteúdo do Site</h1>
+    <h1 class=" ">ConteÃºdo do Site</h1>
     <div class=" "></div>
 
-    <p class=" "><a href="{{ route('financeiro.gerenciar_recebimentos') }}" class=" ">Gerenciar Contas</a></p>
+    <p class=" "><a href="{{ route('financeiro.gerenciar_recebimentos_recorrentes') }}" class=" ">Gerenciar Recebimentos</a></p>
     <div class=" "></div>
-    <p class=" ">Contas a Receber</p>
+    <p class=" ">Recebimentos Recorrentes</p>
 
-    <form method="post" action="{{ route('financeiro.contas_receber.store') }}">
+    <form method="post" action="{{ route('financeiro.recebimentos_recorrentes.store') }}">
         @csrf
-        <label class=" ">Descrição da Conta</label>
+        <label class=" ">DescriÃ§Ã£o da Conta</label>
         <input type="text" name="description" required class=" ">
 
         <label class=" ">Valor da Conta </label>
@@ -25,14 +25,14 @@
         <label class=" ">Tipo de Recebimento</label>
         <select name="payment_method" class=" ">
             <option value="dinheiro">Dinheiro</option>
-            <option value="credito">Crédito</option>
-            <option value="debito">Débito</option>
+            <option value="credito">CrÃ©dito</option>
+            <option value="debito">DÃ©bito</option>
             <option value="pix">PIX</option>
-            <option value="transferencia">Transferência</option>
+            <option value="transferencia">TransferÃªncia</option>
             <option value="outro">Outro</option>
         </select>
 
-        <label class=" ">Observações</label>
+        <label class=" ">ObservaÃ§Ãµes</label>
         <textarea name="notes" rows="2" class=" "></textarea>
 
         <button class=" " name="btn_send">Cadastrar Conta</button>
@@ -41,6 +41,4 @@
     <div class=" "></div>
 </section>
 @endsection
-
-
 

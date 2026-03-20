@@ -9,7 +9,7 @@ class Pagamento extends Model
 {
     use HasFactory;
 
-    protected $table = 'pagamentos';
+    protected $table = 'saidas_unitarias';
 
     protected $fillable = [
         'descricao',
