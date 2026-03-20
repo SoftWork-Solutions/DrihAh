@@ -146,6 +146,8 @@ class ComandaController extends Controller
         $request->merge([
             'preco_final' => $this->normalizarValorMonetario($request->input('preco_final')),
             'sinal' => $this->normalizarValorMonetario($request->input('sinal')),
+            'valor_parcela' => $this->normalizarValorMonetario($request->input('valor_parcela')),
+            'quantidade_parcelas' => (int) ($request->input('quantidade_parcelas', 1)),
             'servicos' => $servicosSanitizados,
         ]);
 
@@ -158,6 +160,8 @@ class ComandaController extends Controller
             'descricao' => 'nullable|string',
             'preco_final' => 'nullable|numeric|min:0',
             'sinal' => 'nullable|numeric|min:0',
+            'valor_parcela' => 'nullable|numeric|min:0',
+            'quantidade_parcelas' => 'required_if:tipo_pagamento,Crédito|integer|min:1|max:50',
             'tipo_pagamento' => 'required|string',
             'status' => 'nullable|integer',
         ]);
@@ -180,6 +184,14 @@ class ComandaController extends Controller
 
         $totalCalculado = $this->somarTotalItens($itens);
         $precoFinal = isset($data['preco_final']) ? (float) $data['preco_final'] : $totalCalculado;
+        $sinal = isset($data['sinal']) ? round((float) $data['sinal'], 2) : null;
+        $quantidadeParcelas = $this->normalizarQuantidadeParcelas($data['tipo_pagamento'] ?? null, $data['quantidade_parcelas'] ?? 1);
+
+        if (($data['tipo_pagamento'] ?? null) === 'Crédito' && $quantidadeParcelas === 1) {
+            $sinal = round($precoFinal, 2);
+        }
+
+        $valorParcela = $this->calcularValorParcela((string) $precoFinal, $sinal !== null ? (string) $sinal : null, $data['tipo_pagamento'] ?? null, $quantidadeParcelas);
         $this->validarSinalNaoSuperiorAoTotal($precoFinal, $data['sinal'] ?? null);
         $deveExibirAvisoSinal = $this->sinalAbaixoDeMetade($precoFinal, $data['sinal'] ?? null);
         $servicoPrincipal = $itens[0]['servico_id'] ?? null;
@@ -189,7 +201,9 @@ class ComandaController extends Controller
             'servico_id' => $servicoPrincipal,
             'descricao' => $data['descricao'] ?? null,
             'preco_final' => round($precoFinal, 2),
-            'sinal' => isset($data['sinal']) ? round((float) $data['sinal'], 2) : null,
+            'sinal' => $sinal,
+            'valor_parcela' => $valorParcela,
+            'quantidade_parcelas' => $quantidadeParcelas,
             'tipo_pagamento' => $data['tipo_pagamento'] ?? null,
             'status' => $data['status'] ?? null,
         ]);
@@ -252,6 +266,8 @@ class ComandaController extends Controller
         $request->merge([
             'preco_final' => $this->normalizarValorMonetario($request->input('preco_final')),
             'sinal' => $this->normalizarValorMonetario($request->input('sinal')),
+            'valor_parcela' => $this->normalizarValorMonetario($request->input('valor_parcela')),
+            'quantidade_parcelas' => (int) ($request->input('quantidade_parcelas', 1)),
             'servicos' => $servicosSanitizados,
         ]);
 
@@ -264,6 +280,8 @@ class ComandaController extends Controller
             'descricao' => 'nullable|string',
             'preco_final' => 'nullable|numeric|min:0',
             'sinal' => 'nullable|numeric|min:0',
+            'valor_parcela' => 'nullable|numeric|min:0',
+            'quantidade_parcelas' => 'required_if:tipo_pagamento,Crédito|integer|min:1|max:50',
             'tipo_pagamento' => 'required|string',
             'status' => 'nullable|integer',
         ]);
@@ -286,6 +304,14 @@ class ComandaController extends Controller
 
         $totalCalculado = $this->somarTotalItens($itens);
         $precoFinal = isset($data['preco_final']) ? (float) $data['preco_final'] : $totalCalculado;
+        $sinal = isset($data['sinal']) ? round((float) $data['sinal'], 2) : null;
+        $quantidadeParcelas = $this->normalizarQuantidadeParcelas($data['tipo_pagamento'] ?? null, $data['quantidade_parcelas'] ?? 1);
+
+        if (($data['tipo_pagamento'] ?? null) === 'Crédito' && $quantidadeParcelas === 1) {
+            $sinal = round($precoFinal, 2);
+        }
+
+        $valorParcela = $this->calcularValorParcela((string) $precoFinal, $sinal !== null ? (string) $sinal : null, $data['tipo_pagamento'] ?? null, $quantidadeParcelas);
         $this->validarSinalNaoSuperiorAoTotal($precoFinal, $data['sinal'] ?? null);
         $deveExibirAvisoSinal = $this->sinalAbaixoDeMetade($precoFinal, $data['sinal'] ?? null);
         $servicoPrincipal = $itens[0]['servico_id'] ?? null;
@@ -295,7 +321,9 @@ class ComandaController extends Controller
             'servico_id' => $servicoPrincipal,
             'descricao' => $data['descricao'] ?? null,
             'preco_final' => round($precoFinal, 2),
-            'sinal' => isset($data['sinal']) ? round((float) $data['sinal'], 2) : null,
+            'sinal' => $sinal,
+            'valor_parcela' => $valorParcela,
+            'quantidade_parcelas' => $quantidadeParcelas,
             'tipo_pagamento' => $data['tipo_pagamento'] ?? null,
             'status' => $data['status'] ?? null,
         ]);
@@ -377,6 +405,44 @@ class ComandaController extends Controller
         return $valorTotal > 0 && $valorSinal > 0 && $valorSinal < ($valorTotal / 2);
     }
 
+    private function calcularValorParcela(?string $precoFinal, ?string $sinal, ?string $tipoPagamento, int $quantidadeParcelas): float
+    {
+        $valorTotal = $this->normalizarValorMonetario($precoFinal);
+        $valorSinal = $this->normalizarValorMonetario($sinal);
+        $saldo = max($valorTotal - $valorSinal, 0);
+
+        if ($tipoPagamento !== 'Crédito') {
+            return round($saldo, 2);
+        }
+
+        if ($quantidadeParcelas === 1) {
+            return 0.0;
+        }
+
+        $divisor = max($quantidadeParcelas - 1, 1);
+
+        return round($saldo / $divisor, 2);
+    }
+
+    private function normalizarQuantidadeParcelas(?string $tipoPagamento, $quantidadeParcelas): int
+    {
+        if ($tipoPagamento !== 'Crédito') {
+            return 1;
+        }
+
+        $quantidade = (int) $quantidadeParcelas;
+
+        if ($quantidade < 1) {
+            return 1;
+        }
+
+        if ($quantidade > 50) {
+            return 50;
+        }
+
+        return $quantidade;
+    }
+
     private function adicionarFiltroSemAcento($query, string $coluna, string $termo): void
     {
         if ($termo === '') {
@@ -390,11 +456,31 @@ class ComandaController extends Controller
     {
         $expressao = "LOWER($coluna)";
         $mapa = [
-            'á' => 'a', 'à' => 'a', 'ã' => 'a', 'â' => 'a', 'ä' => 'a',
-            'é' => 'e', 'è' => 'e', 'ẽ' => 'e', 'ê' => 'e', 'ë' => 'e',
-            'í' => 'i', 'ì' => 'i', 'ĩ' => 'i', 'î' => 'i', 'ï' => 'i',
-            'ó' => 'o', 'ò' => 'o', 'õ' => 'o', 'ô' => 'o', 'ö' => 'o',
-            'ú' => 'u', 'ù' => 'u', 'ũ' => 'u', 'û' => 'u', 'ü' => 'u',
+            'á' => 'a',
+            'à' => 'a',
+            'ã' => 'a',
+            'â' => 'a',
+            'ä' => 'a',
+            'é' => 'e',
+            'è' => 'e',
+            'ẽ' => 'e',
+            'ê' => 'e',
+            'ë' => 'e',
+            'í' => 'i',
+            'ì' => 'i',
+            'ĩ' => 'i',
+            'î' => 'i',
+            'ï' => 'i',
+            'ó' => 'o',
+            'ò' => 'o',
+            'õ' => 'o',
+            'ô' => 'o',
+            'ö' => 'o',
+            'ú' => 'u',
+            'ù' => 'u',
+            'ũ' => 'u',
+            'û' => 'u',
+            'ü' => 'u',
             'ç' => 'c',
         ];
 
@@ -414,11 +500,31 @@ class ComandaController extends Controller
     {
         $texto = mb_strtolower(trim($texto), 'UTF-8');
         return strtr($texto, [
-            'á' => 'a', 'à' => 'a', 'ã' => 'a', 'â' => 'a', 'ä' => 'a',
-            'é' => 'e', 'è' => 'e', 'ẽ' => 'e', 'ê' => 'e', 'ë' => 'e',
-            'í' => 'i', 'ì' => 'i', 'ĩ' => 'i', 'î' => 'i', 'ï' => 'i',
-            'ó' => 'o', 'ò' => 'o', 'õ' => 'o', 'ô' => 'o', 'ö' => 'o',
-            'ú' => 'u', 'ù' => 'u', 'ũ' => 'u', 'û' => 'u', 'ü' => 'u',
+            'á' => 'a',
+            'à' => 'a',
+            'ã' => 'a',
+            'â' => 'a',
+            'ä' => 'a',
+            'é' => 'e',
+            'è' => 'e',
+            'ẽ' => 'e',
+            'ê' => 'e',
+            'ë' => 'e',
+            'í' => 'i',
+            'ì' => 'i',
+            'ĩ' => 'i',
+            'î' => 'i',
+            'ï' => 'i',
+            'ó' => 'o',
+            'ò' => 'o',
+            'õ' => 'o',
+            'ô' => 'o',
+            'ö' => 'o',
+            'ú' => 'u',
+            'ù' => 'u',
+            'ũ' => 'u',
+            'û' => 'u',
+            'ü' => 'u',
             'ç' => 'c',
         ]);
     }
