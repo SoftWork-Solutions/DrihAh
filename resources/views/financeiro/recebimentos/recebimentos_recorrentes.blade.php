@@ -5,8 +5,8 @@
 @section('content')
 <section class="py-4">
     <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
-        <h1 class="mb-2"> @include('layouts.cabecalho', ['titulo' => 'Recebimentos Recorrentes', 'rota' => 'financeiro.index'])</h1>
-            <a href="{{ route('financeiro.gerenciar_recebimentos_recorrentes') }}" class="btn btn-outline-success fs-4">Gerenciar Recebimentos</a>
+        <h1 class="mb-0"> @include('layouts.cabecalho', ['titulo' => 'Recebimentos Recorrentes', 'rota' => 'financeiro.index'])</h1>
+            <a href="{{ route('financeiro.gerenciar_recebimentos_recorrentes') }}" class="btn btn-outline-success">Gerenciar Recebimentos</a>
     </div>
 
     <div class="card">
@@ -47,7 +47,7 @@
                 </div>
 
                 <div class="col-12">
-                    <button class="btn btn-success fs-5" name="btn_send">Cadastrar Recebimento Recorrente</button>
+                    <button class="btn btn-success" name="btn_send">Cadastrar Recebimento Recorrente</button>
                 </div>
             </form>
         </div>

@@ -4,7 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Cliente;
 use App\Models\Comanda;
-use App\Models\Pagamento;
+use App\Models\Recebimento;
 use App\Models\Servico;
 use Illuminate\Database\Seeder;
 
@@ -60,7 +60,7 @@ class ComandaSeeder extends Seeder
             ]);
 
             try{
-                Pagamento::query()->create([
+                Recebimento::query()->create([
                     'descricao' => 'Pagamento referente a comanda #' . $comanda->id,
                     'valor' => round($sinal, 2),
                     'tipo_pagamento' => $comanda->tipo_pagamento,

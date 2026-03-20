@@ -6,8 +6,8 @@
 <section class="py-4">
     <div class="card">
         <div class="card-header bg-light d-flex justify-content-between align-items-center">
-            <h1 class="mb-2"> @include('layouts.cabecalho', ['titulo' => 'Registrar Saída Avulsa', 'rota' => 'financeiro.index'])</h1>
-            <a href="{{ route('financeiro.index') }}" class="btn btn-sm btn-outline-secondary fs-5">Voltar</a>
+            <h1 class="mb-0"> @include('layouts.cabecalho', ['titulo' => 'Registrar Saída Avulsa', 'rota' => 'financeiro.index'])</h1>
+            <a href="{{ route('financeiro.index') }}" class="btn btn-outline-secondary">Voltar</a>
         </div>
         <div class="card-body">
             <p class="text-muted">Registre uma saída unitária (avulsa e não recorrente).</p>

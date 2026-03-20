@@ -8,13 +8,10 @@
         <div class="row">
             <div class="col-12">
                 <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h1 class="mb-4"> @include('layouts.cabecalho', ['titulo' => 'Relatório Personalizado',
+                    <h1 class="mb-0"> @include('layouts.cabecalho', ['titulo' => 'Relatório Personalizado',
                          'rota' => 'financeiro.relatorios'])
                         <i class="fas fa-calendar-check text-danger m-2"></i>
                     </h1>   
-
-                    <h1 class="h3 mb-0">
-                    </h1>
                     <a href="{{ route('financeiro.relatorios') }}" class="btn btn-outline-secondary">
                         <i class="fas fa-arrow-left me-1"></i>
                         Voltar aos Relatórios
@@ -58,7 +55,7 @@
                             </div>
 
                             <div class="col-md-2 d-flex align-items-end">
-                                <button type="submit" class="btn btn-danger btn-lg w-100">
+                                <button type="submit" class="btn btn-danger w-100">
                                     <i class="fas fa-search me-1"></i>
                                     Gerar
                                 </button>
@@ -155,7 +152,7 @@
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
-                            <table class="table table-striped table-hover">
+                            <table class="table table-striped table-hover align-middle mb-0">
                                 <thead class="table-dark">
                                     <tr>
                                         <th class="text-center">Data</th>
@@ -219,7 +216,7 @@
                                         <td class="text-center fw-bold text-danger">
                                             R$ {{ number_format($debitosPeriodo, 2, ',', '.') }}
                                         </td>
-                                        <td class="text-center fw-bold text-danger fs-5">
+                                        <td class="text-center fw-bold text-danger">
                                             R$ {{ number_format($faturamentoPeriodo, 2, ',', '.') }}
                                         </td>
                                     </tr>

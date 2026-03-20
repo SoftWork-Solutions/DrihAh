@@ -8,7 +8,7 @@
         <div class="row">
             <div class="col-12">
                 <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h1 class="mb-4"> @include('layouts.cabecalho', ['titulo' => 'Relatório da Semana', 'rota' => 'financeiro.relatorios'])
+                    <h1 class="mb-0"> @include('layouts.cabecalho', ['titulo' => 'Relatório da Semana', 'rota' => 'financeiro.relatorios'])
                         <i class="fas fa-calendar-week text-success m-2"></i>
                     </h1>
                     
@@ -99,7 +99,7 @@
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
-                            <table class="table table-striped table-hover">
+                            <table class="table table-striped table-hover align-middle mb-0">
                                 <thead class="table-dark">
                                     <tr>
                                         <th class="text-center">Dia</th>
@@ -159,7 +159,7 @@
                                         <td class="text-center fw-bold text-danger">
                                             R$ {{ number_format($debitosSemana, 2, ',', '.') }}
                                         </td>
-                                        <td class="text-center fw-bold text-primary fs-5">
+                                        <td class="text-center fw-bold text-primary">
                                             R$ {{ number_format($faturamentoSemana, 2, ',', '.') }}
                                         </td>
                                     </tr>

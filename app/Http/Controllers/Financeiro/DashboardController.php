@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Financeiro;
 
 use App\Http\Controllers\Controller;
 use App\Models\AberturaCaixa;
+use App\Models\Entrada;
 use App\Models\Pagamento;
 use App\Models\Recebimento;
 use Illuminate\Support\Facades\Schema;
@@ -12,7 +13,7 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $saldo = 0;
+        $saldo = Entrada::sum('valor');
         if ($this->hasAberturaCaixaTable()) {
             $saldo = AberturaCaixa::latest('created_at')->first()?->saldo ?? 0;
         }

@@ -5,7 +5,7 @@
 @section('content')
 <section class="py-4">
     <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
-        <h1 class="mb-4"> @include('layouts.cabecalho', ['titulo' => 'Pagamento em Caixa', 'rota' => 'financeiro.index'])</h1>
+        <h1 class="mb-0"> @include('layouts.cabecalho', ['titulo' => 'Pagamento em Caixa', 'rota' => 'financeiro.index'])</h1>
         <a href="{{ route('financeiro.fechamento_caixa') }}" class="btn btn-outline-danger">Fechar Caixa</a>
     </div>
 
@@ -71,7 +71,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="5" class="text-center text-muted py-4">Nenhum pagamento registrado no caixa.</td>
+                            <td colspan="5" class="text-center text-muted py-3">Nenhum pagamento registrado no caixa.</td>
                         </tr>
                         @endforelse
                     </tbody>

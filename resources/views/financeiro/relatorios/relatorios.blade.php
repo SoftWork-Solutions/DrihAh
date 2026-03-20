@@ -8,7 +8,7 @@
         <div class="row">
             <div class="col-12">
                 <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h1 class="mb-2"> @include('layouts.cabecalho', ['titulo' => 'Pagamento em Caixa', 'rota' => 'financeiro.index'])
+                    <h1 class="mb-0"> @include('layouts.cabecalho', ['titulo' => 'Pagamento em Caixa', 'rota' => 'financeiro.index'])
                         <!-- <i class="fas fa-chart-line text-primary ms-2"></i> -->
                     </h1>
 
@@ -100,7 +100,7 @@
                     </div>
                 </div>
 
-                <div class="row mt-5">
+                <div class="row mt-4">
                     <div class="col-12">
                         <div class="card">
                             <div class="card-header bg-light">

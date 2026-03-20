@@ -8,7 +8,7 @@
         <div class="row">
             <div class="col-12">
                 <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h1 class="mb-4"> @include('layouts.cabecalho', ['titulo' => 'Relatório do Ano',
+                    <h1 class="mb-0"> @include('layouts.cabecalho', ['titulo' => 'Relatório do Ano',
                         'rota' => 'financeiro.relatorios'])
                         <i class="fas fa-calendar text-warning m-2"></i>
                     </h1>
@@ -100,7 +100,7 @@
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
-                            <table class="table table-striped table-hover">
+                            <table class="table table-striped table-hover align-middle mb-0">
                                 <thead class="table-dark">
                                     <tr>
                                         <th class="text-center">Mês</th>
@@ -160,7 +160,7 @@
                                         <td class="text-center fw-bold text-danger">
                                             R$ {{ number_format($debitosAno, 2, ',', '.') }}
                                         </td>
-                                        <td class="text-center fw-bold text-warning fs-5">
+                                        <td class="text-center fw-bold text-warning">
                                             R$ {{ number_format($faturamentoAno, 2, ',', '.') }}
                                         </td>
                                     </tr>

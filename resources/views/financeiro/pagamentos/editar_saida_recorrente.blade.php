@@ -6,9 +6,9 @@
 <section class="py-4">
     <div class="card">
         <div class="card-header bg-light d-flex justify-content-between align-items-center">
-            <h1 class="mb-2"> @include('layouts.cabecalho', ['titulo' => 'Editar Saída Recorrente', 'rota' => 'financeiro.gerenciar_saidas_recorrentes'])</h1>
+            <h1 class="mb-0"> @include('layouts.cabecalho', ['titulo' => 'Editar Saída Recorrente', 'rota' => 'financeiro.gerenciar_saidas_recorrentes'])</h1>
 
-            <a href="{{ route('financeiro.gerenciar_saidas_recorrentes') }}" class="btn btn-sm btn-outline-secondary fs-5">Voltar</a>
+            <a href="{{ route('financeiro.gerenciar_saidas_recorrentes') }}" class="btn btn-outline-secondary">Voltar</a>
         </div>
         <div class="card-body">
             <form method="post" action="{{ route('financeiro.saidas_recorrentes.update', $bill->id) }}" class="row g-3">

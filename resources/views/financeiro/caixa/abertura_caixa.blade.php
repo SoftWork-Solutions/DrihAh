@@ -8,7 +8,7 @@
         <div class="card-header bg-light d-flex justify-content-between align-items-center">
             <h1 class="m-2"> @include('layouts.cabecalho', ['titulo' => 'Abertura de Caixa', 'rota' => 'financeiro.index'])</h1>
 
-            <a href="{{ route('financeiro.index') }}" class="btn btn-sm btn-outline-secondary fs-5">Voltar</a>
+            <a href="{{ route('financeiro.index') }}" class="btn btn-outline-secondary">Voltar</a>
         </div>
         <div class="card-body">
             <p class="text-muted">Informe o valor inicial disponível para abertura do caixa.</p>
