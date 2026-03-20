@@ -65,6 +65,12 @@ $user = Auth::user();
                     <li class="nav-item">
                         <a class="nav-link active fs-5" aria-current="page" href="{{ route('financeiro.index') }}">Financeiro</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link active fs-5" aria-current="page" href="{{ route('cashier') }}">Comprar Produtos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active fs-5" aria-current="page" href="{{ route('subscribe') }}">Subscribe</a>
+                    </li>
                 </ul>
             </div>
         </div>
