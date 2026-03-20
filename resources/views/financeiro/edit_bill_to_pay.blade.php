@@ -1,33 +1,36 @@
-@extends('layouts.main')
+﻿@extends('layouts.main')
 
 @section('title', 'Editar Conta a Pagar')
 
 @section('content')
 <section class=" ">
     <h1 class=" ">Editar Conta a Pagar</h1>
-    <p class=" "><a href="{{ route('financeiro.pay_gerent') }}" class=" ">Voltar</a></p>
+    <p class=" "><a href="{{ route('financeiro.gerenciar_pagamentos') }}" class=" ">Voltar</a></p>
     <div class=" "></div>
 
-    <form method="post" action="{{ route('financeiro.bills_to_pay.update', $bill->id) }}">
+    <form method="post" action="{{ route('financeiro.contas_pagar.update', $bill->id) }}">
         @csrf
-        <label class=" ">Cliente</label>
-        <select name="client_id" required class=" ">
-            <option value="">Selecione um cliente</option>
-            @foreach($clientes as $cliente)
-                <option value="{{ $cliente->id }}" @selected($bill->cliente_id === $cliente->id)>
-                    {{ $cliente->nome }}
-                </option>
-            @endforeach
-        </select>
-
-        <label class=" ">Descrição da Conta</label>
+        <label class=" ">DescriÃ§Ã£o da Conta</label>
         <input type="text" name="description" value="{{ $bill->descricao }}" required class=" ">
 
         <label class=" ">Valor da Conta</label>
         <input type="text" name="value" value="{{ $bill->valor }}" required class=" ">
 
         <label class=" ">Data de Vencimento</label><br>
-        <input type="date" name="date" value="{{ $bill->data_vencimento->format('Y-m-d') }}" required class=" ">
+        <input type="date" name="date" value="{{ optional($bill->data_prevista_pagamento)->format('Y-m-d') }}" required class=" ">
+
+        <label class=" ">Tipo de Pagamento</label>
+        <select name="payment_method" class=" ">
+            <option value="dinheiro" @selected(($bill->tipo_pagamento ?? '') === 'dinheiro')>Dinheiro</option>
+            <option value="credito" @selected(($bill->tipo_pagamento ?? '') === 'credito')>CrÃ©dito</option>
+            <option value="debito" @selected(($bill->tipo_pagamento ?? '') === 'debito')>DÃ©bito</option>
+            <option value="pix" @selected(($bill->tipo_pagamento ?? '') === 'pix')>PIX</option>
+            <option value="transferencia" @selected(($bill->tipo_pagamento ?? '') === 'transferencia')>TransferÃªncia</option>
+            <option value="outro" @selected(($bill->tipo_pagamento ?? '') === 'outro')>Outro</option>
+        </select>
+
+        <label class=" ">ObservaÃ§Ãµes</label>
+        <textarea name="notes" rows="3" class=" ">{{ $bill->observacoes }}</textarea>
 
         <button class=" " name="btn_send">Atualizar Conta</button>
     </form>
@@ -35,3 +38,4 @@
     <div class=" "></div>
 </section>
 @endsection
+

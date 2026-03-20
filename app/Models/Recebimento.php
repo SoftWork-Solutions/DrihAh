@@ -12,11 +12,10 @@ class Recebimento extends Model
     protected $table = 'recebimentos';
 
     protected $fillable = [
-        'cliente_id',
         'descricao',
         'valor',
         'data_recebimento',
-        'tipo_recebimento',
+        'tipo_pagamento',
         'observacoes',
     ];
 
@@ -24,9 +23,4 @@ class Recebimento extends Model
         'valor' => 'decimal:2',
         'data_recebimento' => 'date',
     ];
-
-    public function cliente()
-    {
-        return $this->belongsTo(Cliente::class);
-    }
 }

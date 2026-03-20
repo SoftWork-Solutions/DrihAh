@@ -11,13 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('caixa_pagamento', function (Blueprint $table) {
+        Schema::create('entrada_recorrentes', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('cliente_id')->nullable()->constrained('clientes')->noActionOnDelete();
+            $table->string('descricao', 255)->nullable();
             $table->decimal('total', 10, 2);
-            $table->integer('desconto');
-            $table->string('tipo_pagamento');
-            $table->decimal('troco', 10, 2);
+            $table->string('tipo_pagamento')->default('dinheiro');
+            $table->integer('qtd_parcelas')->default(1);
+            $table->decimal('valor_parcela', 10, 2);
+            $table->date('data_encerramento_recorrencia')->nullable();
             $table->timestamps();
         });
     }
@@ -27,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('caixa_pagamento');
+        Schema::dropIfExists('entrada_recorrentes');
     }
 };

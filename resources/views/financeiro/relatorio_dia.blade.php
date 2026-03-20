@@ -1,4 +1,4 @@
-@extends('layouts.main')
+﻿@extends('layouts.main')
 
 @section('title', 'Relatório do Dia')
 
@@ -12,7 +12,7 @@
                         <i class="fas fa-calendar-day text-primary me-2"></i>
                         Relatório do Dia
                     </h1>
-                    <a href="{{ route('financeiro.reports') }}" class="btn btn-outline-secondary">
+                    <a href="{{ route('financeiro.relatorios') }}" class="btn btn-outline-secondary">
                         <i class="fas fa-arrow-left me-1"></i>
                         Voltar aos Relatórios
                     </a>
@@ -173,7 +173,7 @@
                                     <tr class="table-primary">
                                         <td class="text-center">
                                             <i class="fas fa-chart-line text-primary me-2"></i>
-                                            <strong>FATURAMENTO LÍQUIDO</strong>
+                                            <strong>FATURAMENTO LóQUIDO</strong>
                                         </td>
                                         <td class="text-center text-primary fw-bold fs-5">
                                             R$ {{ number_format($revenue ?? 0, 2, ',', '.') }}
@@ -189,7 +189,7 @@
                 </div>
 
                 <div class="d-flex justify-content-between mt-4">
-                    <a href="{{ route('financeiro.reports') }}" class="btn btn-outline-secondary">
+                    <a href="{{ route('financeiro.relatorios') }}" class="btn btn-outline-secondary">
                         <i class="fas fa-arrow-left me-1"></i>
                         Voltar aos Relatórios
                     </a>
@@ -220,3 +220,6 @@
 }
 </style>
 @endsection
+
+
+

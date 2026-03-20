@@ -5,6 +5,8 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
 
+use function Symfony\Component\Clock\now;
+
 return new class extends Migration
 {
     /**
@@ -14,12 +16,11 @@ return new class extends Migration
     {
         Schema::create('recebimentos', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('cliente_id')->nullable()->constrained('clientes')->onDelete('set null');
-            $table->string('descricao');
+            $table->string('descricao')->nullable();
             $table->decimal('valor', 10, 2);
-            $table->date('data_recebimento')->default(DB::raw('CURRENT_DATE'));
-            $table->string('tipo_recebimento')->default('dinheiro');
+            $table->string('tipo_pagamento')->default('dinheiro');
             $table->text('observacoes')->nullable();
+            $table->date('data_recebimento')->useCurrent();
             $table->timestamps();
         });
     }

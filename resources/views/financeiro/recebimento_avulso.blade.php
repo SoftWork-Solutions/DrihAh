@@ -1,10 +1,10 @@
-@extends('layouts.main')
+﻿@extends('layouts.main')
 
-@section('title', 'Efetuar Pagamento Único')
+@section('title', 'Receber Pagamento único')
 
 @section('content')
 <section class=" ">
-    <h1 class=" ">Efetuar Pagamento Único</h1>
+    <h1 class=" ">Receber Pagamento único</h1>
     <div class=" "></div>
 
     @if($errors->any())
@@ -23,9 +23,9 @@
         </div>
     @endif
 
-    <p class=" ">Registre um pagamento único e não recorrente</p>
+    <p class=" ">Registre um recebimento único e não recorrente</p>
 
-    <form method="post" action="{{ route('financeiro.make_payment.store') }}">
+    <form method="post" action="{{ route('financeiro.recebimento_avulso.store') }}">
         @csrf
         
         <label class=" ">Cliente (opcional)</label>
@@ -38,16 +38,16 @@
             @endforeach
         </select>
 
-        <label class=" ">Descrição do Pagamento</label>
-        <input type="text" name="description" required class=" " placeholder="Ex: Pagamento de serviço" value="{{ old('description') }}">
+        <label class=" ">Descrição do Recebimento</label>
+        <input type="text" name="description" required class=" " placeholder="Ex: Recebimento de serviço" value="{{ old('description') }}">
 
-        <label class=" ">Valor do Pagamento</label>
+        <label class=" ">Valor do Recebimento</label>
         <input type="number" name="value" required step="0.01" class=" " placeholder="0.00" value="{{ old('value') }}">
 
-        <label class=" ">Data do Pagamento</label>
+        <label class=" ">Data do Recebimento</label>
         <input type="date" name="date" required class=" " value="{{ old('date', now()->toDateString()) }}">
 
-        <label class=" ">Tipo de Pagamento</label>
+        <label class=" ">Tipo de Recebimento</label>
         <select name="payment_method" required class=" ">
             <option value="">Selecione o tipo</option>
             <option value="dinheiro" @if(old('payment_method') == 'dinheiro') selected @endif>Dinheiro</option>
@@ -59,12 +59,15 @@
         </select>
 
         <label class=" ">Observações (opcional)</label>
-        <textarea name="notes" rows="3" class=" " placeholder="Adicione observações sobre o pagamento">{{ old('notes') }}</textarea>
+        <textarea name="notes" rows="3" class=" " placeholder="Adicione observações sobre o recebimento">{{ old('notes') }}</textarea>
 
-        <button class=" " type="submit" name="btn_send">Efetuar Pagamento</button>
+        <button class=" " type="submit" name="btn_send">Registrar Recebimento</button>
     </form>
 
     <div class=" "></div>
     <p class=" "><a href="{{ route('financeiro.index') }}" class=" ">Voltar para Finanças</a></p>
 </section>
 @endsection
+
+
+

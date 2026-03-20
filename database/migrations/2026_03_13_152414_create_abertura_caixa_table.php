@@ -11,12 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('abertura_caixa', function (Blueprint $table) {
-            $table->id();
-            $table->decimal('saldo', 10, 2);
-            $table->string('nome', 255);
-            $table->timestamps();
-        });
+        // Schema::create('abertura_caixa', function (Blueprint $table) {
+        //     $table->id();
+        //     $table->decimal('saldo', 10, 2);
+        //     $table->string('nome', 255);
+        //     $table->timestamps();
+        // });
     }
 
     /**
@@ -24,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('abertura_caixa');
+        // Schema::dropIfExists('abertura_caixa');
     }
 };

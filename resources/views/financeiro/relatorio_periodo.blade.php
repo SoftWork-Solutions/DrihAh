@@ -1,4 +1,4 @@
-@extends('layouts.main')
+﻿@extends('layouts.main')
 
 @section('title', 'Relatório por Período')
 
@@ -12,7 +12,7 @@
                         <i class="fas fa-calendar-check text-danger me-2"></i>
                         Relatório Personalizado
                     </h1>
-                    <a href="{{ route('financeiro.reports') }}" class="btn btn-outline-secondary">
+                    <a href="{{ route('financeiro.relatorios') }}" class="btn btn-outline-secondary">
                         <i class="fas fa-arrow-left me-1"></i>
                         Voltar aos Relatórios
                     </a>
@@ -26,7 +26,7 @@
                         </h5>
                     </div>
                     <div class="card-body">
-                        <form method="post" action="{{ route('financeiro.report_periodic') }}" class="row g-3">
+                        <form method="post" action="{{ route('financeiro.relatorio_periodo') }}" class="row g-3">
                             @csrf
                             <div class="col-md-5">
                                 <label for="start_date" class="form-label fw-bold">
@@ -170,7 +170,7 @@
                                                 {{ \Carbon\Carbon::parse($day['date'])->format('d/m/Y') }}
                                                 <br>
                                                 <small class="text-muted">
-                                                    {{ traduzirDia($day['date']) }}
+                                                    {{ \App\Helpers\DateHelper::traduzirDiaSemana($day['date']) }}
                                                 </small>
                                             </td>
                                             <td class="text-center">
@@ -227,7 +227,7 @@
                     </div>
 
                     <div class="d-flex justify-content-between mt-4">
-                        <a href="{{ route('financeiro.report_periodic') }}" class="btn btn-outline-secondary">
+                        <a href="{{ route('financeiro.relatorio_periodo') }}" class="btn btn-outline-secondary">
                             <i class="fas fa-search me-1"></i>
                             Novo Período
                         </a>
@@ -283,3 +283,6 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 @endsection
+
+
+

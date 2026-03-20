@@ -1,4 +1,4 @@
-@extends('layouts.main')
+﻿@extends('layouts.main')
 
 @section('title', 'Abrir Caixa')
 
@@ -8,7 +8,7 @@
     <div class=" "></div>
     <p class=" ">Quanto há de dinheiro para a abertura do caixa?</p>
 
-    <form method="post" action="{{ route('financeiro.open_cash.store') }}">
+    <form method="post" action="{{ route('financeiro.abertura_caixa.store') }}">
         @csrf
         <input type="text" name="cash" required class=" ">
         <button class=" " name="btn_open">Abrir Caixa</button>
@@ -17,3 +17,6 @@
     <div class=" "></div>
 </section>
 @endsection
+
+
+

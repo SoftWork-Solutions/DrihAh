@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Cliente;
 use App\Models\Comanda;
+use App\Models\Pagamento;
 use App\Models\Servico;
 use Illuminate\Database\Seeder;
 
@@ -57,6 +58,18 @@ class ComandaSeeder extends Seeder
                 'tipo_pagamento' => fake()->randomElement(['Dinheiro', 'Pix', 'Débito', 'Crédito']),
                 'status' => fake()->randomElement([ 1, 2, 3, 4]),
             ]);
+
+            try{
+                Pagamento::query()->create([
+                    'descricao' => 'Pagamento referente a comanda #' . $comanda->id,
+                    'valor' => round($sinal, 2),
+                    'tipo_pagamento' => $comanda->tipo_pagamento,
+                    'data_prevista_pagamento' => now()->toDateString(),
+                    'observacoes' => 'Gerado automaticamente via seed de comandas.',
+                ]);
+            } catch (\Exception $e) {
+                // Log the error or handle it as needed
+            }
 
             $comanda->itens()->createMany($itens);
         }

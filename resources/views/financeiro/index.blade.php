@@ -1,4 +1,4 @@
-@extends('layouts.main')
+﻿@extends('layouts.main')
 
 @section('title', 'Financeiro')
 
@@ -31,14 +31,16 @@
     <div class=" "></div>
 
     <div class=" ">
-        <a href="{{ route('financeiro.open_cash') }}" class=" ">Abrir Caixa</a>
-        <a href="{{ route('financeiro.bills_to_pay') }}" class=" ">Contas a Pagar</a>
-        <a href="{{ route('financeiro.bills_to_receive') }}" class=" ">Contas a Receber</a>
-        <a href="{{ route('financeiro.make_payment') }}" class=" ">Efetuar Pagamento</a>
-        <a href="{{ route('financeiro.receive_payment') }}" class=" ">Receber Pagamento</a>
-        <a href="{{ route('financeiro.reports') }}" class=" ">Relatórios</a>
+        <a href="{{ route('financeiro.abertura_caixa') }}" class=" ">Abrir Caixa</a>
+        <a href="{{ route('financeiro.contas_pagar') }}" class=" ">Contas a Pagar</a>
+        <a href="{{ route('financeiro.contas_receber') }}" class=" ">Contas a Receber</a>
+        <a href="{{ route('financeiro.pagamento_avulso') }}" class=" ">Efetuar Pagamento</a>
+        <a href="{{ route('financeiro.recebimento_avulso') }}" class=" ">Receber Pagamento</a>
+        <a href="{{ route('financeiro.relatorios') }}" class=" ">Relatórios</a>
     </div>
 
     <div class=" "></div>
 </section>
 @endsection
+
+

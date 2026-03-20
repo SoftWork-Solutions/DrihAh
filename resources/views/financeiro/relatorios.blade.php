@@ -1,4 +1,4 @@
-@extends('layouts.main')
+﻿@extends('layouts.main')
 
 @section('title', 'Relatórios Financeiros')
 
@@ -27,7 +27,7 @@
                                 </div>
                                 <h5 class="card-title">Relatório do Dia</h5>
                                 <p class="card-text text-muted">Análise completa do fluxo de caixa do dia atual</p>
-                                <a href="{{ route('financeiro.report_day') }}" class="btn btn-primary w-100">
+                                <a href="{{ route('financeiro.relatorio_dia') }}" class="btn btn-primary w-100">
                                     <i class="fas fa-eye me-1"></i>
                                     Visualizar
                                 </a>
@@ -43,7 +43,7 @@
                                 </div>
                                 <h5 class="card-title">Relatório da Semana</h5>
                                 <p class="card-text text-muted">Análise semanal com detalhamento por dia</p>
-                                <a href="{{ route('financeiro.report_week') }}" class="btn btn-success w-100">
+                                <a href="{{ route('financeiro.relatorio_semana') }}" class="btn btn-success w-100">
                                     <i class="fas fa-eye me-1"></i>
                                     Visualizar
                                 </a>
@@ -59,7 +59,7 @@
                                 </div>
                                 <h5 class="card-title">Relatório do Mês</h5>
                                 <p class="card-text text-muted">Análise mensal com detalhamento por semana</p>
-                                <a href="{{ route('financeiro.report_month') }}" class="btn btn-info w-100">
+                                <a href="{{ route('financeiro.relatorio_mes') }}" class="btn btn-info w-100">
                                     <i class="fas fa-eye me-1"></i>
                                     Visualizar
                                 </a>
@@ -75,7 +75,7 @@
                                 </div>
                                 <h5 class="card-title">Relatório do Ano</h5>
                                 <p class="card-text text-muted">Análise anual com detalhamento por mês</p>
-                                <a href="{{ route('financeiro.report_year') }}" class="btn btn-warning w-100">
+                                <a href="{{ route('financeiro.relatorio_ano') }}" class="btn btn-warning w-100">
                                     <i class="fas fa-eye me-1"></i>
                                     Visualizar
                                 </a>
@@ -91,7 +91,7 @@
                                 </div>
                                 <h5 class="card-title">Relatório Personalizado</h5>
                                 <p class="card-text text-muted">Análise por período personalizado</p>
-                                <a href="{{ route('financeiro.report_periodic') }}" class="btn btn-danger w-100">
+                                <a href="{{ route('financeiro.relatorio_periodo') }}" class="btn btn-danger w-100">
                                     <i class="fas fa-eye me-1"></i>
                                     Visualizar
                                 </a>
@@ -143,3 +143,6 @@
     </div>
 </section>
 @endsection
+
+
+

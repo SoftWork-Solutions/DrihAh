@@ -1,11 +1,11 @@
-@extends('layouts.main')
+﻿@extends('layouts.main')
 
 @section('title', 'Gerenciar Contas a Pagar')
 
 @section('content')
 <section class=" ">
     <h1 class=" ">Gerenciar Contas a Pagar</h1>
-    <p class=" "><br><a href="{{ route('financeiro.bills_to_pay') }}" class=" ">Voltar</a></p>
+    <p class=" "><br><a href="{{ route('financeiro.contas_pagar') }}" class=" ">Voltar</a></p>
     <div class=" "></div>
     <p class=" ">Gerenciar Contas a Pagar</p>
 
@@ -15,7 +15,7 @@
                 <th class="border-1px-table">Contas</th>
                 <th class="border-1px-table">Valor</th>
                 <th class="border-1px-table">Data de Vencimento</th>
-                <th class="border-1px-table">Status</th>
+                <th class="border-1px-table">Tipo</th>
                 <th class="border-1px-table">Editar</th>
                 <th class="border-1px-table">Excluir</th>
             </tr>
@@ -25,9 +25,9 @@
                 <tr>
                     <td class="border-1px-table">{{ $bill->descricao }}</td>
                     <td class="border-1px-table">R$ {{ number_format($bill->valor, 2, ',', '.') }}</td>
-                    <td class="border-1px-table">{{ optional($bill->data_vencimento)->format('d/m/Y') }}</td>
-                    <td class="border-1px-table">{{ $bill->status ? 'Pago' : 'Pendente' }}</td>
-                    <td class="border-1px-table"><p class=" "><a href="{{ route('financeiro.bills_to_pay.edit', $bill->id) }}" class=" ">Editar</a></p></td>
+                    <td class="border-1px-table">{{ optional($bill->data_prevista_pagamento)->format('d/m/Y') }}</td>
+                    <td class="border-1px-table">{{ $bill->tipo_pagamento ?? 'dinheiro' }}</td>
+                    <td class="border-1px-table"><p class=" "><a href="{{ route('financeiro.contas_pagar.edit', $bill->id) }}" class=" ">Editar</a></p></td>
                     <td class="border-1px-table"><p class=" "><a href="#" class=" ">Deletar</a></p></td>
                 </tr>
             @empty
@@ -41,3 +41,4 @@
     <div class=" "></div>
 </section>
 @endsection
+

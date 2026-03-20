@@ -1,4 +1,4 @@
-@extends('layouts.main')
+﻿@extends('layouts.main')
 
 @section('title', 'Relatório do Ano')
 
@@ -12,7 +12,7 @@
                         <i class="fas fa-calendar fa-2x text-warning me-2"></i>
                         Relatório do Ano
                     </h1>
-                    <a href="{{ route('financeiro.reports') }}" class="btn btn-outline-secondary">
+                    <a href="{{ route('financeiro.relatorios') }}" class="btn btn-outline-secondary">
                         <i class="fas fa-arrow-left me-1"></i>
                         Voltar aos Relatórios
                     </a>
@@ -170,7 +170,7 @@
                 </div>
 
                 <div class="d-flex justify-content-between mt-4">
-                    <a href="{{ route('financeiro.reports') }}" class="btn btn-outline-secondary">
+                    <a href="{{ route('financeiro.relatorios') }}" class="btn btn-outline-secondary">
                         <i class="fas fa-arrow-left me-1"></i>
                         Voltar aos Relatórios
                     </a>
@@ -201,3 +201,6 @@
 }
 </style>
 @endsection
+
+
+

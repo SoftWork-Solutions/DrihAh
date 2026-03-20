@@ -1,4 +1,4 @@
-@extends('layouts.main')
+﻿@extends('layouts.main')
 
 @section('title', 'Pagamento em Caixa')
 
@@ -7,11 +7,11 @@
     <h1 class=" ">Conteúdo do Site</h1>
     <div class=" "></div>
 
-    <p class=" "><a href="{{ route('financeiro.close_cash') }}" class=" ">Fechar Caixa</a></p>
+    <p class=" "><a href="{{ route('financeiro.fechamento_caixa') }}" class=" ">Fechar Caixa</a></p>
     <div class=" "></div>
     <p class=" ">Pagamento em Caixa</p>
 
-    <form method="post" action="{{ route('financeiro.payments_cash.store') }}">
+    <form method="post" action="{{ route('financeiro.pagamentos_caixa.store') }}">
         @csrf
         <label class=" ">Cliente (opcional)</label>
         <select name="client_id" class=" ">
@@ -36,3 +36,6 @@
     <div class=" "></div>
 </section>
 @endsection
+
+
+

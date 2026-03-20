@@ -12,21 +12,15 @@ class Pagamento extends Model
     protected $table = 'pagamentos';
 
     protected $fillable = [
-        'cliente_id',
         'descricao',
         'valor',
-        'data_pagamento',
+        'data_prevista_pagamento',
         'tipo_pagamento',
         'observacoes',
     ];
 
     protected $casts = [
         'valor' => 'decimal:2',
-        'data_pagamento' => 'date',
+        'data_prevista_pagamento' => 'date',
     ];
-
-    public function cliente()
-    {
-        return $this->belongsTo(Cliente::class);
-    }
 }

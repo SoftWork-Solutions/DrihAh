@@ -61,39 +61,37 @@ Route::controller(InvoicePdf::class)->prefix('pdf')->group(function () {
 Route::controller(FinanceiroController::class)->group(function () {
     Route::get('/financeiro', [FinanceiroController::class, 'index'])->name('financeiro.index');
 
-    Route::get('/financeiro/open-cash', [FinanceiroController::class, 'openCash'])->name('financeiro.open_cash');
-    Route::post('/financeiro/open-cash', [FinanceiroController::class, 'storeOpenCash'])->name('financeiro.open_cash.store');
+    Route::get('/financeiro/abrir-caixa', [FinanceiroController::class, 'abrirCaixa'])->name('financeiro.abertura_caixa');
+    Route::post('/financeiro/abrir-caixa', [FinanceiroController::class, 'salvarAberturaCaixa'])->name('financeiro.abertura_caixa.store');
 
-    Route::get('/financeiro/bills-to-pay', [FinanceiroController::class, 'billsToPay'])->name('financeiro.bills_to_pay');
-    Route::post('/financeiro/bills-to-pay', [FinanceiroController::class, 'storeBillsToPay'])->name('financeiro.bills_to_pay.store');
-    Route::get('/financeiro/bills-to-pay/{id}/edit', [FinanceiroController::class, 'editBillToPay'])->name('financeiro.bills_to_pay.edit');
-    Route::post('/financeiro/bills-to-pay/{id}', [FinanceiroController::class, 'updateBillToPay'])->name('financeiro.bills_to_pay.update');
-    Route::get('/financeiro/pay-gerent', [FinanceiroController::class, 'payGerent'])->name('financeiro.pay_gerent');
-    Route::get('/financeiro/pay-gerent/{id}/paid', [FinanceiroController::class, 'markPaid'])->name('financeiro.pay_gerent.paid');
+    Route::get('/financeiro/contas-pagar', [FinanceiroController::class, 'contasPagar'])->name('financeiro.contas_pagar');
+    Route::post('/financeiro/contas-pagar', [FinanceiroController::class, 'salvarContaPagar'])->name('financeiro.contas_pagar.store');
+    Route::get('/financeiro/contas-pagar/{id}/editar', [FinanceiroController::class, 'editarContaPagar'])->name('financeiro.contas_pagar.edit');
+    Route::post('/financeiro/contas-pagar/{id}', [FinanceiroController::class, 'atualizarContaPagar'])->name('financeiro.contas_pagar.update');
+    Route::get('/financeiro/gerenciar-pagamentos', [FinanceiroController::class, 'gerenciarPagamentos'])->name('financeiro.gerenciar_pagamentos');
 
-    Route::get('/financeiro/make-payment', [FinanceiroController::class, 'makePayment'])->name('financeiro.make_payment');
-    Route::post('/financeiro/make-payment', [FinanceiroController::class, 'storeMakePayment'])->name('financeiro.make_payment.store');
+    Route::get('/financeiro/pagamento-avulso', [FinanceiroController::class, 'pagamentoAvulso'])->name('financeiro.pagamento_avulso');
+    Route::post('/financeiro/pagamento-avulso', [FinanceiroController::class, 'salvarPagamentoAvulso'])->name('financeiro.pagamento_avulso.store');
 
-    Route::get('/financeiro/bills-to-receive', [FinanceiroController::class, 'billsToReceive'])->name('financeiro.bills_to_receive');
-    Route::post('/financeiro/bills-to-receive', [FinanceiroController::class, 'storeBillsToReceive'])->name('financeiro.bills_to_receive.store');
-    Route::get('/financeiro/bills-to-receive/{id}/edit', [FinanceiroController::class, 'editBillToReceive'])->name('financeiro.bills_to_receive.edit');
-    Route::post('/financeiro/bills-to-receive/{id}', [FinanceiroController::class, 'updateBillToReceive'])->name('financeiro.bills_to_receive.update');
-    Route::get('/financeiro/receive-gerent', [FinanceiroController::class, 'receiveGerent'])->name('financeiro.receive_gerent');
-    Route::get('/financeiro/receive-gerent/{id}/received', [FinanceiroController::class, 'markReceived'])->name('financeiro.receive_gerent.received');
+    Route::get('/financeiro/contas-receber', [FinanceiroController::class, 'contasReceber'])->name('financeiro.contas_receber');
+    Route::post('/financeiro/contas-receber', [FinanceiroController::class, 'salvarContaReceber'])->name('financeiro.contas_receber.store');
+    Route::get('/financeiro/contas-receber/{id}/editar', [FinanceiroController::class, 'editarContaReceber'])->name('financeiro.contas_receber.edit');
+    Route::post('/financeiro/contas-receber/{id}', [FinanceiroController::class, 'atualizarContaReceber'])->name('financeiro.contas_receber.update');
+    Route::get('/financeiro/gerenciar-recebimentos', [FinanceiroController::class, 'gerenciarRecebimentos'])->name('financeiro.gerenciar_recebimentos');
 
-    Route::get('/financeiro/receive-payment', [FinanceiroController::class, 'receivePayment'])->name('financeiro.receive_payment');
-    Route::post('/financeiro/receive-payment', [FinanceiroController::class, 'storeReceivePayment'])->name('financeiro.receive_payment.store');
+    Route::get('/financeiro/recebimento-avulso', [FinanceiroController::class, 'recebimentoAvulso'])->name('financeiro.recebimento_avulso');
+    Route::post('/financeiro/recebimento-avulso', [FinanceiroController::class, 'salvarRecebimentoAvulso'])->name('financeiro.recebimento_avulso.store');
 
-    Route::get('/financeiro/payments-cash', [FinanceiroController::class, 'paymentsCash'])->name('financeiro.payments_cash');
-    Route::post('/financeiro/payments-cash', [FinanceiroController::class, 'storePaymentsCash'])->name('financeiro.payments_cash.store');
-    Route::get('/financeiro/close-cash', [FinanceiroController::class, 'paymentsCash'])->name('financeiro.close_cash');
+    Route::get('/financeiro/pagamentos-caixa', [FinanceiroController::class, 'pagamentosCaixa'])->name('financeiro.pagamentos_caixa');
+    Route::post('/financeiro/pagamentos-caixa', [FinanceiroController::class, 'salvarPagamentoCaixa'])->name('financeiro.pagamentos_caixa.store');
+    Route::get('/financeiro/fechamento-caixa', [FinanceiroController::class, 'pagamentosCaixa'])->name('financeiro.fechamento_caixa');
 
-    Route::get('/financeiro/reports', [FinanceiroController::class, 'reports'])->name('financeiro.reports');
-    Route::get('/financeiro/report-day', [FinanceiroController::class, 'reportDay'])->name('financeiro.report_day');
-    Route::get('/financeiro/report-week', [FinanceiroController::class, 'reportWeek'])->name('financeiro.report_week');
-    Route::get('/financeiro/report-month', [FinanceiroController::class, 'reportMonth'])->name('financeiro.report_month');
-    Route::get('/financeiro/report-year', [FinanceiroController::class, 'reportYear'])->name('financeiro.report_year');
-    Route::match(['get','post'], '/financeiro/report-periodic', [FinanceiroController::class, 'reportPeriodic'])->name('financeiro.report_periodic');
+    Route::get('/financeiro/relatorios', [FinanceiroController::class, 'relatorios'])->name('financeiro.relatorios');
+    Route::get('/financeiro/relatorio-dia', [FinanceiroController::class, 'relatorioDia'])->name('financeiro.relatorio_dia');
+    Route::get('/financeiro/relatorio-semana', [FinanceiroController::class, 'relatorioSemana'])->name('financeiro.relatorio_semana');
+    Route::get('/financeiro/relatorio-mes', [FinanceiroController::class, 'relatorioMes'])->name('financeiro.relatorio_mes');
+    Route::get('/financeiro/relatorio-ano', [FinanceiroController::class, 'relatorioAno'])->name('financeiro.relatorio_ano');
+    Route::match(['get','post'], '/financeiro/relatorio-periodo', [FinanceiroController::class, 'relatorioPeriodo'])->name('financeiro.relatorio_periodo');
 
 });
 
