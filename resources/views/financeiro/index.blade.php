@@ -49,10 +49,10 @@
                     <a href="{{ route('financeiro.pagamentos_caixa') }}" class="btn btn-outline-secondary">Pagamentos no Caixa</a>
                 </div>
                 <div class="col-md-6 d-grid ">
-                    <a href="{{ route('financeiro.saidas_recorrentes') }}" class="btn btn-outline-secondary">Saídas Recorrentes</a>
+                    <a href="{{ route('financeiro.saidas_recorrentes.index') }}" class="btn btn-outline-secondary">Saídas Recorrentes</a>
                 </div>
                 <div class="col-md-6 d-grid">
-                    <a href="{{ route('financeiro.recebimentos_recorrentes') }}" class="btn btn-outline-secondary">Recebimentos Recorrentes</a>
+                    <a href="{{ route('financeiro.recebimentos_recorrentes.index') }}" class="btn btn-outline-secondary">Recebimentos Recorrentes</a>
                 </div>
                 <div class="col-md-6 d-grid">
                     <a href="{{ route('financeiro.saida_avulsa') }}" class="btn btn-outline-secondary">Registrar Saída Avulsa</a>

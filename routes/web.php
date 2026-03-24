@@ -8,6 +8,8 @@ use App\Http\Controllers\Financeiro\DashboardController;
 use App\Http\Controllers\Financeiro\PagamentosController;
 use App\Http\Controllers\Financeiro\RecebimentosController;
 use App\Http\Controllers\Financeiro\RelatoriosController;
+use App\Http\Controllers\Financeiro\SaidaRecorrenteController;
+use App\Http\Controllers\Financeiro\RecebimentoRecorrenteController;
 use App\Http\Controllers\InvoicePdf;
 use App\Models\Cliente;
 use App\Models\Comanda;
@@ -75,23 +77,35 @@ Route::group(['middleware' => ['auth']], function () {
         });
 
         Route::controller(PagamentosController::class)->prefix('pagamentos')->group(function () {
-            Route::get('/recorrentes', [PagamentosController::class, 'saidasRecorrentes'])->name('financeiro.saidas_recorrentes');
-            Route::post('/recorrentes', [PagamentosController::class, 'salvarSaidaRecorrente'])->name('financeiro.saidas_recorrentes.store');
-            Route::get('/recorrentes/{id}/editar', [PagamentosController::class, 'editarSaidaRecorrente'])->name('financeiro.saidas_recorrentes.edit');
-            Route::post('/recorrentes/{id}', [PagamentosController::class, 'atualizarSaidaRecorrente'])->name('financeiro.saidas_recorrentes.update');
-            Route::get('/gerenciar-pagamentos', [PagamentosController::class, 'gerenciarSaidasRecorrentes'])->name('financeiro.gerenciar_saidas_recorrentes');
-
             Route::get('/avulso', [PagamentosController::class, 'saidaAvulsa'])->name('financeiro.saida_avulsa');
             Route::post('/avulso', [PagamentosController::class, 'salvarSaidaAvulsa'])->name('financeiro.saida_avulsa.store');
         });
 
-        Route::controller(RecebimentosController::class)->prefix('recebimentos')->group(function () {
-            Route::get('/recorrentes', [RecebimentosController::class, 'recebimentosRecorrentes'])->name('financeiro.recebimentos_recorrentes');
-            Route::post('/recorrentes', [RecebimentosController::class, 'salvarRecebimentoRecorrente'])->name('financeiro.recebimentos_recorrentes.store');
-            Route::get('/recorrentes/{id}/editar', [RecebimentosController::class, 'editarRecebimentoRecorrente'])->name('financeiro.recebimentos_recorrentes.edit');
-            Route::post('/recorrentes/{id}', [RecebimentosController::class, 'atualizarRecebimentoRecorrente'])->name('financeiro.recebimentos_recorrentes.update');
-            Route::get('/gerenciar-recebimentos', [RecebimentosController::class, 'gerenciarRecebimentosRecorrentes'])->name('financeiro.gerenciar_recebimentos_recorrentes');
+        Route::resource('saidas-recorrentes', SaidaRecorrenteController::class, [
+            'names' => [
+                'index' => 'financeiro.saidas_recorrentes.index',
+                'create' => 'financeiro.saidas_recorrentes.create',
+                'store' => 'financeiro.saidas_recorrentes.store',
+                'show' => 'financeiro.saidas_recorrentes.show',
+                'edit' => 'financeiro.saidas_recorrentes.edit',
+                'update' => 'financeiro.saidas_recorrentes.update',
+                'destroy' => 'financeiro.saidas_recorrentes.destroy',
+            ],
+        ]);
 
+        Route::resource('recebimentos-recorrentes', RecebimentoRecorrenteController::class, [
+            'names' => [
+                'index' => 'financeiro.recebimentos_recorrentes.index',
+                'create' => 'financeiro.recebimentos_recorrentes.create',
+                'store' => 'financeiro.recebimentos_recorrentes.store',
+                'show' => 'financeiro.recebimentos_recorrentes.show',
+                'edit' => 'financeiro.recebimentos_recorrentes.edit',
+                'update' => 'financeiro.recebimentos_recorrentes.update',
+                'destroy' => 'financeiro.recebimentos_recorrentes.destroy',
+            ],
+        ]);
+
+        Route::controller(RecebimentosController::class)->prefix('recebimentos')->group(function () {
             Route::get('/avulso', [RecebimentosController::class, 'entradaAvulsa'])->name('financeiro.entrada_avulsa');
             Route::post('/avulso', [RecebimentosController::class, 'salvarEntradaAvulsa'])->name('financeiro.entrada_avulsa.store');
         });

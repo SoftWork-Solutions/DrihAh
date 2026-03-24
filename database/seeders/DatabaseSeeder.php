@@ -27,7 +27,7 @@ class DatabaseSeeder extends Seeder
             ClienteSeeder::class,
             ComandaSeeder::class,
             EntradaSeeder::class,
-            
+            FinanceiroSeeder::class,
         ]);
     }
 }

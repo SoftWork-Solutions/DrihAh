@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Models\Cliente;
 use App\Models\ComandaItem;
 use App\Models\Servico;
+use App\Models\Entrada;
 
 class Comanda extends Model
 {
@@ -20,8 +21,6 @@ class Comanda extends Model
         'descricao',
         'preco_final',
         'sinal',
-        'valor_parcela',
-        'quantidade_parcelas',
         'tipo_pagamento',
         'status',
     ];
@@ -41,12 +40,14 @@ class Comanda extends Model
         return $this->hasMany(ComandaItem::class)->orderBy('ordem');
     }
 
+    public function entradas()
+    {
+        return $this->hasMany(Entrada::class);
+    }
+
     protected $casts = [
         'ativo' => 'boolean',
         'preco_final' => 'decimal:2',
         'sinal' => 'decimal:2',
-        'valor_parcela' => 'decimal:2',
-        'quantidade_parcelas' => 'integer',
     ];
-
 }

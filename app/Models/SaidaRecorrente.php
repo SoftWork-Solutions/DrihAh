@@ -4,10 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\ParcelableModel;
 
 class SaidaRecorrente extends Model
 {
     use HasFactory;
+    use ParcelableModel;
 
     protected $table = 'saida_recorrente';
 
@@ -26,4 +28,17 @@ class SaidaRecorrente extends Model
         'qtd_parcelas' => 'integer',
         'data_encerramento_recorrencia' => 'date',
     ];
+
+    /**
+     * The "booting" method of the model.
+     */
+    protected static function boot()
+    {
+        parent::boot();
+
+        // Autocalcular valor_parcela antes de salvar
+        static::saving(function ($model) {
+            $model->atualizarValorParcela();
+        });
+    }
 }
