@@ -38,7 +38,9 @@ $user = Auth::user();
                             <p class="card-text">
                                 Por enquanto não há ordens de serviço pendentes.
                             </p>
-                            <a href="{{ route('comandas.create') }}" class="btn btn-primary align-self-end mt-auto">Criar OS</a>
+                            @can('criar-os')
+                                <a href="{{ route('comandas.create') }}" class="btn btn-primary align-self-end mt-auto">Criar OS</a>
+                            @endcan
                         </div>
                     </div>
                     @else
@@ -85,7 +87,9 @@ $user = Auth::user();
                             <p class="card-text">
                                 Por enquanto não há ordens de serviço finalizadas.
                             </p>
-                            <a href="{{ route('comandas.create') }}" class="btn btn-primary align-self-end mt-auto">Criar OS</a>
+                            @can('criar-os')
+                                <a href="{{ route('comandas.create') }}" class="btn btn-primary align-self-end mt-auto">Criar OS</a>
+                            @endcan
                         </div>
                     </div>
                     @else
@@ -118,9 +122,11 @@ $user = Auth::user();
     <p >
         Caso não tenha localizado a OS desejada acima, verifique se ela já foi entregue ou se foi cancelada.
     </p>
-    <div class="d-flex justify-content-between w-50">
-        <a href="{{ route('comandas.entregues') }}" class="btn btn-info mb-3 align-self-start w-auto fs-5 text-white">Ver OS Entregues</a>
-        <a href="{{ route('comandas.canceladas') }}" class="btn btn-danger mb-3 align-self-end w-auto fs-5">Ver OS Canceladas</a>
+    @can('ver-os')
+        <div class="d-flex justify-content-between w-50">
+            <a href="{{ route('comandas.entregues') }}" class="btn btn-info mb-3 align-self-start w-auto fs-5 text-white">Ver OS Entregues</a>
+            <a href="{{ route('comandas.canceladas') }}" class="btn btn-danger mb-3 align-self-end w-auto fs-5">Ver OS Canceladas</a>
 
-    </div>
+        </div>
+    @endcan
 @endsection

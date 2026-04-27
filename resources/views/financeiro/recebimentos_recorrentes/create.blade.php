@@ -86,9 +86,11 @@
                 </div>
 
                 <div class="d-flex gap-2">
-                    <button type="submit" class="btn btn-success">
-                        <i class="fas fa-save"></i> Salvar
-                    </button>
+                    @can('criar-orcamentos')
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> Salvar
+                        </button>
+                    @endcan
                     <a href="{{ route('financeiro.recebimentos_recorrentes.index') }}" class="btn btn-secondary">
                         <i class="fas fa-times"></i> Cancelar
                     </a>

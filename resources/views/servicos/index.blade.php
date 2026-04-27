@@ -24,11 +24,13 @@
 
 <div class="container mt-5 pt-5">
     <h1 class="mb-4"> @include('layouts.cabecalho', ['titulo' => 'Lista de Serviços', 'rota' => 'home'])</h1>
-    <div class="d-flex justify-content-end">
-        <a href="/servicos/create" style="text-decoration: none;">
-            <button type="button" class="btn btn-outline-primary p-2"> Novo serviço</button>
-        </a>
-    </div>
+    @can('criar-servicos')
+        <div class="d-flex justify-content-end">
+            <a href="/servicos/create" style="text-decoration: none;">
+                <button type="button" class="btn btn-outline-primary p-2"> Novo serviço</button>
+            </a>
+        </div>
+    @endcan
 
     <table class="table table-striped">
         <thead>
@@ -53,12 +55,16 @@
                 <td class="align-middle">{{ 'R$ ' . number_format((float) $servico->preco, 2, ',', '.') }}</td>
                 <td class="align-middle">{{ $servico->tempo_estimado }}</td>
                 <td class="align-middle">
-                    <a href="/servicos/{{ $servico->id }}/edit" class="btn btn-outline-primary p-2">Editar</a>
+                    @can('editar-servicos')
+                        <a href="/servicos/{{ $servico->id }}/edit" class="btn btn-outline-primary p-2">Editar</a>
+                    @endcan
 
-                    <button type="button"
-                        onclick="if (confirm('Tem certeza que deseja excluir esse serviço?')) { window.location.href='/servicos/{{ $servico->id }}/delete'; }"
-                        class="btn btn-outline-danger p-2">Excluir
-                    </button>
+                    @can('excluir-servicos')
+                        <button type="button"
+                            onclick="if (confirm('Tem certeza que deseja excluir esse serviço?')) { window.location.href='/servicos/{{ $servico->id }}/delete'; }"
+                            class="btn btn-outline-danger p-2">Excluir
+                        </button>
+                    @endcan
                 </td>
             </tr>
             @endforeach

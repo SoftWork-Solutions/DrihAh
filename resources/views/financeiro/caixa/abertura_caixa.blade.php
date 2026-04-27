@@ -27,7 +27,9 @@
                     <input type="number" step="0.01" min="0" name="cash" id="cash" required class="form-control" value="{{ old('cash') }}">
                 </div>
                 <div class="col-12">
-                    <button class="btn btn-primary" name="btn_open">Abrir Caixa</button>
+                    @can('criar-orcamentos')
+                        <button class="btn btn-primary" name="btn_open">Abrir Caixa</button>
+                    @endcan
                 </div>
             </form>
         </div>

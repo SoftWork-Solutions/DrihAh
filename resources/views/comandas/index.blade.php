@@ -34,9 +34,11 @@
 
 <div class="container mt-5 pt-5">
     <h1 class="mb-4">@include('layouts.cabecalho', ['titulo' => 'Lista de Ordens de Serviço', 'rota' => 'home'])</h1>
-    <div class="d-flex justify-content-end mb-3">
-        <a href="{{ route('comandas.create') }}" class="btn btn-primary">Criar Ordem de Serviço</a>
-    </div>
+    @can('criar-os')
+        <div class="d-flex justify-content-end mb-3">
+            <a href="{{ route('comandas.create') }}" class="btn btn-primary">Criar Ordem de Serviço</a>
+        </div>
+    @endcan
 
     <table class="table table-striped table-hover">
         <thead>
@@ -105,8 +107,12 @@
                     <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#detalhesModal-{{ $comanda->id }}">
                         Detalhes
                     </button>
-                    <a href="/pdf/{{ $comanda->id }}" class="btn btn-outline-primary">Exportar</a>
-                    <a href="{{ route('comandas.edit', $comanda->id) }}" class="btn btn-outline-primary p-2">Editar</a>
+                    @can('ver-os')
+                        <a href="/pdf/{{ $comanda->id }}" class="btn btn-outline-primary">Exportar</a>
+                    @endcan
+                    @can('editar-os')
+                        <a href="{{ route('comandas.edit', $comanda->id) }}" class="btn btn-outline-primary p-2">Editar</a>
+                    @endcan
 
                   {{-- <button type="button"
                         onclick="if (confirm('Tem certeza que deseja excluir essa Comanda?')) { window.location.href='/comandas/{{ $comanda->id }}/destroy'; }"

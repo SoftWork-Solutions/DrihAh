@@ -61,7 +61,9 @@
                 </div>
 
                 <div class="col-12">
-                    <button class="btn btn-primary" type="submit" name="btn_send">Registrar Saída Avulsa</button>
+                    @can('criar-orcamentos')
+                        <button class="btn btn-primary" type="submit" name="btn_send">Registrar Saída Avulsa</button>
+                    @endcan
                 </div>
             </form>
         </div>

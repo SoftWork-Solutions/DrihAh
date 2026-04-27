@@ -85,16 +85,20 @@
                     @endif
                 </div>
                 <div class="card-footer bg-light d-flex gap-2">
-                    <a href="{{ route('financeiro.recebimentos_recorrentes.edit', $recebimentoRecorrente) }}" class="btn btn-warning">
-                        <i class="fas fa-edit"></i> Editar
-                    </a>
-                    <form action="{{ route('financeiro.recebimentos_recorrentes.destroy', $recebimentoRecorrente) }}" method="POST" style="display:inline;" onsubmit="return confirm('Confirmar exclusão?')">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="btn btn-danger">
-                            <i class="fas fa-trash"></i> Excluir
-                        </button>
-                    </form>
+                    @can('editar-orcamentos')
+                        <a href="{{ route('financeiro.recebimentos_recorrentes.edit', $recebimentoRecorrente) }}" class="btn btn-warning">
+                            <i class="fas fa-edit"></i> Editar
+                        </a>
+                    @endcan
+                    @can('excluir-orcamentos')
+                        <form action="{{ route('financeiro.recebimentos_recorrentes.destroy', $recebimentoRecorrente) }}" method="POST" style="display:inline;" onsubmit="return confirm('Confirmar exclusão?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fas fa-trash"></i> Excluir
+                            </button>
+                        </form>
+                    @endcan
                     <a href="{{ route('financeiro.recebimentos_recorrentes.index') }}" class="btn btn-secondary">
                         <i class="fas fa-arrow-left"></i> Voltar
                     </a>

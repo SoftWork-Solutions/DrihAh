@@ -48,11 +48,13 @@ $sortIcon = function (string $coluna) use ($sortAtual, $directionAtual) {
 
 <div class="container mt-5 pt-5">
     <h1 class="mb-4"> @include('layouts.cabecalho', ['titulo' => 'Lista de Clientes', 'rota' => 'home'])</h1>
-    <div class="d-flex justify-content-end">
-        <a href="/clientes/create" style="text-decoration: none;">
-            <button type="button" class="btn btn-outline-primary p-2"> Novo Cliente</button>
-        </a>
-    </div>
+    @can('criar-clientes')
+        <div class="d-flex justify-content-end">
+            <a href="/clientes/create" style="text-decoration: none;">
+                <button type="button" class="btn btn-outline-primary p-2"> Novo Cliente</button>
+            </a>
+        </div>
+    @endcan
 
     <table class="table table-striped table-hover">
 
@@ -82,16 +84,22 @@ $sortIcon = function (string $coluna) use ($sortAtual, $directionAtual) {
                 <td class="align-middle text-break ">{{ $cliente->descricao }}</td>
                 <td class="align-middle ">
 
-                    <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#comandasModal-{{ $cliente->id }}">
-                        Exibir OS
-                    </button>
+                    @can('ver-os')
+                        <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#comandasModal-{{ $cliente->id }}">
+                            Exibir OS
+                        </button>
+                    @endcan
 
-                    <a href="/clientes/{{ $cliente->id }}/edit" class="btn btn-outline-primary p-2">Editar</a>
+                    @can('editar-clientes')
+                        <a href="/clientes/{{ $cliente->id }}/edit" class="btn btn-outline-primary p-2">Editar</a>
+                    @endcan
 
-                    <button type="button"
-                        onclick="if (confirm('Tem certeza que deseja excluir esse cliente?')) { window.location.href='/clientes/{{ $cliente->id }}/delete'; }"
-                        class="btn btn-outline-danger p-2">Excluir
-                    </button>
+                    @can('excluir-clientes')
+                        <button type="button"
+                            onclick="if (confirm('Tem certeza que deseja excluir esse cliente?')) { window.location.href='/clientes/{{ $cliente->id }}/delete'; }"
+                            class="btn btn-outline-danger p-2">Excluir
+                        </button>
+                    @endcan
 
                 </td>
             </tr>
@@ -102,6 +110,7 @@ $sortIcon = function (string $coluna) use ($sortAtual, $directionAtual) {
         </tbody>
     </table>
 
+@can('ver-os')
     @foreach ($clientes as $cliente)
     <div class="modal fade" id="comandasModal-{{ $cliente->id }}" tabindex="-1" aria-labelledby="comandasModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
@@ -156,6 +165,7 @@ $sortIcon = function (string $coluna) use ($sortAtual, $directionAtual) {
         </div>
     </div>
 @endforeach
+@endcan
 
     <div class="mt-3 d-flex justify-content-center">
         {{ $clientes->links() }}

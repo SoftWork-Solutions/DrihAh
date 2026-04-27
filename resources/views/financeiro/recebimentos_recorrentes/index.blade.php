@@ -19,11 +19,13 @@
         @include('layouts.erros')
     @endif
 
-    <div class="mb-3">
-        <a href="{{ route('financeiro.recebimentos_recorrentes.create') }}" class="btn btn-success">
-            <i class="fas fa-plus"></i> Novo Recebimento Recorrente
-        </a>
-    </div>
+    @can('criar-orcamentos')
+        <div class="mb-3">
+            <a href="{{ route('financeiro.recebimentos_recorrentes.create') }}" class="btn btn-success">
+                <i class="fas fa-plus"></i> Novo Recebimento Recorrente
+            </a>
+        </div>
+    @endcan
 
     <div class="table-responsive">
         <table class="table table-striped table-hover">
@@ -61,16 +63,20 @@
                             <a href="{{ route('financeiro.recebimentos_recorrentes.show', $recebimento) }}" class="btn btn-sm btn-info" title="Visualizar">
                                 <i class="fas fa-eye"></i>
                             </a>
-                            <a href="{{ route('financeiro.recebimentos_recorrentes.edit', $recebimento) }}" class="btn btn-sm btn-warning" title="Editar">
-                                <i class="fas fa-edit"></i>
-                            </a>
-                            <form action="{{ route('financeiro.recebimentos_recorrentes.destroy', $recebimento) }}" method="POST" style="display:inline;" onsubmit="return confirm('Confirmar exclusão?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-danger" title="Excluir">
-                                    <i class="fas fa-trash"></i>
-                                </button>
-                            </form>
+                            @can('editar-orcamentos')
+                                <a href="{{ route('financeiro.recebimentos_recorrentes.edit', $recebimento) }}" class="btn btn-sm btn-warning" title="Editar">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                            @endcan
+                            @can('excluir-orcamentos')
+                                <form action="{{ route('financeiro.recebimentos_recorrentes.destroy', $recebimento) }}" method="POST" style="display:inline;" onsubmit="return confirm('Confirmar exclusão?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-danger" title="Excluir">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            @endcan
                         </td>
                     </tr>
                 @empty

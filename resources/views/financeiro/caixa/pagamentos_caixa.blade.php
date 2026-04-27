@@ -40,7 +40,9 @@
                 </div>
 
                 <div class="col-12">
-                    <button class="btn btn-primary" name="btn_send">Efetuar Pagamento</button>
+                    @can('editar-orcamentos')
+                        <button class="btn btn-primary" name="btn_send">Efetuar Pagamento</button>
+                    @endcan
                 </div>
             </form>
         </div>
