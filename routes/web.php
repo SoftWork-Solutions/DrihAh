@@ -3,6 +3,10 @@
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ServicoController;
 use App\Http\Controllers\ComandaController;
+use App\Http\Controllers\UserProfileController;
+use App\Http\Controllers\Admin\RoleManagementController;
+use App\Http\Controllers\Admin\UserManagementController;
+use App\Http\Controllers\Admin\PermissionManagementController;
 use App\Http\Controllers\Financeiro\DashboardController;
 use App\Http\Controllers\Financeiro\PagamentosController;
 use App\Http\Controllers\Financeiro\RecebimentosController;
@@ -26,6 +30,40 @@ Route::group(['middleware' => ['auth']], function () {
         $comandas = Comanda::all();
         return view('home', compact('user', 'comandas'));
     })->name('dashboard');
+
+    Route::get('/meu-perfil', [UserProfileController::class, 'edit'])->name('perfil.edit');
+    Route::post('/meu-perfil', [UserProfileController::class, 'update'])->name('perfil.update');
+
+    Route::prefix('admin')->middleware('role:admin|super-admin')->group(function () {
+        Route::get('/', function () {
+            return view('admin.index');
+        })->name('admin.index');
+
+        Route::get('/users', [UserManagementController::class, 'index'])->name('admin.users.index');
+        Route::get('/users/create', [UserManagementController::class, 'create'])->name('admin.users.create');
+        Route::post('/users', [UserManagementController::class, 'store'])->name('admin.users.store');
+        Route::get('/users/{id}/edit', [UserManagementController::class, 'edit'])->name('admin.users.edit');
+        Route::post('/users/{id}', [UserManagementController::class, 'update'])->name('admin.users.update');
+        Route::post('/users/{id}/delete', [UserManagementController::class, 'destroy'])->name('admin.users.destroy');
+
+        Route::prefix('roles')->middleware('role:super-admin')->group(function () {
+            Route::get('/', [RoleManagementController::class, 'index'])->name('admin.roles.index');
+            Route::get('/create', [RoleManagementController::class, 'create'])->name('admin.roles.create');
+            Route::post('/', [RoleManagementController::class, 'store'])->name('admin.roles.store');
+            Route::get('/{id}/edit', [RoleManagementController::class, 'edit'])->name('admin.roles.edit');
+            Route::post('/{id}', [RoleManagementController::class, 'update'])->name('admin.roles.update');
+            Route::post('/{id}/delete', [RoleManagementController::class, 'destroy'])->name('admin.roles.destroy');
+        });
+
+        Route::prefix('permissions')->middleware('role:super-admin')->group(function () {
+            Route::get('/', [PermissionManagementController::class, 'index'])->name('admin.permissions.index');
+            Route::get('/create', [PermissionManagementController::class, 'create'])->name('admin.permissions.create');
+            Route::post('/', [PermissionManagementController::class, 'store'])->name('admin.permissions.store');
+            Route::get('/{id}/edit', [PermissionManagementController::class, 'edit'])->name('admin.permissions.edit');
+            Route::post('/{id}', [PermissionManagementController::class, 'update'])->name('admin.permissions.update');
+            Route::post('/{id}/delete', [PermissionManagementController::class, 'destroy'])->name('admin.permissions.destroy');
+        });
+    });
 
     Route::controller(ServicoController::class)->group(function () {
         Route::get('/servicos', [ServicoController::class, 'index'])->name('servicos.index')->middleware('permission:ver-servicos');

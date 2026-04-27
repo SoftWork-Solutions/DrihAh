@@ -65,6 +65,14 @@ $user = Auth::user();
                     <li class="nav-item">
                         <a class="nav-link active fs-5" aria-current="page" href="{{ route('financeiro.index') }}">Financeiro</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link active fs-5" aria-current="page" href="{{ route('perfil.edit') }}">Meu Perfil</a>
+                    </li>
+                    @if($user && $user->hasAnyRole(['admin', 'super-admin']))
+                        <li class="nav-item">
+                            <a class="nav-link active fs-5" aria-current="page" href="{{ route('admin.index') }}">Administracao</a>
+                        </li>
+                    @endif
                 </ul>
             </div>
         </div>
