@@ -3,15 +3,25 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Jetstream\HasProfilePhoto;
 use Laravel\Sanctum\HasApiTokens;
+use Spatie\Permission\Models\Role as SpatieRole;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
+    use HasRoles {
+        assignRole as protected assignRoleFromSpatie;
+        syncRoles as protected syncRolesFromSpatie;
+    }
+
     use HasApiTokens;
 
     /** @use HasFactory<\Database\Factories\UserFactory> */
@@ -19,6 +29,14 @@ class User extends Authenticatable
     use HasProfilePhoto;
     use Notifiable;
     use TwoFactorAuthenticatable;
+
+    private const ROLE_LEVELS = [
+        'super-admin' => 100,
+        'admin' => 90,
+        'financeiro' => 50,
+        'financeiro-atendente' => 45,
+        'atendente' => 40,
+    ];
 
     /**
      * The attributes that are mass assignable.
@@ -63,5 +81,80 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Evita que um usuario atribua papeis de nivel igual ou superior ao seu.
+     * Exemplo: admin nao pode atribuir admin/super-admin.
+     */
+    public function assignRole(...$roles)
+    {
+        $this->ensureRolesCanBeAssignedByCurrentUser($roles);
+
+        return $this->assignRoleFromSpatie(...$roles);
+    }
+
+    /**
+     * Evita sincronizacao de papeis com nivel igual ou superior ao usuario logado.
+     */
+    public function syncRoles(...$roles)
+    {
+        $this->ensureRolesCanBeAssignedByCurrentUser($roles);
+
+        return $this->syncRolesFromSpatie(...$roles);
+    }
+
+    private function ensureRolesCanBeAssignedByCurrentUser(array $roles): void
+    {
+        if (! Auth::check()) {
+            return;
+        }
+
+        /** @var self $actor */
+        $actor = Auth::user();
+
+        if ($actor->hasRole('super-admin')) {
+            return;
+        }
+
+        $actorLevel = $actor->highestRoleLevel();
+
+        foreach ($this->normalizeRoleNames($roles) as $roleName) {
+            $targetLevel = self::ROLE_LEVELS[$roleName] ?? 0;
+
+            if ($targetLevel >= $actorLevel) {
+                throw new AuthorizationException('Voce nao pode atribuir papeis de nivel igual ou superior ao seu.');
+            }
+        }
+    }
+
+    private function highestRoleLevel(): int
+    {
+        return $this->getRoleNames()
+            ->map(fn (string $roleName) => self::ROLE_LEVELS[$roleName] ?? 0)
+            ->max() ?? 0;
+    }
+
+    /**
+     * @param array<int, mixed> $roles
+     * @return array<int, string>
+     */
+    private function normalizeRoleNames(array $roles): array
+    {
+        return collect(Arr::flatten($roles))
+            ->map(function ($role): ?string {
+                if ($role instanceof SpatieRole) {
+                    return $role->name;
+                }
+
+                if (is_string($role) && $role !== '') {
+                    return $role;
+                }
+
+                return null;
+            })
+            ->filter()
+            ->values()
+            ->all();
     }
 }
