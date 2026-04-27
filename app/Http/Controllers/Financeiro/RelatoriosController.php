@@ -3,13 +3,11 @@
 namespace App\Http\Controllers\Financeiro;
 
 use App\Http\Controllers\Controller;
-use App\Models\CaixaPagamento;
 use App\Models\Pagamento;
 use App\Models\Recebimento;
 use App\Models\SaidaRecorrente;
 use App\Models\RecebimentoRecorrente;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Schema;
 
 class RelatoriosController extends Controller
 {
@@ -25,13 +23,6 @@ class RelatoriosController extends Controller
         $this->authorizePermission('ver-orcamentos');
 
         $today = now()->toDateString();
-
-        $caixaTotals = null;
-        if ($this->hasCaixaPagamentoTable()) {
-            $caixaTotals = CaixaPagamento::whereDate('created_at', $today)
-                ->selectRaw('SUM(total) as total, SUM(desconto) as discount, SUM(troco) as troco')
-                ->first();
-        }
 
         $pagamentosTotals = Pagamento::whereDate('data_prevista_pagamento', $today)
             ->selectRaw('SUM(valor) as total')
@@ -63,9 +54,9 @@ class RelatoriosController extends Controller
         $totalDebits = ($pagamentosTotals->total ?? 0) + ($saidasRecorrentesTotals->total ?? 0);
 
         return view('financeiro.relatorios.relatorio_dia', [
-            'total' => $caixaTotals->total ?? 0,
-            'discount' => $caixaTotals->discount ?? 0,
-            'troco' => $caixaTotals->troco ?? 0,
+            'total' => 0,
+            'discount' => 0,
+            'troco' => 0,
             'credits' => $totalCredits,
             'debits' => $totalDebits,
             'revenue' => $totalCredits - $totalDebits,
@@ -84,13 +75,6 @@ class RelatoriosController extends Controller
         for ($day = $weekStart->copy(); $day->lte($weekEnd); $day->addDay()) {
             $dayString = $day->toDateString();
             
-            $caixaTotals = null;
-            if ($this->hasCaixaPagamentoTable()) {
-                $caixaTotals = CaixaPagamento::whereDate('created_at', $day)
-                    ->selectRaw('SUM(total) as total, SUM(desconto) as discount, SUM(troco) as troco')
-                    ->first();
-            }
-
             $pagamentosTotals = Pagamento::whereDate('data_prevista_pagamento', $day)
                 ->selectRaw('SUM(valor) as total')
                 ->first();
@@ -122,9 +106,9 @@ class RelatoriosController extends Controller
 
             $data[] = [
                 'label' => $diasSemana[$day->dayOfWeek],
-                'total' => $caixaTotals->total ?? 0,
-                'discount' => $caixaTotals->discount ?? 0,
-                'troco' => $caixaTotals->troco ?? 0,
+                'total' => 0,
+                'discount' => 0,
+                'troco' => 0,
                 'credits' => $totalCredits,
                 'debits' => $totalDebits,
                 'revenue' => $totalCredits - $totalDebits,
@@ -148,13 +132,6 @@ class RelatoriosController extends Controller
             $weekEnd = $date->copy()->endOfWeek();
             $dateString = $date->toDateString();
             $weekEndString = $weekEnd->toDateString();
-
-            $caixaTotals = null;
-            if ($this->hasCaixaPagamentoTable()) {
-                $caixaTotals = CaixaPagamento::whereBetween('created_at', [$date, $weekEnd])
-                    ->selectRaw('SUM(total) as total, SUM(desconto) as discount, SUM(troco) as troco')
-                    ->first();
-            }
 
             $pagamentosTotals = Pagamento::whereBetween('data_prevista_pagamento', [$date, $weekEnd])
                 ->selectRaw('SUM(valor) as total')
@@ -187,9 +164,9 @@ class RelatoriosController extends Controller
 
             $data[] = [
                 'label' => $date->translatedFormat('W').'ª Semana',
-                'total' => $caixaTotals->total ?? 0,
-                'discount' => $caixaTotals->discount ?? 0,
-                'troco' => $caixaTotals->troco ?? 0,
+                'total' => 0,
+                'discount' => 0,
+                'troco' => 0,
                 'credits' => $totalCredits,
                 'debits' => $totalDebits,
                 'revenue' => $totalCredits - $totalDebits,
@@ -212,13 +189,6 @@ class RelatoriosController extends Controller
             $end = $start->copy()->endOfMonth();
             $startString = $start->toDateString();
             $endString = $end->toDateString();
-
-            $caixaTotals = null;
-            if ($this->hasCaixaPagamentoTable()) {
-                $caixaTotals = CaixaPagamento::whereBetween('created_at', [$start, $end])
-                    ->selectRaw('SUM(total) as total, SUM(desconto) as discount, SUM(troco) as troco')
-                    ->first();
-            }
 
             $pagamentosTotals = Pagamento::whereBetween('data_prevista_pagamento', [$start, $end])
                 ->selectRaw('SUM(valor) as total')
@@ -251,9 +221,9 @@ class RelatoriosController extends Controller
 
             $data[] = [
                 'label' => $meses[$m - 1],
-                'total' => $caixaTotals->total ?? 0,
-                'discount' => $caixaTotals->discount ?? 0,
-                'troco' => $caixaTotals->troco ?? 0,
+                'total' => 0,
+                'discount' => 0,
+                'troco' => 0,
                 'credits' => $totalCredits,
                 'debits' => $totalDebits,
                 'revenue' => $totalCredits - $totalDebits,
@@ -277,16 +247,6 @@ class RelatoriosController extends Controller
 
             $start = $request->input('start_date');
             $end = $request->input('end_date');
-
-            $caixaData = collect();
-            if ($this->hasCaixaPagamentoTable()) {
-                $caixaData = CaixaPagamento::whereBetween('created_at', [$start, $end])
-                    ->selectRaw('DATE(created_at) as date, SUM(total) as total, SUM(desconto) as discount, SUM(troco) as troco')
-                    ->groupBy('date')
-                    ->orderBy('date')
-                    ->get()
-                    ->keyBy('date');
-            }
 
             $pagamentosData = Pagamento::whereBetween('data_prevista_pagamento', [$start, $end])
                 ->selectRaw('DATE(data_prevista_pagamento) as date, SUM(valor) as debits')
@@ -327,7 +287,6 @@ class RelatoriosController extends Controller
                 ->keyBy('date');
 
             $allDates = collect(array_merge(
-                $caixaData->keys()->toArray(),
                 $pagamentosData->keys()->toArray(),
                 $recebimentosData->keys()->toArray(),
                 $saidasRecorrentesData->keys()->toArray(),
@@ -336,7 +295,6 @@ class RelatoriosController extends Controller
 
             $periodData = collect();
             foreach ($allDates as $date) {
-                $caixa = $caixaData->get($date);
                 $pagamentos = $pagamentosData->get($date);
                 $recebimentos = $recebimentosData->get($date);
                 $saidasRecorrentes = $saidasRecorrentesData->get($date);
@@ -347,9 +305,9 @@ class RelatoriosController extends Controller
 
                 $periodData->push([
                     'date' => $date,
-                    'total' => $caixa->total ?? 0,
-                    'discount' => $caixa->discount ?? 0,
-                    'troco' => $caixa->troco ?? 0,
+                    'total' => 0,
+                    'discount' => 0,
+                    'troco' => 0,
                     'credits' => $totalCredits,
                     'debits' => $totalDebits,
                     'revenue' => $totalCredits - $totalDebits,
@@ -366,8 +324,4 @@ class RelatoriosController extends Controller
         ]);
     }
 
-    private function hasCaixaPagamentoTable(): bool
-    {
-        return Schema::hasTable('caixa_pagamento');
-    }
 }

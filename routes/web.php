@@ -3,7 +3,6 @@
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ServicoController;
 use App\Http\Controllers\ComandaController;
-use App\Http\Controllers\Financeiro\CaixaController;
 use App\Http\Controllers\Financeiro\DashboardController;
 use App\Http\Controllers\Financeiro\PagamentosController;
 use App\Http\Controllers\Financeiro\RecebimentosController;
@@ -66,15 +65,6 @@ Route::group(['middleware' => ['auth']], function () {
 
     Route::group(['prefix' => 'financeiro'], function () {
         Route::get('/', [DashboardController::class, 'index'])->name('financeiro.index')->middleware('permission:ver-orcamentos');
-
-        Route::controller(CaixaController::class)->prefix('caixa')->group(function () {
-            Route::get('/abrir', [CaixaController::class, 'abrirCaixa'])->name('financeiro.abertura_caixa')->middleware('permission:ver-orcamentos');
-            Route::post('/abrir', [CaixaController::class, 'salvarAberturaCaixa'])->name('financeiro.abertura_caixa.store')->middleware('permission:criar-orcamentos');
-
-            Route::get('/pagamentos', [CaixaController::class, 'pagamentosCaixa'])->name('financeiro.pagamentos_caixa')->middleware('permission:ver-orcamentos');
-            Route::post('/pagamentos', [CaixaController::class, 'salvarPagamentoCaixa'])->name('financeiro.pagamentos_caixa.store')->middleware('permission:editar-orcamentos');
-            Route::get('/fechamento', [CaixaController::class, 'pagamentosCaixa'])->name('financeiro.fechamento_caixa')->middleware('permission:ver-orcamentos');
-        });
 
         Route::controller(PagamentosController::class)->prefix('pagamentos')->group(function () {
             Route::get('/avulso', [PagamentosController::class, 'saidaAvulsa'])->name('financeiro.saida_avulsa')->middleware('permission:ver-orcamentos');

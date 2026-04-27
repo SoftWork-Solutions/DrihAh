@@ -6,7 +6,6 @@ use App\Models\Pagamento;
 use App\Models\Recebimento;
 use App\Models\SaidaRecorrente;
 use App\Models\RecebimentoRecorrente;
-use App\Models\CaixaPagamento;
 use Illuminate\Database\Seeder;
 
 class FinanceiroSeeder extends Seeder
@@ -27,8 +26,5 @@ class FinanceiroSeeder extends Seeder
 
         // Create sample recurring receivables (incoming)
         RecebimentoRecorrente::factory(15)->create();
-
-        // Create sample cash register payments
-        CaixaPagamento::factory(40)->create();
     }
 }

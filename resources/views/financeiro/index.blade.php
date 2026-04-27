@@ -45,14 +45,6 @@
         <div class="card-body">
             <div class="row g-2">
                 @can('ver-orcamentos')
-                    <div class="col-md-6 d-grid">
-                        <a href="{{ route('financeiro.abertura_caixa') }}" class="btn btn-outline-secondary">Abrir Caixa</a>
-                    </div>
-                    <div class="col-md-6 d-grid">
-                        <a href="{{ route('financeiro.pagamentos_caixa') }}" class="btn btn-outline-secondary">Pagamentos no Caixa</a>
-                    </div>
-                @endcan
-                @can('ver-orcamentos')
                     <div class="col-md-6 d-grid ">
                         <a href="{{ route('financeiro.saidas_recorrentes.index') }}" class="btn btn-outline-secondary">Saídas Recorrentes</a>
                     </div>
