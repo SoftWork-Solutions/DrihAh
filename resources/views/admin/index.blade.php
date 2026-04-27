@@ -37,6 +37,15 @@
                     </div>
                 </div>
             </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Postmark</h5>
+                        <p class="text-muted">Valide configuracao e envie email de teste pelo Postmark.</p>
+                        <a class="btn btn-outline-primary mt-auto" href="{{ route('admin.postmark.index') }}">Acessar</a>
+                    </div>
+                </div>
+            </div>
         @endif
     </div>
 </section>

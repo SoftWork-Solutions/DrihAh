@@ -36,6 +36,11 @@
                     <small class="text-muted">Voce nao pode alterar seus proprios papeis por esta tela.</small>
                 @endif
             </div>
+            <div class="col-12">
+                <label class="form-label">Justificativa da alteracao</label>
+                <textarea name="justificativa" class="form-control" rows="3" minlength="5" maxlength="1000" required>{{ old('justificativa') }}</textarea>
+                <small class="text-muted">Obrigatoria para alteracoes de usuario.</small>
+            </div>
             <div class="col-12 d-flex gap-2">
                 <button class="btn btn-primary" type="submit">Salvar</button>
                 <a class="btn btn-outline-secondary" href="{{ route('admin.users.index') }}">Cancelar</a>

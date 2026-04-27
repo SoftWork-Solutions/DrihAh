@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Historico\RegistrarHistoricoAction;
 use App\Models\Comanda;
 use App\Models\Cliente;
 use App\Models\Servico;
@@ -138,7 +139,7 @@ class ComandaController extends Controller
         return view('comandas.create', compact('clientes', 'servicos'));
     }
 
-    public function store(Request $request)
+    public function store(Request $request, RegistrarHistoricoAction $registrarHistorico)
     {
         $this->authorizePermission('criar-os');
 
@@ -168,6 +169,7 @@ class ComandaController extends Controller
             'servicos.*.valor' => 'required|numeric|min:0',
             'servicos.*.quantidade' => 'nullable|integer|min:1',
             'descricao' => 'nullable|string',
+            'justificativa' => ['required', 'string', 'max:1000', 'regex:/.*\S.*/'],
             'preco_final' => 'nullable|numeric|min:0',
             'sinal' => 'nullable|numeric|min:0',
             'valor_parcela' => 'nullable|numeric|min:0',
@@ -220,6 +222,17 @@ class ComandaController extends Controller
 
         $comanda->itens()->createMany($itens);
 
+        $registrarHistorico->execute([
+            'nome_tabela' => 'comandas',
+            'tipo_acao' => 'create',
+            'descricao' => 'Criacao de ordem de servico',
+            'user_id' => (int) $request->user()?->id,
+            'user_nome' => (string) ($request->user()?->name ?? 'Sistema'),
+            'registro' => $this->historicoSnapshot($comanda),
+            'anterior' => null,
+            'justificativa' => $data['justificativa'] ?? null,
+        ]);
+
         $redirect = redirect('/comandas')->with("msg", "Comanda criada com sucesso.");
 
         if ($deveExibirAvisoSinal) {
@@ -260,11 +273,12 @@ class ComandaController extends Controller
         return view('comandas.edit', compact('comanda', 'clientes', 'servicos', 'itensParaFormulario'));
     }
 
-    public function update(Request $request, string $id)
+    public function update(Request $request, string $id, RegistrarHistoricoAction $registrarHistorico)
     {
         $this->authorizePermission('editar-os');
 
         $comanda = Comanda::findOrFail($id);
+        $anterior = $this->historicoSnapshot($comanda);
 
         $servicosSanitizados = collect($request->input('servicos', []))
             ->map(function ($item) {
@@ -292,6 +306,7 @@ class ComandaController extends Controller
             'servicos.*.valor' => 'required|numeric|min:0',
             'servicos.*.quantidade' => 'nullable|integer|min:1',
             'descricao' => 'nullable|string',
+            'justificativa' => ['required', 'string', 'max:1000', 'regex:/.*\S.*/'],
             'preco_final' => 'nullable|numeric|min:0',
             'sinal' => 'nullable|numeric|min:0',
             'valor_parcela' => 'nullable|numeric|min:0',
@@ -345,6 +360,17 @@ class ComandaController extends Controller
         $comanda->itens()->delete();
         $comanda->itens()->createMany($itens);
 
+        $registrarHistorico->execute([
+            'nome_tabela' => 'comandas',
+            'tipo_acao' => 'update',
+            'descricao' => 'Atualizacao de ordem de servico',
+            'user_id' => (int) $request->user()?->id,
+            'user_nome' => (string) ($request->user()?->name ?? 'Sistema'),
+            'registro' => $this->historicoSnapshot($comanda),
+            'anterior' => $anterior,
+            'justificativa' => $data['justificativa'],
+        ]);
+
         $redirect = redirect('/comandas')->with("msg", "Comanda atualizado com sucesso.");
 
         if ($deveExibirAvisoSinal) {
@@ -354,13 +380,38 @@ class ComandaController extends Controller
         return $redirect;
     }
 
-    public function destroy(string $id)
+    public function destroy(Request $request, string $id, RegistrarHistoricoAction $registrarHistorico)
     {
         $this->authorizePermission('excluir-os');
 
+        $validated = $request->validate([
+            'justificativa' => ['required', 'string', 'max:1000', 'regex:/.*\S.*/'],
+        ]);
+
         $comanda = Comanda::findOrFail($id);
+        $anterior = $this->historicoSnapshot($comanda);
         $comanda->delete();
+
+        $registrarHistorico->execute([
+            'nome_tabela' => 'comandas',
+            'tipo_acao' => 'delete',
+            'descricao' => 'Exclusao de ordem de servico',
+            'user_id' => (int) $request->user()?->id,
+            'user_nome' => (string) ($request->user()?->name ?? 'Sistema'),
+            'registro' => null,
+            'anterior' => $anterior,
+            'justificativa' => $validated['justificativa'],
+        ]);
+
         return redirect('/comandas')->with("msg", "Comanda excluida com sucesso.");
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function historicoSnapshot(Comanda $comanda): array
+    {
+        return $comanda->fresh(['cliente', 'servico', 'itens'])?->toArray() ?? $comanda->toArray();
     }
 
     private function somarTotalItens(array $itens): float

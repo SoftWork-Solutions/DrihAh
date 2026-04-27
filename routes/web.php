@@ -4,8 +4,10 @@ use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ServicoController;
 use App\Http\Controllers\ComandaController;
 use App\Http\Controllers\UserProfileController;
+use App\Http\Controllers\Admin\PostmarkController;
 use App\Http\Controllers\Admin\RoleManagementController;
 use App\Http\Controllers\Admin\UserManagementController;
+use App\Http\Controllers\Admin\HistoricoManagementController;
 use App\Http\Controllers\Admin\PermissionManagementController;
 use App\Http\Controllers\Financeiro\DashboardController;
 use App\Http\Controllers\Financeiro\PagamentosController;
@@ -32,12 +34,15 @@ Route::group(['middleware' => ['auth']], function () {
     })->name('dashboard');
 
     Route::get('/meu-perfil', [UserProfileController::class, 'edit'])->name('perfil.edit');
-    Route::post('/meu-perfil', [UserProfileController::class, 'update'])->name('perfil.update');
+    Route::post('/meu-perfil', [UserProfileController::class, 'update'])->middleware('throttle:profile-update')->name('perfil.update');
+    Route::post('/meu-perfil/remover-foto', [UserProfileController::class, 'destroyPhoto'])->middleware('throttle:profile-update')->name('perfil.photo.destroy');
 
-    Route::prefix('admin')->middleware('role:admin|super-admin')->group(function () {
+    Route::prefix('admin')->middleware(['role:admin|super-admin', 'throttle:admin-actions'])->group(function () {
         Route::get('/', function () {
             return view('admin.index');
         })->name('admin.index');
+
+        Route::get('/historicos', [HistoricoManagementController::class, 'index'])->name('admin.historicos.index');
 
         Route::get('/users', [UserManagementController::class, 'index'])->name('admin.users.index');
         Route::get('/users/create', [UserManagementController::class, 'create'])->name('admin.users.create');
@@ -45,6 +50,11 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/users/{id}/edit', [UserManagementController::class, 'edit'])->name('admin.users.edit');
         Route::post('/users/{id}', [UserManagementController::class, 'update'])->name('admin.users.update');
         Route::post('/users/{id}/delete', [UserManagementController::class, 'destroy'])->name('admin.users.destroy');
+
+        Route::prefix('postmark')->middleware('role:super-admin')->group(function () {
+            Route::get('/', [PostmarkController::class, 'index'])->name('admin.postmark.index');
+            Route::post('/send-test', [PostmarkController::class, 'sendTest'])->name('admin.postmark.send-test');
+        });
 
         Route::prefix('roles')->middleware('role:super-admin')->group(function () {
             Route::get('/', [RoleManagementController::class, 'index'])->name('admin.roles.index');
@@ -94,7 +104,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::post('/', [ComandaController::class, 'store'])->name('comandas.store')->middleware('permission:criar-os');
         Route::get('/{id}/edit', [ComandaController::class, 'edit'])->name('comandas.edit')->middleware('permission:editar-os');
         Route::post('/{id}', [ComandaController::class, 'update'])->name('comandas.update')->middleware('permission:editar-os');
-        Route::get('/{id}/destroy', [ComandaController::class, 'destroy'])->name('comandas.destroy')->middleware('permission:excluir-os');
+        Route::post('/{id}/destroy', [ComandaController::class, 'destroy'])->name('comandas.destroy')->middleware('permission:excluir-os');
     });
 
     Route::controller(InvoicePdf::class)->prefix('pdf')->group(function () {

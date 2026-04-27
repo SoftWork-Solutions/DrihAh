@@ -7,8 +7,9 @@
 <div class="container mt-5 pt-5">
     <h1 class="mb-4">@include('layouts.cabecalho', ['titulo' => 'Criar Ordem de Serviço', 'rota' => 'comandas'])</h1>
 
-    <form action="{{ route('comandas.store') }}" method="POST">
+    <form action="{{ route('comandas.store') }}" method="POST" id="comandaCreateForm">
         @csrf
+        <input type="hidden" name="justificativa" id="createJustificativaInput" value="{{ old('justificativa') }}">
 
         <div class="mb-3">
             <label class="form-label">Cliente</label>
@@ -124,10 +125,30 @@
             <textarea name="descricao" class="form-control rounded" rows="3"></textarea>
         </div>
 
-        <button class="btn btn-primary">Salvar</button>
+        <button class="btn btn-primary" type="button" id="openCreateJustificativaModal">Salvar</button>
         <a href="/comandas" class="btn btn-danger">Cancelar</a>
 
     </form>
+</div>
+
+<div class="modal fade" id="createJustificativaModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirmar criação da OS</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <label for="createJustificativaModalField" class="form-label">Justificativa</label>
+                <textarea id="createJustificativaModalField" class="form-control" rows="4" maxlength="1000" required>{{ old('justificativa') }}</textarea>
+                <small id="createJustificativaErro" class="text-danger d-none">Preencha a justificativa para continuar.</small>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="confirmCreateWithJustificativa">Confirmar</button>
+            </div>
+        </div>
+    </div>
 </div>
 @php
     $servicosCatalogoJson = $servicos->map(function ($servico) {
@@ -154,6 +175,11 @@
     const valorParcelaInput = document.getElementById('valor_parcela');
     const sinalWarning = document.getElementById('sinal-warning');
     const sinalError = document.getElementById('sinal-error');
+    const comandaCreateForm = document.getElementById('comandaCreateForm');
+    const createJustificativaInput = document.getElementById('createJustificativaInput');
+    const createJustificativaModalField = document.getElementById('createJustificativaModalField');
+    const createJustificativaErro = document.getElementById('createJustificativaErro');
+    const createJustificativaModal = new bootstrap.Modal(document.getElementById('createJustificativaModal'));
     let sinalAutomatico = true;
 
     const fmt = new Intl.NumberFormat('pt-BR', {
@@ -436,5 +462,23 @@
 
     atualizarVisibilidadeParcelas();
     atualizarMensagensSinal();
+
+    document.getElementById('openCreateJustificativaModal').addEventListener('click', () => {
+        createJustificativaErro.classList.add('d-none');
+        createJustificativaModal.show();
+    });
+
+    document.getElementById('confirmCreateWithJustificativa').addEventListener('click', () => {
+        const justificativa = (createJustificativaModalField.value || '').trim();
+
+        if (!justificativa) {
+            createJustificativaErro.classList.remove('d-none');
+            return;
+        }
+
+        createJustificativaInput.value = justificativa;
+        createJustificativaModal.hide();
+        comandaCreateForm.submit();
+    });
 </script>
 @endsection

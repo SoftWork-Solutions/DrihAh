@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class UserProfileController extends Controller
 {
@@ -21,19 +20,28 @@ class UserProfileController extends Controller
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
-            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:1024'],
         ]);
 
         $user->name = $validated['name'];
-        $user->email = $validated['email'];
 
-        if (! empty($validated['password'])) {
-            $user->password = $validated['password'];
+        if ($request->hasFile('photo')) {
+            $user->updateProfilePhoto($request->file('photo'));
         }
 
         $user->save();
 
         return redirect()->route('perfil.edit')->with('msg', 'Perfil atualizado com sucesso.');
+    }
+
+    public function destroyPhoto(Request $request): RedirectResponse
+    {
+        $user = $request->user();
+
+        if ($user->profile_photo_path) {
+            $user->deleteProfilePhoto();
+        }
+
+        return redirect()->route('perfil.edit')->with('msg', 'Foto de perfil removida com sucesso.');
     }
 }

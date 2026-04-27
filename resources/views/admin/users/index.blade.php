@@ -60,8 +60,9 @@
                             <td>{{ $user->roles->pluck('name')->implode(', ') ?: '-' }} <span class="text-muted">({{ $user->roles_count }})</span></td>
                             <td class="text-end">
                                 <a href="{{ route('admin.users.edit', $user->id) }}" class="btn btn-sm btn-outline-secondary">Editar</a>
-                                <form action="{{ route('admin.users.destroy', $user->id) }}" method="post" class="d-inline">
+                                <form action="{{ route('admin.users.destroy', $user->id) }}" method="post" class="d-inline form-delete-with-justificativa" data-entity-name="{{ $user->name }}">
                                     @csrf
+                                    <input type="hidden" name="justificativa" value="">
                                     <button class="btn btn-sm btn-outline-danger" type="submit">Excluir</button>
                                 </form>
                             </td>
@@ -80,4 +81,31 @@
         {{ $users->links() }}
     </div>
 </section>
+
+<script>
+    (() => {
+        document.querySelectorAll('.form-delete-with-justificativa').forEach((form) => {
+            form.addEventListener('submit', (event) => {
+                const nome = form.dataset.entityName || 'registro';
+                const justificativa = window.prompt(`Informe a justificativa para excluir "${nome}":`);
+
+                if (justificativa === null) {
+                    event.preventDefault();
+                    return;
+                }
+
+                if (justificativa.trim().length < 5) {
+                    event.preventDefault();
+                    window.alert('A justificativa deve ter ao menos 5 caracteres.');
+                    return;
+                }
+
+                const input = form.querySelector('input[name="justificativa"]');
+                if (input) {
+                    input.value = justificativa.trim();
+                }
+            });
+        });
+    })();
+</script>
 @endsection

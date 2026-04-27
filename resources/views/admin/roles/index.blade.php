@@ -53,6 +53,7 @@
                                 <button type="button" class="btn btn-sm btn-outline-secondary btn-role-edit" data-role-name="{{ $role->name }}" data-edit-url="{{ route('admin.roles.edit', $role->id) }}">Editar</button>
                                 <form action="{{ route('admin.roles.destroy', $role->id) }}" method="post" class="d-inline form-role-delete" data-role-name="{{ $role->name }}">
                                     @csrf
+                                    <input type="hidden" name="justificativa" value="">
                                     <button class="btn btn-sm btn-outline-danger" type="submit">Excluir</button>
                                 </form>
                             </td>
@@ -117,6 +118,10 @@
             </div>
             <div class="modal-body">
                 Ultima confirmacao. Prosseguir com esta alteracao de role?
+                <div class="mt-3" id="roleDeleteJustificativaContainer" style="display: none;">
+                    <label for="roleDeleteJustificativa" class="form-label">Justificativa da exclusao</label>
+                    <textarea id="roleDeleteJustificativa" class="form-control" rows="3" minlength="5" maxlength="1000" placeholder="Obrigatoria para exclusao."></textarea>
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
@@ -138,6 +143,8 @@
         const modal3 = new bootstrap.Modal(document.getElementById('roleConfirmStep3'));
 
         const roleActionNameStep1 = document.getElementById('roleActionNameStep1');
+        const roleDeleteJustificativaContainer = document.getElementById('roleDeleteJustificativaContainer');
+        const roleDeleteJustificativa = document.getElementById('roleDeleteJustificativa');
 
         function resetPending() {
             if (movingBetweenModals) {
@@ -148,6 +155,8 @@
             pendingAction = null;
             pendingUrl = null;
             pendingForm = null;
+            roleDeleteJustificativa.value = '';
+            roleDeleteJustificativaContainer.style.display = 'none';
         }
 
         document.querySelectorAll('.btn-role-edit').forEach((button) => {
@@ -165,6 +174,7 @@
                 pendingAction = 'delete';
                 pendingForm = form;
                 roleActionNameStep1.textContent = form.dataset.roleName || 'selecionada';
+                roleDeleteJustificativaContainer.style.display = 'block';
                 modal1.show();
             });
         });
@@ -190,6 +200,17 @@
             }
 
             if (pendingAction === 'delete' && pendingForm) {
+                const valor = roleDeleteJustificativa.value.trim();
+                if (valor.length < 5) {
+                    window.alert('A justificativa da exclusao deve ter ao menos 5 caracteres.');
+                    return;
+                }
+
+                const justificativaInput = pendingForm.querySelector('input[name="justificativa"]');
+                if (justificativaInput) {
+                    justificativaInput.value = valor;
+                }
+
                 pendingForm.submit();
                 return;
             }

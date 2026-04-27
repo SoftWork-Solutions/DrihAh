@@ -13,6 +13,10 @@
                 <label class="form-label">Nome</label>
                 <input type="text" name="name" value="{{ old('name') }}" class="form-control" required>
             </div>
+            <div class="col-12">
+                <label class="form-label">Justificativa (opcional)</label>
+                <textarea name="justificativa" class="form-control" rows="3" maxlength="1000">{{ old('justificativa') }}</textarea>
+            </div>
             <div class="col-12 d-flex gap-2">
                 <button class="btn btn-primary" type="submit">Salvar</button>
                 <a class="btn btn-outline-secondary" href="{{ route('admin.permissions.index') }}">Cancelar</a>

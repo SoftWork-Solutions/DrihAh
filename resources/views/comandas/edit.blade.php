@@ -7,9 +7,10 @@
 <div class="container mt-5 pt-5">
     <h1 class="mb-4">@include('layouts.cabecalho', ['titulo' => 'Editar Ordem de Serviço', 'rota' => 'comandas'])</h1>
 
-    <form action="{{ route('comandas.update', $comanda) }}" method="POST">
+    <form action="{{ route('comandas.update', $comanda) }}" method="POST" id="comandaEditForm">
         @csrf
         @method('POST')
+        <input type="hidden" name="justificativa" id="editJustificativaInput" value="{{ old('justificativa') }}">
 
         <div class="mb-3">
             <label class="form-label">Cliente</label>
@@ -122,10 +123,30 @@
             <textarea name="descricao" class="form-control rounded" rows="3">{{ $comanda->descricao }}</textarea>
         </div>
 
-        <button class="btn btn-primary">Atualizar</button>
+        <button class="btn btn-primary" type="button" id="openEditJustificativaModal">Atualizar</button>
         <a href="/comandas" class="btn btn-danger">Cancelar</a>
 
     </form>
+</div>
+
+<div class="modal fade" id="editJustificativaModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirmar atualização da OS</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <label for="editJustificativaModalField" class="form-label">Justificativa</label>
+                <textarea id="editJustificativaModalField" class="form-control" rows="4" maxlength="1000" required>{{ old('justificativa') }}</textarea>
+                <small id="editJustificativaErro" class="text-danger d-none">Preencha a justificativa para continuar.</small>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="confirmEditWithJustificativa">Confirmar</button>
+            </div>
+        </div>
+    </div>
 </div>
 
 
@@ -156,6 +177,11 @@
     const valorParcelaInput = document.getElementById('valor_parcela');
     const sinalWarning = document.getElementById('sinal-warning');
     const sinalError = document.getElementById('sinal-error');
+    const comandaEditForm = document.getElementById('comandaEditForm');
+    const editJustificativaInput = document.getElementById('editJustificativaInput');
+    const editJustificativaModalField = document.getElementById('editJustificativaModalField');
+    const editJustificativaErro = document.getElementById('editJustificativaErro');
+    const editJustificativaModal = new bootstrap.Modal(document.getElementById('editJustificativaModal'));
 
     const fmt = new Intl.NumberFormat('pt-BR', {
         style: 'currency',
@@ -453,5 +479,23 @@
 
     atualizarVisibilidadeParcelas();
     atualizarMensagensSinal();
+
+    document.getElementById('openEditJustificativaModal').addEventListener('click', () => {
+        editJustificativaErro.classList.add('d-none');
+        editJustificativaModal.show();
+    });
+
+    document.getElementById('confirmEditWithJustificativa').addEventListener('click', () => {
+        const justificativa = (editJustificativaModalField.value || '').trim();
+
+        if (!justificativa) {
+            editJustificativaErro.classList.remove('d-none');
+            return;
+        }
+
+        editJustificativaInput.value = justificativa;
+        editJustificativaModal.hide();
+        comandaEditForm.submit();
+    });
 </script>
 @endsection

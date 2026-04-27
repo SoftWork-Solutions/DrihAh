@@ -22131,3 +22131,363 @@ Did you mean one of these?
 #19 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
 #20 {main}
 "} 
+[2026-04-27 15:11:43] local.DEBUG: From: Driah <nedulop71@devto.biz.id>
+To: nedulop71@devto.biz.id
+Subject: Verify Email Address
+MIME-Version: 1.0
+Date: Mon, 27 Apr 2026 15:11:43 +0000
+Message-ID: <1437cce7543b604004665478bec9a264@devto.biz.id>
+Content-Type: multipart/alternative; boundary=eiU6-1SY
+
+--eiU6-1SY
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Driah: http://localhost
+
+# Hello!
+
+Please click the button below to verify your email address.
+
+Verify Email Address: http://127.0.0.1:8000/email/verify/12/7d2381cb926c1eb9724a189009f7275847f0ffbf?expires=1777306302&signature=649284496012b55e89a9799fe84860d293795a03e5fc9d42525032e86d739030
+
+If you did not create an account, no further action is required.
+
+Regards,
+Driah
+
+If you're having trouble clicking the "Verify Email Address" button, copy and paste the URL below
+into your web browser: [http://127.0.0.1:8000/email/verify/12/7d2381cb926c1eb9724a189009f7275847f0ffbf?expires=1777306302&signature=649284496012b55e89a9799fe84860d293795a03e5fc9d42525032e86d739030](http://127.0.0.1:8000/email/verify/12/7d2381cb926c1eb9724a189009f7275847f0ffbf?expires=1777306302&signature=649284496012b55e89a9799fe84860d293795a03e5fc9d42525032e86d739030)
+
+© 2026 Driah. All rights reserved.
+
+--eiU6-1SY
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<title>Driah</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<style>
+@media only screen and (max-width: 600px) {
+.inner-body {
+width: 100% !important;
+}
+
+.footer {
+width: 100% !important;
+}
+}
+
+@media only screen and (max-width: 500px) {
+.button {
+width: 100% !important;
+}
+}
+</style>
+
+</head>
+<body style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -webkit-text-size-adjust: none; background-color: #ffffff; color: #52525b; height: 100%; line-height: 1.4; margin: 0; padding: 0; width: 100% !important;">
+
+<table class="wrapper" width="100%" cellpadding="0" cellspacing="0" role="presentation" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -premailer-cellpadding: 0; -premailer-cellspacing: 0; -premailer-width: 100%; background-color: #fafafa; margin: 0; padding: 0; width: 100%;">
+<tr>
+<td align="center" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
+<table class="content" width="100%" cellpadding="0" cellspacing="0" role="presentation" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -premailer-cellpadding: 0; -premailer-cellspacing: 0; -premailer-width: 100%; margin: 0; padding: 0; width: 100%;">
+<tr>
+<td class="header" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; padding: 25px 0; text-align: center;">
+<a href="http://localhost" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; color: #18181b; font-size: 19px; font-weight: bold; text-decoration: none; display: inline-block;">
+Driah
+</a>
+</td>
+</tr>
+
+<!-- Email Body -->
+<tr>
+<td class="body" width="100%" cellpadding="0" cellspacing="0" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -premailer-cellpadding: 0; -premailer-cellspacing: 0; -premailer-width: 100%; background-color: #fafafa; border-bottom: 1px solid #fafafa; border-top: 1px solid #fafafa; margin: 0; padding: 0; width: 100%; border: hidden !important;">
+<table class="inner-body" align="center" width="570" cellpadding="0" cellspacing="0" role="presentation" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -premailer-cellpadding: 0; -premailer-cellspacing: 0; -premailer-width: 570px; background-color: #ffffff; border-color: #e4e4e7; border-radius: 4px; border-width: 1px; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1); margin: 0 auto; padding: 0; width: 570px;">
+<!-- Body content -->
+<tr>
+<td class="content-cell" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; max-width: 100vw; padding: 32px;">
+<h1 style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; color: #18181b; font-size: 18px; font-weight: bold; margin-top: 0; text-align: start;">Hello!</h1>
+<p style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; font-size: 16px; line-height: 1.5em; margin-top: 0; text-align: left;">Please click the button below to verify your email address.</p>
+<table class="action" align="center" width="100%" cellpadding="0" cellspacing="0" role="presentation" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -premailer-cellpadding: 0; -premailer-cellspacing: 0; -premailer-width: 100%; margin: 30px auto; padding: 0; text-align: center; width: 100%; float: unset;">
+<tr>
+<td align="center" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
+<table width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
+<tr>
+<td align="center" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
+<tr>
+<td style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
+<a href="http://127.0.0.1:8000/email/verify/12/7d2381cb926c1eb9724a189009f7275847f0ffbf?expires=1777306302&amp;signature=649284496012b55e89a9799fe84860d293795a03e5fc9d42525032e86d739030" class="button button-primary" target="_blank" rel="noopener" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -webkit-text-size-adjust: none; border-radius: 4px; color: #fff; display: inline-block; overflow: hidden; text-decoration: none; background-color: #18181b; border-bottom: 8px solid #18181b; border-left: 18px solid #18181b; border-right: 18px solid #18181b; border-top: 8px solid #18181b; word-break: break-all;">Verify Email Address</a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<p style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; font-size: 16px; line-height: 1.5em; margin-top: 0; text-align: left;">If you did not create an account, no further action is required.</p>
+<p style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; font-size: 16px; line-height: 1.5em; margin-top: 0; text-align: left;">Regards,<br>
+Driah</p>
+
+
+<table class="subcopy" width="100%" cellpadding="0" cellspacing="0" role="presentation" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; border-top: 1px solid #e4e4e7; margin-top: 25px; padding-top: 25px;">
+<tr>
+<td style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
+<p style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; line-height: 1.5em; margin-top: 0; text-align: left; font-size: 14px;">If you're having trouble clicking the "Verify Email Address" button, copy and paste the URL below
+into your web browser: <span class="break-all" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; word-break: break-all;"><a href="http://127.0.0.1:8000/email/verify/12/7d2381cb926c1eb9724a189009f7275847f0ffbf?expires=1777306302&amp;signature=649284496012b55e89a9799fe84860d293795a03e5fc9d42525032e86d739030" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; color: #18181b; word-break: break-all;">http://127.0.0.1:8000/email/verify/12/7d2381cb926c1eb9724a189009f7275847f0ffbf?expires=1777306302&amp;signature=649284496012b55e89a9799fe84860d293795a03e5fc9d42525032e86d739030</a></span></p>
+
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<tr>
+<td style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
+<table class="footer" align="center" width="570" cellpadding="0" cellspacing="0" role="presentation" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -premailer-cellpadding: 0; -premailer-cellspacing: 0; -premailer-width: 570px; margin: 0 auto; padding: 0; text-align: center; width: 570px;">
+<tr>
+<td class="content-cell" align="center" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; max-width: 100vw; padding: 32px;">
+<p style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; line-height: 1.5em; margin-top: 0; color: #a1a1aa; font-size: 12px; text-align: center;">© 2026 Driah. All rights reserved.</p>
+
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</body>
+</html>
+--eiU6-1SY--
+  
+[2026-04-27 15:39:35] local.ERROR: PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR, expecting ')' on line 1 {"exception":"[object] (Psy\\Exception\\ParseErrorException(code: 0): PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR, expecting ')' on line 1 at C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Exception/ParseErrorException.php:44)
+[stacktrace]
+#0 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/CodeCleaner.php(488): Psy/Exception/ParseErrorException::fromParseError(Object(PhpParser/Error))
+#1 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/CodeCleaner.php(269): Psy/CodeCleaner->parse('<?php echo opti...', false)
+#2 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1059): Psy/CodeCleaner->clean(Array, false)
+#3 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1092): Psy/Shell->addCode('echo optional(A...', true)
+#4 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1640): Psy/Shell->setCode('echo optional(A...', true)
+#5 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/tinker/src/Console/TinkerCommand.php(77): Psy/Shell->execute('echo optional(A...')
+#6 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Laravel/Tinker/Console/TinkerCommand->handle()
+#7 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#8 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#9 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#10 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#11 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate/Container/Container->call(Array)
+#12 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#13 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#14 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(1117): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#15 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Laravel/Tinker/Console/TinkerCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#16 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#17 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#18 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#19 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#20 {main}
+"} 
+[2026-04-27 15:39:37] local.ERROR: PHP Parse error: Syntax error, unexpected '=' on line 1 {"exception":"[object] (Psy\\Exception\\ParseErrorException(code: 0): PHP Parse error: Syntax error, unexpected '=' on line 1 at C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Exception/ParseErrorException.php:44)
+[stacktrace]
+#0 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/CodeCleaner.php(488): Psy/Exception/ParseErrorException::fromParseError(Object(PhpParser/Error))
+#1 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/CodeCleaner.php(269): Psy/CodeCleaner->parse('<?php =App////Mod...', false)
+#2 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1059): Psy/CodeCleaner->clean(Array, false)
+#3 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1092): Psy/Shell->addCode('=App////Models////U...', true)
+#4 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1640): Psy/Shell->setCode('=App////Models////U...', true)
+#5 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/tinker/src/Console/TinkerCommand.php(77): Psy/Shell->execute('=App////Models////U...')
+#6 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Laravel/Tinker/Console/TinkerCommand->handle()
+#7 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#8 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#9 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#10 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#11 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate/Container/Container->call(Array)
+#12 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#13 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#14 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(1117): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#15 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Laravel/Tinker/Console/TinkerCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#16 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#17 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#18 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#19 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#20 {main}
+"} 
+[2026-04-27 15:39:38] local.ERROR: PHP Parse error: Syntax error, unexpected '=' on line 1 {"exception":"[object] (Psy\\Exception\\ParseErrorException(code: 0): PHP Parse error: Syntax error, unexpected '=' on line 1 at C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Exception/ParseErrorException.php:44)
+[stacktrace]
+#0 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/CodeCleaner.php(488): Psy/Exception/ParseErrorException::fromParseError(Object(PhpParser/Error))
+#1 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/CodeCleaner.php(269): Psy/CodeCleaner->parse('<?php =App////Mod...', false)
+#2 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1059): Psy/CodeCleaner->clean(Array, false)
+#3 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1092): Psy/Shell->addCode('=App////Models////U...', true)
+#4 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1640): Psy/Shell->setCode('=App////Models////U...', true)
+#5 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/tinker/src/Console/TinkerCommand.php(77): Psy/Shell->execute('=App////Models////U...')
+#6 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Laravel/Tinker/Console/TinkerCommand->handle()
+#7 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#8 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#9 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#10 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#11 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate/Container/Container->call(Array)
+#12 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#13 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#14 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(1117): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#15 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Laravel/Tinker/Console/TinkerCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#16 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#17 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#18 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#19 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#20 {main}
+"} 
+[2026-04-27 15:39:49] local.ERROR: PHP Parse error: Syntax error, unexpected T_PUBLIC on line 1 {"exception":"[object] (Psy\\Exception\\ParseErrorException(code: 0): PHP Parse error: Syntax error, unexpected T_PUBLIC on line 1 at C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Exception/ParseErrorException.php:44)
+[stacktrace]
+#0 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/CodeCleaner.php(488): Psy/Exception/ParseErrorException::fromParseError(Object(PhpParser/Error))
+#1 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/CodeCleaner.php(269): Psy/CodeCleaner->parse('<?php $u = App//...', false)
+#2 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1059): Psy/CodeCleaner->clean(Array, false)
+#3 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1092): Psy/Shell->addCode('$u = App//Models...', true)
+#4 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1640): Psy/Shell->setCode('$u = App//Models...', true)
+#5 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/tinker/src/Console/TinkerCommand.php(77): Psy/Shell->execute('$u = App//Models...')
+#6 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Laravel/Tinker/Console/TinkerCommand->handle()
+#7 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#8 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#9 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#10 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#11 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate/Container/Container->call(Array)
+#12 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#13 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#14 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(1117): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#15 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Laravel/Tinker/Console/TinkerCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#16 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#17 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#18 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#19 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#20 {main}
+"} 
+[2026-04-27 15:40:06] local.ERROR: PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR on line 1 {"exception":"[object] (Psy\\Exception\\ParseErrorException(code: 0): PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR on line 1 at C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Exception/ParseErrorException.php:44)
+[stacktrace]
+#0 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/CodeCleaner.php(488): Psy/Exception/ParseErrorException::fromParseError(Object(PhpParser/Error))
+#1 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/CodeCleaner.php(269): Psy/CodeCleaner->parse('<?php $count = ...', false)
+#2 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1059): Psy/CodeCleaner->clean(Array, false)
+#3 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1092): Psy/Shell->addCode('$count = App////M...', true)
+#4 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1640): Psy/Shell->setCode('$count = App////M...', true)
+#5 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/tinker/src/Console/TinkerCommand.php(77): Psy/Shell->execute('$count = App////M...')
+#6 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Laravel/Tinker/Console/TinkerCommand->handle()
+#7 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#8 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#9 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#10 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#11 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate/Container/Container->call(Array)
+#12 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#13 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#14 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(1117): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#15 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Laravel/Tinker/Console/TinkerCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#16 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#17 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#18 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#19 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#20 {main}
+"} 
+[2026-04-27 15:40:08] local.ERROR: PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR on line 1 {"exception":"[object] (Psy\\Exception\\ParseErrorException(code: 0): PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR on line 1 at C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Exception/ParseErrorException.php:44)
+[stacktrace]
+#0 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/CodeCleaner.php(488): Psy/Exception/ParseErrorException::fromParseError(Object(PhpParser/Error))
+#1 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/CodeCleaner.php(269): Psy/CodeCleaner->parse('<?php $u = App//...', false)
+#2 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1059): Psy/CodeCleaner->clean(Array, false)
+#3 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1092): Psy/Shell->addCode('$u = App////Model...', true)
+#4 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1640): Psy/Shell->setCode('$u = App////Model...', true)
+#5 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/tinker/src/Console/TinkerCommand.php(77): Psy/Shell->execute('$u = App////Model...')
+#6 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Laravel/Tinker/Console/TinkerCommand->handle()
+#7 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#8 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#9 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#10 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#11 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate/Container/Container->call(Array)
+#12 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#13 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#14 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(1117): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#15 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Laravel/Tinker/Console/TinkerCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#16 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#17 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#18 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#19 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#20 {main}
+"} 
+[2026-04-27 16:31:59] local.ERROR: Falha ao salvar historico, payload sera armazenado para retentativa. {"erro":"SQLSTATE[42S22]: Column not found: 1054 Unknown column 'user_nome' in 'field list' (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: driah, SQL: insert into `historicos` (`nome_tabela`, `data_acao`, `tipo_acao`, `descricao`, `user_id`, `user_nome`, `registro`, `anterior`, `justificativa`, `updated_at`, `created_at`) values (comandas, 2026-04-27 16:31:59, update, Atualizacao de ordem de servico, 1, Admin User, {\"id\":28,\"cliente_id\":20,\"servico_id\":12,\"descricao\":\"Laborum quo et qui voluptatem similique.\",\"preco_final\":\"934.56\",\"sinal\":\"429.90\",\"tipo_pagamento\":\"Débito\",\"status\":1,\"created_at\":\"2026-04-27T13:23:06.000000Z\",\"updated_at\":\"2026-04-27T13:23:06.000000Z\",\"deleted_at\":null,\"cliente\":{\"id\":20,\"nome\":\"Dr. Augusto Benjamin Pedrosa\",\"telefone\":\"54463703907\",\"descricao\":\"Nostrum illum et deserunt vero qui accusantium ea.\",\"created_at\":\"2026-04-27T13:23:05.000000Z\",\"updated_at\":\"2026-04-27T13:23:05.000000Z\",\"deleted_at\":null},\"servico\":{\"id\":12,\"nome\":\"Velit Maiores\",\"preco\":\"311.52\",\"tempo_estimado\":90,\"descricao\":null,\"created_at\":\"2026-04-27T13:23:05.000000Z\",\"updated_at\":\"2026-04-27T13:23:05.000000Z\",\"deleted_at\":null},\"itens\":[{\"id\":138,\"comanda_id\":28,\"servico_id\":12,\"nome_servico\":\"Velit Maiores\",\"valor\":\"311.52\",\"quantidade\":3,\"ordem\":1,\"created_at\":\"2026-04-27T16:31:59.000000Z\",\"updated_at\":\"2026-04-27T16:31:59.000000Z\"}]}, {\"id\":28,\"cliente_id\":20,\"servico_id\":12,\"descricao\":\"Laborum quo et qui voluptatem similique.\",\"preco_final\":\"934.56\",\"sinal\":\"429.90\",\"tipo_pagamento\":\"Débito\",\"status\":1,\"created_at\":\"2026-04-27T13:23:06.000000Z\",\"updated_at\":\"2026-04-27T13:23:06.000000Z\",\"deleted_at\":null,\"cliente\":{\"id\":20,\"nome\":\"Dr. Augusto Benjamin Pedrosa\",\"telefone\":\"54463703907\",\"descricao\":\"Nostrum illum et deserunt vero qui accusantium ea.\",\"created_at\":\"2026-04-27T13:23:05.000000Z\",\"updated_at\":\"2026-04-27T13:23:05.000000Z\",\"deleted_at\":null},\"servico\":{\"id\":12,\"nome\":\"Velit Maiores\",\"preco\":\"311.52\",\"tempo_estimado\":90,\"descricao\":null,\"created_at\":\"2026-04-27T13:23:05.000000Z\",\"updated_at\":\"2026-04-27T13:23:05.000000Z\",\"deleted_at\":null},\"itens\":[{\"id\":74,\"comanda_id\":28,\"servico_id\":12,\"nome_servico\":\"Velit Maiores\",\"valor\":\"311.52\",\"quantidade\":3,\"ordem\":1,\"created_at\":\"2026-04-27T13:23:06.000000Z\",\"updated_at\":\"2026-04-27T13:23:06.000000Z\"}]}, sim, 2026-04-27 16:31:59, 2026-04-27 16:31:59))","nome_tabela":"comandas","tipo_acao":"update","user_id":1} 
+[2026-04-27 16:33:12] local.ERROR: Falha ao salvar historico, payload sera armazenado para retentativa. {"erro":"SQLSTATE[42S22]: Column not found: 1054 Unknown column 'user_nome' in 'field list' (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: driah, SQL: insert into `historicos` (`nome_tabela`, `data_acao`, `tipo_acao`, `descricao`, `user_id`, `user_nome`, `registro`, `anterior`, `justificativa`, `updated_at`, `created_at`) values (comandas, 2026-04-27 16:33:12, update, Atualizacao de ordem de servico, 1, Admin User, {\"id\":28,\"cliente_id\":20,\"servico_id\":12,\"descricao\":\"Laborum quo et qui voluptatem similique.\",\"preco_final\":\"9345.66\",\"sinal\":\"429.90\",\"tipo_pagamento\":\"Débito\",\"status\":1,\"created_at\":\"2026-04-27T13:23:06.000000Z\",\"updated_at\":\"2026-04-27T16:33:12.000000Z\",\"deleted_at\":null,\"cliente\":{\"id\":20,\"nome\":\"Dr. Augusto Benjamin Pedrosa\",\"telefone\":\"54463703907\",\"descricao\":\"Nostrum illum et deserunt vero qui accusantium ea.\",\"created_at\":\"2026-04-27T13:23:05.000000Z\",\"updated_at\":\"2026-04-27T13:23:05.000000Z\",\"deleted_at\":null},\"servico\":{\"id\":12,\"nome\":\"Velit Maiores\",\"preco\":\"311.52\",\"tempo_estimado\":90,\"descricao\":null,\"created_at\":\"2026-04-27T13:23:05.000000Z\",\"updated_at\":\"2026-04-27T13:23:05.000000Z\",\"deleted_at\":null},\"itens\":[{\"id\":139,\"comanda_id\":28,\"servico_id\":12,\"nome_servico\":\"Velit Maiores\",\"valor\":\"311.52\",\"quantidade\":3,\"ordem\":1,\"created_at\":\"2026-04-27T16:33:12.000000Z\",\"updated_at\":\"2026-04-27T16:33:12.000000Z\"}]}, {\"id\":28,\"cliente_id\":20,\"servico_id\":12,\"descricao\":\"Laborum quo et qui voluptatem similique.\",\"preco_final\":\"934.56\",\"sinal\":\"429.90\",\"tipo_pagamento\":\"Débito\",\"status\":1,\"created_at\":\"2026-04-27T13:23:06.000000Z\",\"updated_at\":\"2026-04-27T13:23:06.000000Z\",\"deleted_at\":null,\"cliente\":{\"id\":20,\"nome\":\"Dr. Augusto Benjamin Pedrosa\",\"telefone\":\"54463703907\",\"descricao\":\"Nostrum illum et deserunt vero qui accusantium ea.\",\"created_at\":\"2026-04-27T13:23:05.000000Z\",\"updated_at\":\"2026-04-27T13:23:05.000000Z\",\"deleted_at\":null},\"servico\":{\"id\":12,\"nome\":\"Velit Maiores\",\"preco\":\"311.52\",\"tempo_estimado\":90,\"descricao\":null,\"created_at\":\"2026-04-27T13:23:05.000000Z\",\"updated_at\":\"2026-04-27T13:23:05.000000Z\",\"deleted_at\":null},\"itens\":[{\"id\":138,\"comanda_id\":28,\"servico_id\":12,\"nome_servico\":\"Velit Maiores\",\"valor\":\"311.52\",\"quantidade\":3,\"ordem\":1,\"created_at\":\"2026-04-27T16:31:59.000000Z\",\"updated_at\":\"2026-04-27T16:31:59.000000Z\"}]}, teste, 2026-04-27 16:33:12, 2026-04-27 16:33:12))","nome_tabela":"comandas","tipo_acao":"update","user_id":1} 
+[2026-04-27 16:34:29] local.ERROR: PHP Parse error: Syntax error, unexpected '=' on line 1 {"exception":"[object] (Psy\\Exception\\ParseErrorException(code: 0): PHP Parse error: Syntax error, unexpected '=' on line 1 at C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Exception/ParseErrorException.php:44)
+[stacktrace]
+#0 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/CodeCleaner.php(488): Psy/Exception/ParseErrorException::fromParseError(Object(PhpParser/Error))
+#1 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/CodeCleaner.php(269): Psy/CodeCleaner->parse('<?php =//App//Mod...', false)
+#2 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1059): Psy/CodeCleaner->clean(Array, false)
+#3 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1092): Psy/Shell->addCode('=//App//Models//Hi...', true)
+#4 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1640): Psy/Shell->setCode('=//App//Models//Hi...', true)
+#5 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/tinker/src/Console/TinkerCommand.php(77): Psy/Shell->execute('=//App//Models//Hi...')
+#6 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Laravel/Tinker/Console/TinkerCommand->handle()
+#7 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#8 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#9 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#10 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#11 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate/Container/Container->call(Array)
+#12 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#13 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#14 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(1117): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#15 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Laravel/Tinker/Console/TinkerCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#16 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#17 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#18 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#19 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#20 {main}
+"} 
+[2026-04-27 16:34:42] local.ERROR: PHP Parse error: Syntax error, unexpected '=', expecting ';' on line 1 {"exception":"[object] (Psy\\Exception\\ParseErrorException(code: 0): PHP Parse error: Syntax error, unexpected '=', expecting ';' on line 1 at C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Exception/ParseErrorException.php:44)
+[stacktrace]
+#0 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/CodeCleaner.php(488): Psy/Exception/ParseErrorException::fromParseError(Object(PhpParser/Error))
+#1 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/CodeCleaner.php(269): Psy/CodeCleaner->parse('<?php $p = //App...', false)
+#2 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1059): Psy/CodeCleaner->clean(Array, false)
+#3 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1092): Psy/Shell->addCode('$p = //App//Model...', true)
+#4 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/psy/psysh/src/Shell.php(1640): Psy/Shell->setCode('$p = //App//Model...', true)
+#5 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/tinker/src/Console/TinkerCommand.php(77): Psy/Shell->execute('$p = //App//Model...')
+#6 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Laravel/Tinker/Console/TinkerCommand->handle()
+#7 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#8 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#9 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#10 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#11 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate/Container/Container->call(Array)
+#12 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#13 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#14 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(1117): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#15 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Laravel/Tinker/Console/TinkerCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#16 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#17 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#18 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#19 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#20 {main}
+"} 
+[2026-04-27 16:34:58] local.ERROR: The "intl" PHP extension is required to use the [format] method. {"exception":"[object] (RuntimeException(code: 0): The \"intl\" PHP extension is required to use the [format] method. at C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Support/Number.php:443)
+[stacktrace]
+#0 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Support/Number.php(38): Illuminate/Support/Number::ensureIntlExtensionIsInstalled()
+#1 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Support/Number.php(216): Illuminate/Support/Number::format(16, 2, NULL)
+#2 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Database/Console/TableCommand.php(231): Illuminate/Support/Number::fileSize(16, 2)
+#3 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Database/Console/TableCommand.php(199): Illuminate/Database/Console/TableCommand->displayForCli(Array)
+#4 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Database/Console/TableCommand.php(100): Illuminate/Database/Console/TableCommand->display(Array)
+#5 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate/Database/Console/TableCommand->handle(Object(Illuminate/Database/DatabaseManager))
+#6 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#7 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#8 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#9 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#10 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate/Container/Container->call(Array)
+#11 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#12 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#13 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(1117): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#14 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Illuminate/Database/Console/TableCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#15 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#16 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#17 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#18 C:/xampp/htdocs/westes/DriAh_v0.2/DrihAh/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#19 {main}
+"} 

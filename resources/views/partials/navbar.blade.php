@@ -72,6 +72,9 @@ $user = Auth::user();
                         <li class="nav-item">
                             <a class="nav-link active fs-5" aria-current="page" href="{{ route('admin.index') }}">Administracao</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link active fs-5" aria-current="page" href="{{ route('admin.historicos.index') }}">Historicos</a>
+                        </li>
                     @endif
                 </ul>
             </div>

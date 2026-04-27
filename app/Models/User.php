@@ -2,10 +2,16 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Services\PostmarkMailService;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Auth\Notifications\ResetPassword as ResetPasswordNotification;
+use Illuminate\Auth\Notifications\VerifyEmail as VerifyEmailNotification;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -15,7 +21,7 @@ use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Models\Role as SpatieRole;
 use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
     use HasRoles {
         assignRole as protected assignRoleFromSpatie;
@@ -104,6 +110,50 @@ class User extends Authenticatable
         return $this->syncRolesFromSpatie(...$roles);
     }
 
+    public function sendEmailVerificationNotification(): void
+    {
+        $verificationUrl = URL::temporarySignedRoute(
+            'verification.verify',
+            Carbon::now()->addMinutes(Config::get('auth.verification.expire', 60)),
+            [
+                'id' => $this->getKey(),
+                'hash' => sha1($this->getEmailForVerification()),
+            ]
+        );
+
+        try {
+            app(PostmarkMailService::class)->sendVerificationEmail(
+                (string) $this->getEmailForVerification(),
+                (string) $this->name,
+                $verificationUrl
+            );
+
+            return;
+        } catch (\Throwable) {
+            $this->notify(new VerifyEmailNotification());
+        }
+    }
+
+    public function sendPasswordResetNotification($token): void
+    {
+        $resetUrl = url(route('password.reset', [
+            'token' => $token,
+            'email' => $this->getEmailForPasswordReset(),
+        ], false));
+
+        try {
+            app(PostmarkMailService::class)->sendPasswordResetEmail(
+                (string) $this->getEmailForPasswordReset(),
+                (string) $this->name,
+                $resetUrl
+            );
+
+            return;
+        } catch (\Throwable) {
+            $this->notify(new ResetPasswordNotification($token));
+        }
+    }
+
     private function ensureRolesCanBeAssignedByCurrentUser(array $roles): void
     {
         if (! Auth::check()) {
@@ -131,7 +181,7 @@ class User extends Authenticatable
     private function highestRoleLevel(): int
     {
         return $this->getRoleNames()
-            ->map(fn (string $roleName) => self::ROLE_LEVELS[$roleName] ?? 0)
+            ->map(fn(string $roleName) => self::ROLE_LEVELS[$roleName] ?? 0)
             ->max() ?? 0;
     }
 
