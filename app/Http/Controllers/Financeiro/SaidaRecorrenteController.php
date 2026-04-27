@@ -11,6 +11,8 @@ class SaidaRecorrenteController extends Controller
 {
     public function index()
     {
+        $this->authorizePermission('ver-orcamentos');
+
         $saidas = SaidaRecorrente::orderBy('data_encerramento_recorrencia', 'desc')->paginate(15);
 
         return view('financeiro.saidas_recorrentes.index', compact('saidas'));
@@ -18,11 +20,15 @@ class SaidaRecorrenteController extends Controller
 
     public function create()
     {
+        $this->authorizePermission('criar-orcamentos');
+
         return view('financeiro.saidas_recorrentes.create');
     }
 
     public function store(Request $request)
     {
+        $this->authorizePermission('criar-orcamentos');
+
         $validated = $request->validate([
             'descricao' => 'required|string|max:255',
             'total' => 'required|numeric|min:0.01',
@@ -53,11 +59,15 @@ class SaidaRecorrenteController extends Controller
 
     public function edit(SaidaRecorrente $saidaRecorrente)
     {
+        $this->authorizePermission('editar-orcamentos');
+
         return view('financeiro.saidas_recorrentes.edit', compact('saidaRecorrente'));
     }
 
     public function update(Request $request, SaidaRecorrente $saidaRecorrente)
     {
+        $this->authorizePermission('editar-orcamentos');
+
         $validated = $request->validate([
             'descricao' => 'required|string|max:255',
             'total' => 'required|numeric|min:0.01',
@@ -87,6 +97,8 @@ class SaidaRecorrenteController extends Controller
 
     public function destroy(SaidaRecorrente $saidaRecorrente)
     {
+        $this->authorizePermission('excluir-orcamentos');
+
         $descricao = $saidaRecorrente->descricao;
         $saidaRecorrente->delete();
 
@@ -97,6 +109,8 @@ class SaidaRecorrenteController extends Controller
 
     public function show(SaidaRecorrente $saidaRecorrente)
     {
+        $this->authorizePermission('ver-orcamentos');
+
         return view('financeiro.saidas_recorrentes.show', compact('saidaRecorrente'));
     }
 }

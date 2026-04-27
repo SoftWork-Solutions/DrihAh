@@ -13,6 +13,8 @@ class DashboardController extends Controller
 {
     public function index()
     {
+        $this->authorizePermission('ver-orcamentos');
+
         $comandasNaoCredito = Comanda::where('tipo_pagamento', '!=', 'Crédito')->where('status', '=', '4')->get();
 
         $totalComandas = $comandasNaoCredito->where('status', '4')->sum('preco_final');

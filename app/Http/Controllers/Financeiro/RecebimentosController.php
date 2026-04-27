@@ -11,6 +11,8 @@ class RecebimentosController extends Controller
 {
     public function recebimentosRecorrentes()
     {
+        $this->authorizePermission('ver-orcamentos');
+
         $bills = Recebimento::orderBy('data_recebimento')->get();
 
         return view('financeiro.recebimentos.recebimentos_recorrentes', compact('bills'));
@@ -18,6 +20,8 @@ class RecebimentosController extends Controller
 
     public function salvarRecebimentoRecorrente(Request $request)
     {
+        $this->authorizePermission('criar-orcamentos');
+
         $request->validate([
             'description' => 'required|string',
             'value' => 'required|numeric',
@@ -39,6 +43,8 @@ class RecebimentosController extends Controller
 
     public function gerenciarRecebimentosRecorrentes()
     {
+        $this->authorizePermission('ver-orcamentos');
+
         $bills = Recebimento::orderBy('data_recebimento')->get();
 
         return view('financeiro.recebimentos.gerenciar_recebimentos_recorrentes', compact('bills'));
@@ -46,6 +52,8 @@ class RecebimentosController extends Controller
 
     public function editarRecebimentoRecorrente(int $id)
     {
+        $this->authorizePermission('editar-orcamentos');
+
         $bill = Recebimento::findOrFail($id);
 
         return view('financeiro.recebimentos.editar_recebimento_recorrente', compact('bill'));
@@ -53,6 +61,8 @@ class RecebimentosController extends Controller
 
     public function atualizarRecebimentoRecorrente(Request $request, int $id)
     {
+        $this->authorizePermission('editar-orcamentos');
+
         $request->validate([
             'description' => 'required|string',
             'value' => 'required|numeric',
@@ -75,6 +85,8 @@ class RecebimentosController extends Controller
 
     public function entradaAvulsa()
     {
+        $this->authorizePermission('ver-orcamentos');
+
         $clientes = Cliente::orderBy('nome')->get();
 
         return view('financeiro.recebimentos.entrada_avulsa', compact('clientes'));
@@ -82,6 +94,8 @@ class RecebimentosController extends Controller
 
     public function salvarEntradaAvulsa(Request $request)
     {
+        $this->authorizePermission('criar-orcamentos');
+
         $request->validate([
             'description' => 'required|string|max:255',
             'value' => 'required|numeric|min:0.01',

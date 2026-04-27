@@ -15,11 +15,15 @@ class RelatoriosController extends Controller
 {
     public function relatorios()
     {
+        $this->authorizePermission('ver-orcamentos');
+
         return view('financeiro.relatorios.relatorios');
     }
 
     public function relatorioDia()
     {
+        $this->authorizePermission('ver-orcamentos');
+
         $today = now()->toDateString();
 
         $caixaTotals = null;
@@ -70,6 +74,8 @@ class RelatoriosController extends Controller
 
     public function relatorioSemana()
     {
+        $this->authorizePermission('ver-orcamentos');
+
         $diasSemana = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
         $weekStart = now()->startOfWeek();
         $weekEnd = now()->endOfWeek();
@@ -132,6 +138,8 @@ class RelatoriosController extends Controller
 
     public function relatorioMes()
     {
+        $this->authorizePermission('ver-orcamentos');
+
         $start = now()->startOfMonth();
         $end = now()->endOfMonth();
 
@@ -195,6 +203,8 @@ class RelatoriosController extends Controller
 
     public function relatorioAno()
     {
+        $this->authorizePermission('ver-orcamentos');
+
         $meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
         $data = [];
         for ($m = 1; $m <= 12; $m++) {
@@ -257,6 +267,8 @@ class RelatoriosController extends Controller
 
     public function relatorioPeriodo(Request $request)
     {
+        $this->authorizePermission('ver-orcamentos');
+
         if ($request->isMethod('post')) {
             $request->validate([
                 'start_date' => 'required|date',

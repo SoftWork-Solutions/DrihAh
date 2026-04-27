@@ -11,6 +11,8 @@ class PagamentosController extends Controller
 {
     public function saidasRecorrentes()
     {
+        $this->authorizePermission('ver-orcamentos');
+
         $bills = Pagamento::orderBy('data_prevista_pagamento')->get();
 
         return view('financeiro.pagamentos.saidas_recorrentes', compact('bills'));
@@ -18,6 +20,8 @@ class PagamentosController extends Controller
 
     public function salvarSaidaRecorrente(Request $request)
     {
+        $this->authorizePermission('criar-orcamentos');
+
         $request->validate([
             'description' => 'required|string',
             'value' => 'required|numeric',
@@ -39,6 +43,8 @@ class PagamentosController extends Controller
 
     public function gerenciarSaidasRecorrentes()
     {
+        $this->authorizePermission('ver-orcamentos');
+
         $bills = Pagamento::orderBy('data_prevista_pagamento')->get();
 
         return view('financeiro.pagamentos.gerenciar_saidas_recorrentes', compact('bills'));
@@ -46,6 +52,8 @@ class PagamentosController extends Controller
 
     public function editarSaidaRecorrente(int $id)
     {
+        $this->authorizePermission('editar-orcamentos');
+
         $bill = Pagamento::findOrFail($id);
 
         return view('financeiro.pagamentos.editar_saida_recorrente', compact('bill'));
@@ -53,6 +61,8 @@ class PagamentosController extends Controller
 
     public function atualizarSaidaRecorrente(Request $request, int $id)
     {
+        $this->authorizePermission('editar-orcamentos');
+
         $request->validate([
             'description' => 'required|string',
             'value' => 'required|numeric',
@@ -75,6 +85,8 @@ class PagamentosController extends Controller
 
     public function saidaAvulsa()
     {
+        $this->authorizePermission('ver-orcamentos');
+
         $clientes = Cliente::orderBy('nome')->get();
 
         return view('financeiro.pagamentos.saida_avulsa', compact('clientes'));
@@ -82,6 +94,8 @@ class PagamentosController extends Controller
 
     public function salvarSaidaAvulsa(Request $request)
     {
+        $this->authorizePermission('criar-orcamentos');
+
         $request->validate([
             'description' => 'required|string|max:255',
             'value' => 'required|numeric|min:0.01',

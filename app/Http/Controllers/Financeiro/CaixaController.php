@@ -14,6 +14,8 @@ class CaixaController extends Controller
 {
     public function abrirCaixa()
     {
+        $this->authorizePermission('ver-orcamentos');
+
         $last = null;
         if ($this->hasAberturaCaixaTable()) {
             $last = AberturaCaixa::latest('created_at')->first();
@@ -26,6 +28,8 @@ class CaixaController extends Controller
 
     public function salvarAberturaCaixa(Request $request)
     {
+        $this->authorizePermission('criar-orcamentos');
+
         if (! $this->hasAberturaCaixaTable()) {
             return redirect()->route('financeiro.abertura_caixa')->with('msg', 'Tabela de abertura de caixa não está disponível neste schema.');
         }
@@ -44,6 +48,8 @@ class CaixaController extends Controller
 
     public function pagamentosCaixa()
     {
+        $this->authorizePermission('ver-orcamentos');
+
         $payments = collect();
         if ($this->hasCaixaPagamentoTable()) {
             $payments = CaixaPagamento::with('cliente')->orderByDesc('created_at')->get();
@@ -56,6 +62,8 @@ class CaixaController extends Controller
 
     public function salvarPagamentoCaixa(Request $request)
     {
+        $this->authorizePermission('editar-orcamentos');
+
         if (! $this->hasCaixaPagamentoTable()) {
             return redirect()->route('financeiro.pagamentos_caixa')->with('msg', 'Tabela de pagamentos em caixa não está disponível neste schema.');
         }

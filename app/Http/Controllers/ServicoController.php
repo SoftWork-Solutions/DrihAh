@@ -12,6 +12,8 @@ class ServicoController extends Controller
      */
     public function index()
     {
+        $this->authorizePermission('ver-servicos');
+
         $sort = request('sort', 'id');
         $direction = request('direction', 'desc');
 
@@ -38,6 +40,8 @@ class ServicoController extends Controller
      */
     public function create()
     {
+        $this->authorizePermission('criar-servicos');
+
         return view('servicos.create');
     }
 
@@ -46,6 +50,8 @@ class ServicoController extends Controller
      */
     public function store(Request $request)
     {
+        $this->authorizePermission('criar-servicos');
+
         $request->merge([
             'preco' => $this->normalizarValorMonetario($request->input('preco')),
         ]);
@@ -71,7 +77,7 @@ class ServicoController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $this->authorizePermission('ver-servicos');
     }
 
     /**
@@ -79,6 +85,8 @@ class ServicoController extends Controller
      */
     public function edit(string $id)
     {
+        $this->authorizePermission('editar-servicos');
+
         $servico = Servico::findOrFail($id);
         return view('servicos.edit', compact('servico'));
     }
@@ -88,6 +96,8 @@ class ServicoController extends Controller
      */
     public function update(Request $request, string $id)
     {
+        $this->authorizePermission('editar-servicos');
+
         $request->merge([
             'preco' => $this->normalizarValorMonetario($request->input('preco')),
         ]);
@@ -111,6 +121,8 @@ class ServicoController extends Controller
      */
     public function destroy(string $id)
     {
+        $this->authorizePermission('excluir-servicos');
+
         
         $servico = Servico::findOrFail($id);
         $servico->delete();

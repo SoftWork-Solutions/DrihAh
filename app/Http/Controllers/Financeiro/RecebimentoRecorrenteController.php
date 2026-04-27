@@ -11,6 +11,8 @@ class RecebimentoRecorrenteController extends Controller
 {
     public function index()
     {
+        $this->authorizePermission('ver-orcamentos');
+
         $recebimentos = RecebimentoRecorrente::orderBy('data_encerramento_recorrencia', 'desc')->paginate(15);
 
         return view('financeiro.recebimentos_recorrentes.index', compact('recebimentos'));
@@ -18,11 +20,15 @@ class RecebimentoRecorrenteController extends Controller
 
     public function create()
     {
+        $this->authorizePermission('criar-orcamentos');
+
         return view('financeiro.recebimentos_recorrentes.create');
     }
 
     public function store(Request $request)
     {
+        $this->authorizePermission('criar-orcamentos');
+
         $validated = $request->validate([
             'descricao' => 'required|string|max:255',
             'total' => 'required|numeric|min:0.01',
@@ -47,17 +53,21 @@ class RecebimentoRecorrenteController extends Controller
         } catch (\Exception $e) {
             return back()
                 ->withInput()
-                ->with('error', 'Erro ao cadastrar recebimento recorrente: ' . $e->getMessage());
+                ->with('error', 'Erro ao cadastrar recebimento recorrente ');
         }
     }
 
     public function edit(RecebimentoRecorrente $recebimentoRecorrente)
     {
+        $this->authorizePermission('editar-orcamentos');
+
         return view('financeiro.recebimentos_recorrentes.edit', compact('recebimentoRecorrente'));
     }
 
     public function update(Request $request, RecebimentoRecorrente $recebimentoRecorrente)
     {
+        $this->authorizePermission('editar-orcamentos');
+
         $validated = $request->validate([
             'descricao' => 'required|string|max:255',
             'total' => 'required|numeric|min:0.01',
@@ -87,6 +97,8 @@ class RecebimentoRecorrenteController extends Controller
 
     public function destroy(RecebimentoRecorrente $recebimentoRecorrente)
     {
+        $this->authorizePermission('excluir-orcamentos');
+
         $descricao = $recebimentoRecorrente->descricao;
         $recebimentoRecorrente->delete();
 
@@ -97,6 +109,8 @@ class RecebimentoRecorrenteController extends Controller
 
     public function show(RecebimentoRecorrente $recebimentoRecorrente)
     {
+        $this->authorizePermission('ver-orcamentos');
+
         return view('financeiro.recebimentos_recorrentes.show', compact('recebimentoRecorrente'));
     }
 }

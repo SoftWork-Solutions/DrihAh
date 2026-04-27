@@ -12,6 +12,8 @@ class ComandaController extends Controller
 {
     public function index()
     {
+        $this->authorizePermission('ver-os');
+
         $search = request('search');
         $sort = request('sort', 'created_at');
         $direction = request('direction', 'desc');
@@ -67,6 +69,8 @@ class ComandaController extends Controller
 
     public function entregues()
     {
+        $this->authorizePermission('ver-os');
+
         $search = request('search');
 
         $query = Comanda::query()->where('status', 3);
@@ -96,6 +100,8 @@ class ComandaController extends Controller
 
     public function canceladas()
     {
+        $this->authorizePermission('ver-os');
+
         $search = request('search');
 
         $query = Comanda::query()->where('status', 4);
@@ -125,6 +131,8 @@ class ComandaController extends Controller
 
     public function create()
     {
+        $this->authorizePermission('criar-os');
+
         $clientes = Cliente::orderBy('nome')->get();
         $servicos = Servico::orderBy('nome')->get();
         return view('comandas.create', compact('clientes', 'servicos'));
@@ -132,6 +140,8 @@ class ComandaController extends Controller
 
     public function store(Request $request)
     {
+        $this->authorizePermission('criar-os');
+
         $servicosSanitizados = collect($request->input('servicos', []))
             ->map(function ($item) {
                 return [
@@ -221,6 +231,8 @@ class ComandaController extends Controller
 
     public function edit(string $id)
     {
+        $this->authorizePermission('editar-os');
+
         $comanda = Comanda::with('itens')->findOrFail($id);
         $clientes = Cliente::orderBy('nome')->get();
         $servicos = Servico::orderBy('nome')->get();
@@ -250,6 +262,8 @@ class ComandaController extends Controller
 
     public function update(Request $request, string $id)
     {
+        $this->authorizePermission('editar-os');
+
         $comanda = Comanda::findOrFail($id);
 
         $servicosSanitizados = collect($request->input('servicos', []))
@@ -342,6 +356,8 @@ class ComandaController extends Controller
 
     public function destroy(string $id)
     {
+        $this->authorizePermission('excluir-os');
+
         $comanda = Comanda::findOrFail($id);
         $comanda->delete();
         return redirect('/comandas')->with("msg", "Comanda excluida com sucesso.");
