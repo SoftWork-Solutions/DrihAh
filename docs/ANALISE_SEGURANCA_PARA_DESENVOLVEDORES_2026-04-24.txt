@@ -1,0 +1,303 @@
+ANALISE DE SEGURANCA PARA DESENVOLVEDORES DE SOFTWARE
+Projeto: DrihAh (Laravel)
+Data da analise: 24/04/2026
+Escopo: praticas de seguranca no codigo e configuracoes do repositorio atual
+
+====================================================================
+METODOLOGIA
+====================================================================
+- Leitura de rotas, providers, models, controllers, views e configs de autenticacao/sessao.
+- Identificacao de evidencias por arquivo e linha aproximada.
+- Classificacao por tema:
+  - APLICADO
+  - PARCIALMENTE APLICADO
+  - NAO IDENTIFICADO
+
+Observacao:
+- Onde houver lacuna, ela e explicitamente indicada.
+- Linhas sao referencias da versao atual do workspace no momento da analise.
+
+====================================================================
+1) VALIDACAO DE ENTRADA DE DADOS
+Status: APLICADO (com pontos de melhoria)
+====================================================================
+Evidencia 1
+Arquivo: app/Actions/Fortify/CreateNewUser.php (linhas 20-27)
+Trecho:
+Validator::make($input, [
+    'name' => ['required', 'string', 'max:255'],
+    'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+    'password' => $this->passwordRules(),
+])->validate();
+Explicacao:
+- Cadastro de usuario com validacao robusta de tipo, formato e unicidade.
+- Reduz risco de dados invalidos e tentativas triviais de abuso do formulario.
+
+Evidencia 2
+Arquivo: app/Http/Controllers/Financeiro/RecebimentoRecorrenteController.php (linhas 26-31)
+Trecho:
+$validated = $request->validate([
+    'descricao' => 'required|string|max:255',
+    'total' => 'required|numeric|min:0.01',
+    'tipo_pagamento' => 'required|in:dinheiro,credito,debito,pix,transferencia,outro',
+    'qtd_parcelas' => 'required|integer|min:1|max:360',
+]);
+Explicacao:
+- Impoe faixa, formato e lista permitida (whitelist), evitando valores inesperados.
+
+Evidencia 3
+Arquivo: app/Http/Controllers/ClienteController.php (linhas 67-76 e 110-114)
+Trecho:
+$request->merge([
+    'telefone' => preg_replace('/\D+/', '', (string) $request->input('telefone')),
+]);
+$validate = $request->validate([
+    'nome' => 'required|min:3|max:255|string',
+    'telefone' => 'required|string|min:10',
+]);
+Explicacao:
+- Ha saneamento antes da validacao (normalizacao do telefone) e depois validacao de regra de negocio.
+
+Ponto de melhoria
+- Buscar padronizar validacao em FormRequest para centralizar regras criticas e facilitar auditoria.
+
+====================================================================
+2) GERENCIAMENTO DE AUTENTICACAO E AUTORIZACAO
+Status: PARCIALMENTE APLICADO
+====================================================================
+Evidencia 1 (autenticacao)
+Arquivo: routes/web.php (linha 19)
+Trecho:
+Route::group(['middleware' => ['auth']], function () {
+Explicacao:
+- Rotas web protegidas por autenticacao.
+
+Evidencia 2 (autenticacao API)
+Arquivo: routes/api.php (linha 8)
+Trecho:
+})->middleware('auth:sanctum');
+Explicacao:
+- Endpoints API exigem usuario autenticado via Sanctum.
+
+Evidencia 3 (Fortify + 2FA)
+Arquivo: config/fortify.php (linhas 147-156)
+Trecho:
+Features::twoFactorAuthentication([
+    'confirm' => true,
+    'confirmPassword' => true,
+]),
+Explicacao:
+- Recurso de 2FA habilitado, elevando seguranca da autenticacao.
+
+Lacuna relevante (autorizacao fina)
+- Nao foram identificados arquivos em app/Policies nem uso expressivo de Gate/Policy para controle por perfil/permissao.
+- Consequencia: todas as contas autenticadas podem potencialmente acessar o mesmo conjunto de acoes, salvo controles nao vistos nesta analise.
+
+====================================================================
+3) CRIPTOGRAFIA
+Status: PARCIALMENTE APLICADO
+====================================================================
+Evidencia 1 (hash de senha)
+Arquivo: app/Actions/Fortify/CreateNewUser.php (linha 32)
+Trecho:
+'password' => Hash::make($input['password']),
+Explicacao:
+- Senha nao e armazenada em texto puro.
+
+Evidencia 2 (cast hashed)
+Arquivo: app/Models/User.php (linha 64)
+Trecho:
+'password' => 'hashed',
+Explicacao:
+- Camada adicional para garantir persistencia segura do campo de senha.
+
+Evidencia 3 (sigilo de campos sensiveis)
+Arquivo: app/Models/User.php (linhas 40-43)
+Trecho:
+protected $hidden = [
+    'password',
+    'remember_token',
+    'two_factor_recovery_codes',
+    'two_factor_secret',
+];
+Explicacao:
+- Evita exposicao acidental desses campos em serializacao.
+
+Lacunas
+- Nao foi identificado uso explicito de Crypt::encrypt/decrypt para dados sensiveis de negocio.
+- Nao foi identificado mecanismo de criptografia de dados em repouso no nivel de dominio (alem do hash de senha).
+
+====================================================================
+4) TRATAMENTO ADEQUADO DE ERROS
+Status: PARCIALMENTE APLICADO (com risco de vazamento de detalhe interno)
+====================================================================
+Evidencia
+Arquivo: app/Http/Controllers/Financeiro/RecebimentoRecorrenteController.php (linhas 47-50 e 81-84)
+Trecho:
+} catch (\Exception $e) {
+    return back()
+        ->withInput()
+        ->with('error', 'Erro ao cadastrar recebimento recorrente: ' . $e->getMessage());
+}
+Explicacao:
+- Ha captura de excecao e retorno amigavel com manutencao do formulario.
+- Porem concatena mensagem tecnica da excecao para o usuario final.
+
+Risco
+- Exposicao de detalhes internos (mensagens de banco/framework), que podem ajudar enumeracao de falhas.
+
+Recomendacao
+- Exibir mensagem generica ao usuario e registrar detalhe tecnico em log seguro.
+
+====================================================================
+5) USO DE BIBLIOTECAS E DEPENDENCIAS SEGURAS
+Status: PARCIALMENTE APLICADO
+====================================================================
+Evidencia 1
+Arquivo: composer.json (linhas 10-18)
+Trecho:
+'laravel/framework': '^12.0',
+'laravel/jetstream': '^5.4',
+'laravel/sanctum': '^4.0',
+Explicacao:
+- Uso de stack moderna e bem mantida do ecossistema Laravel.
+
+Evidencia 2
+Arquivo: package.json (linhas 8-18)
+Trecho:
+'vite': '^7.0.7',
+'axios': '^1.13.5',
+Explicacao:
+- Dependencias front em versoes recentes.
+
+Lacuna
+- Nao foi identificado script automatizado de auditoria (ex.: composer audit, npm audit) no fluxo de CI/CD deste repositorio.
+
+====================================================================
+6) PROTECAO CONTRA ATAQUES COMUNS
+Status: PARCIALMENTE APLICADO
+====================================================================
+Evidencia 1 (CSRF)
+Arquivo: resources/views/layouts/app.blade.php (linha 6)
+Trecho:
+<meta name="csrf-token" content="{{ csrf_token() }}">
+
+Arquivo: resources/views/clientes/create.blade.php (linha 11)
+Trecho:
+@csrf
+Explicacao:
+- Token CSRF aplicado em formularios e layout base.
+
+Evidencia 2 (rate limiting em login/2FA)
+Arquivo: app/Providers/FortifyServiceProvider.php (linhas 38-46)
+Trecho:
+RateLimiter::for('login', function (Request $request) {
+    ...
+    return Limit::perMinute(5)->by($throttleKey);
+});
+Explicacao:
+- Mitiga brute force em autenticacao.
+
+Evidencia 3 (saida escapada em Blade)
+Arquivo: resources/views/clientes/index.blade.php (linhas 80-82)
+Trecho:
+{{ $cliente->nome }}
+{{ $formatarTelefone($cliente->telefone) }}
+{{ $cliente->descricao }}
+Explicacao:
+- Uso padrao de {{ }} aplica escape HTML e reduz risco de XSS refletido/armazenado.
+
+Lacuna critica
+Arquivo: routes/web.php (linhas 38, 49, 60)
+Trecho:
+Route::get('/servicos/{id}/delete', ...)
+Route::get('/{id}/delete', ...)
+Route::get('/{id}/destroy', ...)
+Explicacao:
+- Operacoes destrutivas via GET nao seguem boa pratica REST/seguranca.
+- Risco de acao indevida por clique, prefetch, crawler ou manipulacao de link.
+- Recomendado migrar para DELETE/POST com CSRF e confirmacao no backend.
+
+====================================================================
+7) SEGURANCA NO CICLO DE VIDA DO SOFTWARE (SDLC SEGURO)
+Status: PARCIALMENTE APLICADO
+====================================================================
+Evidencia
+Arquivo: docs/RESUMO_PR_feature-multiplos-servicos-os.md
+Trecho relevante:
+- 'Pontos de atencao para review'
+- 'Proximo passo recomendado: ampliar testes automatizados...'
+Explicacao:
+- Ha documentacao de PR e preocupacao com revisao tecnica.
+
+Lacunas
+- Nao foi identificado pipeline formal de seguranca (SAST, DAST, auditoria automatica de dependencias, gates de seguranca em PR).
+- Nao foi identificado checklist formal de seguranca por release.
+
+====================================================================
+8) PRINCIPIO DO MENOR PRIVILEGIO
+Status: PARCIALMENTE APLICADO
+====================================================================
+Evidencia parcial
+Arquivo: routes/web.php (linha 19)
+Trecho:
+Route::group(['middleware' => ['auth']], function () {
+Explicacao:
+- Existe restricao para usuarios autenticados.
+
+Lacuna principal
+- Nao foi identificado controle por papeis/permissoes (admin, operador, financeiro, etc.) em Policies/Gates.
+- Sem granularidade, o principio de menor privilegio fica incompleto.
+
+====================================================================
+9) REVISAO DE CODIGO E PARES
+Status: PARCIALMENTE APLICADO (evidencia documental, nao processual completa)
+====================================================================
+Evidencia
+Arquivo: docs/RESUMO_PR_feature-multiplos-servicos-os.md
+Trecho:
+- Secao 'Resumo de PR'
+- Secao 'Pontos de atencao para review'
+Explicacao:
+- Indica pratica de preparar material para revisao.
+
+Lacuna
+- Nao foi identificado no repositorio evidencia tecnica de regra obrigatoria de aprovacao por pares (ex.: politica de branch/PR com aprovacao minima).
+
+====================================================================
+10) EDUCACAO CONTINUA
+Status: PARCIALMENTE APLICADO
+====================================================================
+Evidencia indireta
+Arquivo: README.md
+Trecho:
+- Referencias a documentacao oficial Laravel e recursos de aprendizado.
+Explicacao:
+- Existe direcionamento para estudo da plataforma.
+
+Lacuna
+- Nao foi identificado plano interno de treinamento continuo em seguranca do software, trilha OWASP, ou registro de capacitacao da equipe.
+
+====================================================================
+RESUMO EXECUTIVO
+====================================================================
+Panorama geral:
+- Boas praticas bem aplicadas: validacao de entrada, autenticacao base, hash de senha, CSRF, rate limiting e escape em Blade.
+- Praticas parcialmente aplicadas: autorizacao granular, tratamento de erro sem vazar detalhes, SDLC seguro com automacao, menor privilegio, revisao por pares formalizada, educacao continua formal.
+
+Riscos prioritarios encontrados:
+1) Rotas destrutivas por GET (alto impacto operacional e de seguranca).
+2) Exposicao de mensagem de excecao para usuario final em alguns fluxos.
+3) Ausencia de camada clara de autorizacao por papel/permissao.
+
+Recomendacoes objetivas (prioridade):
+1) Migrar rotas de delete/destroy para DELETE (ou POST com intencao explicita) + CSRF + autorizacao por policy.
+2) Substituir $e->getMessage() em resposta ao usuario por mensagem generica e log estruturado interno.
+3) Implementar Policies/Gates para entidades criticas (clientes, comandas, financeiro).
+4) Adicionar auditoria automatica de dependencias no pipeline (composer audit e npm audit).
+5) Instituir checklist de seguranca em PR e treinamento recorrente (OWASP Top 10).
+
+====================================================================
+CONCLUSAO
+====================================================================
+O projeto demonstra base de seguranca consistente no ecossistema Laravel, principalmente na autenticacao e validacao. O maior ganho de maturidade viria de tres frentes: autorizacao granular por papel, hardening de tratamento de erro e formalizacao de seguranca no SDLC.
