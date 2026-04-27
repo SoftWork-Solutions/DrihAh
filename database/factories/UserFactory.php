@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Laravel\Jetstream\Features;
+use Spatie\Permission\Models\Role;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\User>
@@ -68,5 +69,46 @@ class UserFactory extends Factory
                 ->when(is_callable($callback), $callback),
             'ownedTeams'
         );
+    }
+
+    /**
+     * Attach one or more roles after user creation.
+     *
+     * @param string|array<int, string> $roles
+     */
+    public function withRoles(string|array $roles): static
+    {
+        $roles = (array) $roles;
+
+        return $this->afterCreating(function (User $user) use ($roles): void {
+            foreach ($roles as $roleName) {
+                Role::firstOrCreate([
+                    'name' => $roleName,
+                    'guard_name' => 'web',
+                ]);
+            }
+
+            $user->assignRole($roles);
+        });
+    }
+
+    public function asSuperAdmin(): static
+    {
+        return $this->withRoles('super-admin');
+    }
+
+    public function asAdmin(): static
+    {
+        return $this->withRoles('admin');
+    }
+
+    public function asAtendente(): static
+    {
+        return $this->withRoles('atendente');
+    }
+
+    public function asFinanceiro(): static
+    {
+        return $this->withRoles('financeiro');
     }
 }
