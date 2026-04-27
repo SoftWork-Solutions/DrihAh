@@ -39,9 +39,10 @@ class User extends Authenticatable implements MustVerifyEmail
     private const ROLE_LEVELS = [
         'super-admin' => 100,
         'admin' => 90,
-        'financeiro' => 50,
-        'financeiro-atendente' => 45,
+        'financeiro-atendente' => 50,
+        'financeiro' => 45,
         'atendente' => 40,
+        'atendente_low_trust' => 30,
     ];
 
     /**
