@@ -51,9 +51,11 @@ class SaidaRecorrenteController extends Controller
                 ->route('financeiro.saidas_recorrentes.index')
                 ->with('msg', "Saída recorrente '{$saida->descricao}' cadastrada com sucesso! ({$saida->descricaoParcelas()})");
         } catch (\Exception $e) {
+            report($e);
+
             return back()
                 ->withInput()
-                ->with('error', 'Erro ao cadastrar saída recorrente: ' . $e->getMessage());
+                ->with('error', 'Erro ao cadastrar saída recorrente. Tente novamente em instantes.');
         }
     }
 
@@ -89,9 +91,11 @@ class SaidaRecorrenteController extends Controller
                 ->route('financeiro.saidas_recorrentes.index')
                 ->with('msg', "Saída recorrente '{$saidaRecorrente->descricao}' atualizada com sucesso! ({$saidaRecorrente->descricaoParcelas()})");
         } catch (\Exception $e) {
+            report($e);
+
             return back()
                 ->withInput()
-                ->with('error', 'Erro ao atualizar saída recorrente: ' . $e->getMessage());
+                ->with('error', 'Erro ao atualizar saída recorrente. Tente novamente em instantes.');
         }
     }
 

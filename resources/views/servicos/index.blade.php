@@ -60,10 +60,10 @@
                     @endcan
 
                     @can('excluir-servicos')
-                        <button type="button"
-                            onclick="if (confirm('Tem certeza que deseja excluir esse serviço?')) { window.location.href='/servicos/{{ $servico->id }}/delete'; }"
-                            class="btn btn-outline-danger p-2">Excluir
-                        </button>
+                        <form action="{{ route('servicos.destroy', $servico->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Tem certeza que deseja excluir esse serviço?');">
+                            @csrf
+                            <button type="submit" class="btn btn-outline-danger p-2">Excluir</button>
+                        </form>
                     @endcan
                 </td>
             </tr>

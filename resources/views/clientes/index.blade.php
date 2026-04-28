@@ -95,10 +95,10 @@ $sortIcon = function (string $coluna) use ($sortAtual, $directionAtual) {
                     @endcan
 
                     @can('excluir-clientes')
-                        <button type="button"
-                            onclick="if (confirm('Tem certeza que deseja excluir esse cliente?')) { window.location.href='/clientes/{{ $cliente->id }}/delete'; }"
-                            class="btn btn-outline-danger p-2">Excluir
-                        </button>
+                        <form action="{{ route('clientes.destroy', $cliente->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Tem certeza que deseja excluir esse cliente?');">
+                            @csrf
+                            <button type="submit" class="btn btn-outline-danger p-2">Excluir</button>
+                        </form>
                     @endcan
 
                 </td>

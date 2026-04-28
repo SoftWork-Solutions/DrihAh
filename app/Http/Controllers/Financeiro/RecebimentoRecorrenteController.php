@@ -51,9 +51,11 @@ class RecebimentoRecorrenteController extends Controller
                 ->route('financeiro.recebimentos_recorrentes.index')
                 ->with('msg', "Recebimento recorrente '{$recebimento->descricao}' cadastrado com sucesso! ({$recebimento->descricaoParcelas()})");
         } catch (\Exception $e) {
+            report($e);
+
             return back()
                 ->withInput()
-                ->with('error', 'Erro ao cadastrar recebimento recorrente ');
+                ->with('error', 'Erro ao cadastrar recebimento recorrente. Tente novamente em instantes.');
         }
     }
 
@@ -89,9 +91,11 @@ class RecebimentoRecorrenteController extends Controller
                 ->route('financeiro.recebimentos_recorrentes.index')
                 ->with('msg', "Recebimento recorrente '{$recebimentoRecorrente->descricao}' atualizado com sucesso! ({$recebimentoRecorrente->descricaoParcelas()})");
         } catch (\Exception $e) {
+            report($e);
+
             return back()
                 ->withInput()
-                ->with('error', 'Erro ao atualizar recebimento recorrente: ' . $e->getMessage());
+                ->with('error', 'Erro ao atualizar recebimento recorrente. Tente novamente em instantes.');
         }
     }
 

@@ -114,7 +114,7 @@ Route::group(['middleware' => ['auth']], function () {
             Route::get('/servicos/{id}', [ServicoController::class, 'show'])->name('servicos.show')->middleware('permission:ver-servicos');
             Route::get('/servicos/{id}/edit', [ServicoController::class, 'edit'])->name('servicos.edit')->middleware('permission:editar-servicos');
             Route::post('/servicos/{id}', [ServicoController::class, 'update'])->name('servicos.update')->middleware('permission:editar-servicos');
-            Route::get('/servicos/{id}/delete', [ServicoController::class, 'destroy'])->name('servicos.destroy')->middleware('permission:excluir-servicos');
+            Route::post('/servicos/{id}/delete', [ServicoController::class, 'destroy'])->name('servicos.destroy')->middleware('permission:excluir-servicos');
         });
 
 
@@ -125,7 +125,7 @@ Route::group(['middleware' => ['auth']], function () {
             Route::get('/{id}', [ClienteController::class, 'show'])->name('clientes.show')->middleware('permission:ver-clientes');
             Route::get('/{id}/edit', [ClienteController::class, 'edit'])->name('clientes.edit')->middleware('permission:editar-clientes');
             Route::post('/{id}', [ClienteController::class, 'update'])->name('clientes.update')->middleware('permission:editar-clientes');
-            Route::get('/{id}/delete', [ClienteController::class, 'destroy'])->name('clientes.destroy')->middleware('permission:excluir-clientes');
+            Route::post('/{id}/delete', [ClienteController::class, 'destroy'])->name('clientes.destroy')->middleware('permission:excluir-clientes');
         });
 
         Route::controller(ComandaController::class)->prefix('comandas')->group(function () {
