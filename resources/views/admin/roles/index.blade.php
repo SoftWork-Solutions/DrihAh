@@ -6,7 +6,9 @@
 <section class="py-4">
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
         <h1 class="mb-0">@include('layouts.cabecalho', ['titulo' => 'Roles', 'rota' => 'admin.index'])</h1>
-        <a href="{{ route('admin.roles.create') }}" class="btn btn-primary">Nova Role</a>
+        @can('criar-roles')
+            <a href="{{ route('admin.roles.create') }}" class="btn btn-primary">Nova Role</a>
+        @endcan
     </div>
 
     <form method="get" action="{{ route('admin.roles.index') }}" class="card card-body mb-3">
@@ -50,12 +52,16 @@
                             <td>{{ $role->name }}</td>
                             <td>{{ $role->permissions->pluck('name')->implode(', ') ?: '-' }} <span class="text-muted">({{ $role->permissions_count }})</span></td>
                             <td class="text-end">
-                                <button type="button" class="btn btn-sm btn-outline-secondary btn-role-edit" data-role-name="{{ $role->name }}" data-edit-url="{{ route('admin.roles.edit', $role->id) }}">Editar</button>
-                                <form action="{{ route('admin.roles.destroy', $role->id) }}" method="post" class="d-inline form-role-delete" data-role-name="{{ $role->name }}">
-                                    @csrf
-                                    <input type="hidden" name="justificativa" value="">
-                                    <button class="btn btn-sm btn-outline-danger" type="submit">Excluir</button>
-                                </form>
+                                @can('editar-roles')
+                                    <button type="button" class="btn btn-sm btn-outline-secondary btn-role-edit" data-role-name="{{ $role->name }}" data-edit-url="{{ route('admin.roles.edit', $role->id) }}">Editar</button>
+                                @endcan
+                                @can('excluir-roles')
+                                    <form action="{{ route('admin.roles.destroy', $role->id) }}" method="post" class="d-inline form-role-delete" data-role-name="{{ $role->name }}">
+                                        @csrf
+                                        <input type="hidden" name="justificativa" value="">
+                                        <button class="btn btn-sm btn-outline-danger" type="submit">Excluir</button>
+                                    </form>
+                                @endcan
                             </td>
                         </tr>
                     @empty

@@ -9,16 +9,18 @@
     </div>
 
     <div class="row g-3">
-        <div class="col-md-4">
-            <div class="card h-100">
-                <div class="card-body d-flex flex-column">
-                    <h5 class="card-title">Usuarios</h5>
-                    <p class="text-muted">Gerencie contas e papeis dos usuarios.</p>
-                    <a class="btn btn-outline-primary mt-auto" href="{{ route('admin.users.index') }}">Acessar</a>
+        @can('ver-usuarios')
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Usuarios</h5>
+                        <p class="text-muted">Gerencie contas e papeis dos usuarios.</p>
+                        <a class="btn btn-outline-primary mt-auto" href="{{ route('admin.users.index') }}">Acessar</a>
+                    </div>
                 </div>
             </div>
-        </div>
-        @if(auth()->user()?->hasRole('super-admin'))
+        @endcan
+        @can('ver-roles')
             <div class="col-md-4">
                 <div class="card h-100">
                     <div class="card-body d-flex flex-column">
@@ -28,6 +30,8 @@
                     </div>
                 </div>
             </div>
+        @endcan
+        @if(auth()->user()?->hasRole('super-admin'))
             <div class="col-md-4">
                 <div class="card h-100">
                     <div class="card-body d-flex flex-column">

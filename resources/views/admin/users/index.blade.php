@@ -6,7 +6,9 @@
 <section class="py-4">
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
         <h1 class="mb-0">@include('layouts.cabecalho', ['titulo' => 'Usuarios', 'rota' => 'admin.index'])</h1>
-        <a href="{{ route('admin.users.create') }}" class="btn btn-primary">Novo Usuario</a>
+        @can('criar-usuarios')
+            <a href="{{ route('admin.users.create') }}" class="btn btn-primary">Novo Usuario</a>
+        @endcan
     </div>
 
     <form method="get" action="{{ route('admin.users.index') }}" class="card card-body mb-3">
@@ -59,12 +61,16 @@
                             <td>{{ $user->email }}</td>
                             <td>{{ $user->roles->pluck('name')->implode(', ') ?: '-' }} <span class="text-muted">({{ $user->roles_count }})</span></td>
                             <td class="text-end">
-                                <a href="{{ route('admin.users.edit', $user->id) }}" class="btn btn-sm btn-outline-secondary">Editar</a>
-                                <form action="{{ route('admin.users.destroy', $user->id) }}" method="post" class="d-inline form-delete-with-justificativa" data-entity-name="{{ $user->name }}">
-                                    @csrf
-                                    <input type="hidden" name="justificativa" value="">
-                                    <button class="btn btn-sm btn-outline-danger" type="submit">Excluir</button>
-                                </form>
+                                @can('editar-usuarios')
+                                    <a href="{{ route('admin.users.edit', $user->id) }}" class="btn btn-sm btn-outline-secondary">Editar</a>
+                                @endcan
+                                @can('excluir-usuarios')
+                                    <form action="{{ route('admin.users.destroy', $user->id) }}" method="post" class="d-inline form-delete-with-justificativa" data-entity-name="{{ $user->name }}">
+                                        @csrf
+                                        <input type="hidden" name="justificativa" value="">
+                                        <button class="btn btn-sm btn-outline-danger" type="submit">Excluir</button>
+                                    </form>
+                                @endcan
                             </td>
                         </tr>
                     @empty

@@ -50,28 +50,40 @@ $user = Auth::user();
             </div>
             <div class="offcanvas-body">
                 <ul class="navbar-nav justify-content-start flex-grow-1 pe-3">
-                    <li class="nav-item">
-                        <a class="nav-link active fs-5" aria-current="page" href="/">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active fs-5" aria-current="page" href="{{ route('servicos.index') }}">Serviços</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active fs-5" aria-current="page" href="{{ route('clientes') }}">Clientes</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active fs-5" aria-current="page" href="{{ route('comandas') }}">Ordens de Serviço</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active fs-5" aria-current="page" href="{{ route('financeiro.index') }}">Financeiro</a>
-                    </li>
+                    @can('ver-os')
+                        <li class="nav-item">
+                            <a class="nav-link active fs-5" aria-current="page" href="{{ route('home') }}">Home</a>
+                        </li>
+                    @endcan
+                    @can('ver-servicos')
+                        <li class="nav-item">
+                            <a class="nav-link active fs-5" aria-current="page" href="{{ route('servicos.index') }}">Serviços</a>
+                        </li>
+                    @endcan
+                    @can('ver-clientes')
+                        <li class="nav-item">
+                            <a class="nav-link active fs-5" aria-current="page" href="{{ route('clientes') }}">Clientes</a>
+                        </li>
+                    @endcan
+                    @can('ver-os')
+                        <li class="nav-item">
+                            <a class="nav-link active fs-5" aria-current="page" href="{{ route('comandas') }}">Ordens de Serviço</a>
+                        </li>
+                    @endcan
+                    @can('ver-orcamentos')
+                        <li class="nav-item">
+                            <a class="nav-link active fs-5" aria-current="page" href="{{ route('financeiro.index') }}">Financeiro</a>
+                        </li>
+                    @endcan
                     <li class="nav-item">
                         <a class="nav-link active fs-5" aria-current="page" href="{{ route('perfil.edit') }}">Meu Perfil</a>
                     </li>
-                    @if($user && $user->hasAnyRole(['admin', 'super-admin']))
+                    @can('ver-usuarios')
                         <li class="nav-item">
                             <a class="nav-link active fs-5" aria-current="page" href="{{ route('admin.index') }}">Administracao</a>
                         </li>
+                    @endcan
+                    @if($user && $user->hasAnyRole(['admin', 'super-admin']))
                         <li class="nav-item">
                             <a class="nav-link active fs-5" aria-current="page" href="{{ route('admin.historicos.index') }}">Historicos</a>
                         </li>
