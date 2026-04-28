@@ -23,6 +23,8 @@ use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
+    private const DEFAULT_ROLE = 'atendente_low_trust';
+
     use HasRoles {
         assignRole as protected assignRoleFromSpatie;
         syncRoles as protected syncRolesFromSpatie;
@@ -88,6 +90,22 @@ class User extends Authenticatable implements MustVerifyEmail
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::created(function (self $user): void {
+            if ($user->roles()->exists()) {
+                return;
+            }
+
+            SpatieRole::firstOrCreate([
+                'name' => self::DEFAULT_ROLE,
+                'guard_name' => 'web',
+            ]);
+
+            $user->assignRole(self::DEFAULT_ROLE);
+        });
     }
 
     /**
@@ -184,6 +202,11 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->getRoleNames()
             ->map(fn(string $roleName) => self::ROLE_LEVELS[$roleName] ?? 0)
             ->max() ?? 0;
+    }
+
+    public static function defaultRoleName(): string
+    {
+        return self::DEFAULT_ROLE;
     }
 
     /**

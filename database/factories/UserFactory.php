@@ -88,7 +88,7 @@ class UserFactory extends Factory
                 ]);
             }
 
-            $user->assignRole($roles);
+            $user->syncRoles($roles);
         });
     }
 
@@ -105,6 +105,11 @@ class UserFactory extends Factory
     public function asAtendente(): static
     {
         return $this->withRoles('atendente');
+    }
+
+    public function asAtendenteLowTrust(): static
+    {
+        return $this->withRoles(User::defaultRoleName());
     }
 
     public function asFinanceiro(): static

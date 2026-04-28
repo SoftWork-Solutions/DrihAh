@@ -84,9 +84,15 @@ class UserManagementController extends Controller
 
         $user->sendEmailVerificationNotification();
 
-        $this->ensureCanAssignProtectedRoles($request, $validated['roles'] ?? []);
+        $roles = $validated['roles'] ?? [];
 
-        $user->syncRoles($validated['roles'] ?? []);
+        if ($roles === []) {
+            $roles = [User::defaultRoleName()];
+        }
+
+        $this->ensureCanAssignProtectedRoles($request, $roles);
+
+        $user->syncRoles($roles);
 
         $registrarHistorico->execute([
             'nome_tabela' => 'users',
