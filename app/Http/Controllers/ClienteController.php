@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Cliente;
 use App\Models\Comanda;
-use Illuminate\Container\Attributes\Auth;
 use Illuminate\Http\Request;
 
 class ClienteController extends Controller
@@ -14,6 +13,8 @@ class ClienteController extends Controller
      */
     public function index()
     {
+        $this->authorizePermission('ver-clientes');
+
         $search = request('search');
         $sort = request('sort', 'id');
         $direction = request('direction', 'desc');
@@ -57,6 +58,8 @@ class ClienteController extends Controller
      */
     public function create()
     {
+        $this->authorizePermission('criar-clientes');
+
         return view('clientes.create');
     }
 
@@ -65,6 +68,8 @@ class ClienteController extends Controller
      */
     public function store(Request $request)
     {
+        $this->authorizePermission('criar-clientes');
+
         $request->merge([
             'telefone' => preg_replace('/\D+/', '', (string) $request->input('telefone')),
         ]);
@@ -88,8 +93,7 @@ class ClienteController extends Controller
      */
     public function show(string $id)
     {
-        //
-
+        $this->authorizePermission('ver-clientes');
 
     }
 
@@ -98,7 +102,8 @@ class ClienteController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $this->authorizePermission('editar-clientes');
+
         $cliente = Cliente::findOrFail($id);
         return view('clientes.edit', compact('cliente'));
     }
@@ -108,6 +113,8 @@ class ClienteController extends Controller
      */
     public function update(Request $request, string $id)
     {
+        $this->authorizePermission('editar-clientes');
+
         $request->merge([
             'telefone' => preg_replace('/\D+/', '', (string) $request->input('telefone')),
         ]);
@@ -132,7 +139,8 @@ class ClienteController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $this->authorizePermission('excluir-clientes');
+
         $cliente = Cliente::findOrFail($id);
         $cliente->delete();
 

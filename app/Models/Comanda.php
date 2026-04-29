@@ -50,5 +50,4 @@ class Comanda extends Model
         'preco_final' => 'decimal:2',
         'sinal' => 'decimal:2',
     ];
-
 }

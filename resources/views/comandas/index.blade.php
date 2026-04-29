@@ -34,9 +34,11 @@
 
 <div class="container mt-5 pt-5">
     <h1 class="mb-4">@include('layouts.cabecalho', ['titulo' => 'Lista de Ordens de Serviço', 'rota' => 'home'])</h1>
-    <div class="d-flex justify-content-end mb-3">
-        <a href="{{ route('comandas.create') }}" class="btn btn-primary">Criar Ordem de Serviço</a>
-    </div>
+    @can('criar-os')
+        <div class="d-flex justify-content-end mb-3">
+            <a href="{{ route('comandas.create') }}" class="btn btn-primary">Criar Ordem de Serviço</a>
+        </div>
+    @endcan
 
     <table class="table table-striped table-hover">
         <thead>
@@ -105,13 +107,19 @@
                     <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#detalhesModal-{{ $comanda->id }}">
                         Detalhes
                     </button>
-                    <a href="/pdf/{{ $comanda->id }}" class="btn btn-outline-primary">Exportar</a>
-                    <a href="{{ route('comandas.edit', $comanda->id) }}" class="btn btn-outline-primary p-2">Editar</a>
-
-                  {{-- <button type="button"
-                        onclick="if (confirm('Tem certeza que deseja excluir essa Comanda?')) { window.location.href='/comandas/{{ $comanda->id }}/destroy'; }"
-                        class="btn btn-outline-danger p-2">Excluir
-                    </button> --}}
+                    @can('ver-os')
+                        <a href="/pdf/{{ $comanda->id }}" class="btn btn-outline-primary">Exportar</a>
+                    @endcan
+                    @can('editar-os')
+                        <a href="{{ route('comandas.edit', $comanda->id) }}" class="btn btn-outline-primary p-2">Editar</a>
+                    @endcan
+                    @can('excluir-os')
+                        <form action="{{ route('comandas.destroy', $comanda->id) }}" method="post" class="d-inline form-delete-comanda" data-comanda-id="{{ $comanda->id }}">
+                            @csrf
+                            <input type="hidden" name="justificativa" value="">
+                            <button class="btn btn-outline-danger p-2" type="submit">Excluir</button>
+                        </form>
+                    @endcan
 
                 </td>
             </tr>
@@ -184,4 +192,73 @@
         {{ $comandas->links() }}
     </div>
 </div>
+
+<div class="modal fade" id="deleteComandaJustificativaModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteComandaModalTitle">Confirmar exclusão da OS</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <label for="deleteComandaJustificativaField" class="form-label">Justificativa</label>
+                <textarea id="deleteComandaJustificativaField" class="form-control" rows="4" maxlength="1000" required></textarea>
+                <small id="deleteComandaJustificativaErro" class="text-danger d-none">Preencha a justificativa para continuar.</small>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteComandaWithJustificativa">Confirmar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (() => {
+        let pendingDeleteForm = null;
+        const deleteModalEl = document.getElementById('deleteComandaJustificativaModal');
+        const deleteModal = new bootstrap.Modal(deleteModalEl);
+        const deleteTitle = document.getElementById('deleteComandaModalTitle');
+        const deleteJustificativaField = document.getElementById('deleteComandaJustificativaField');
+        const deleteJustificativaErro = document.getElementById('deleteComandaJustificativaErro');
+
+        document.querySelectorAll('.form-delete-comanda').forEach((form) => {
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+
+                pendingDeleteForm = form;
+                deleteJustificativaField.value = '';
+                deleteJustificativaErro.classList.add('d-none');
+                deleteTitle.textContent = `Confirmar exclusão da OS #${form.dataset.comandaId || ''}`;
+                deleteModal.show();
+            });
+        });
+
+        document.getElementById('confirmDeleteComandaWithJustificativa').addEventListener('click', () => {
+            if (!pendingDeleteForm) {
+                return;
+            }
+
+            const justificativa = (deleteJustificativaField.value || '').trim();
+
+            if (!justificativa) {
+                deleteJustificativaErro.classList.remove('d-none');
+                return;
+            }
+
+            const input = pendingDeleteForm.querySelector('input[name="justificativa"]');
+            if (input) {
+                input.value = justificativa;
+            }
+
+            deleteModal.hide();
+            pendingDeleteForm.submit();
+        });
+
+        deleteModalEl.addEventListener('hidden.bs.modal', () => {
+            pendingDeleteForm = null;
+            deleteJustificativaErro.classList.add('d-none');
+        });
+    })();
+</script>
 @endsection

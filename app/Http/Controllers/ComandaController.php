@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Historico\RegistrarHistoricoAction;
 use App\Models\Comanda;
 use App\Models\Cliente;
 use App\Models\Servico;
@@ -12,6 +13,8 @@ class ComandaController extends Controller
 {
     public function index()
     {
+        $this->authorizePermission('ver-os');
+
         $search = request('search');
         $sort = request('sort', 'created_at');
         $direction = request('direction', 'desc');
@@ -67,6 +70,8 @@ class ComandaController extends Controller
 
     public function entregues()
     {
+        $this->authorizePermission('ver-os');
+
         $search = request('search');
 
         $query = Comanda::query()->where('status', 3);
@@ -96,6 +101,8 @@ class ComandaController extends Controller
 
     public function canceladas()
     {
+        $this->authorizePermission('ver-os');
+
         $search = request('search');
 
         $query = Comanda::query()->where('status', 4);
@@ -125,13 +132,17 @@ class ComandaController extends Controller
 
     public function create()
     {
+        $this->authorizePermission('criar-os');
+
         $clientes = Cliente::orderBy('nome')->get();
         $servicos = Servico::orderBy('nome')->get();
         return view('comandas.create', compact('clientes', 'servicos'));
     }
 
-    public function store(Request $request)
+    public function store(Request $request, RegistrarHistoricoAction $registrarHistorico)
     {
+        $this->authorizePermission('criar-os');
+
         $servicosSanitizados = collect($request->input('servicos', []))
             ->map(function ($item) {
                 return [
@@ -146,6 +157,8 @@ class ComandaController extends Controller
         $request->merge([
             'preco_final' => $this->normalizarValorMonetario($request->input('preco_final')),
             'sinal' => $this->normalizarValorMonetario($request->input('sinal')),
+            'valor_parcela' => $this->normalizarValorMonetario($request->input('valor_parcela')),
+            'quantidade_parcelas' => (int) ($request->input('quantidade_parcelas', 1)),
             'servicos' => $servicosSanitizados,
         ]);
 
@@ -156,8 +169,11 @@ class ComandaController extends Controller
             'servicos.*.valor' => 'required|numeric|min:0',
             'servicos.*.quantidade' => 'nullable|integer|min:1',
             'descricao' => 'nullable|string',
+            'justificativa' => ['required', 'string', 'max:1000', 'regex:/.*\S.*/'],
             'preco_final' => 'nullable|numeric|min:0',
             'sinal' => 'nullable|numeric|min:0',
+            'valor_parcela' => 'nullable|numeric|min:0',
+            'quantidade_parcelas' => 'required_if:tipo_pagamento,Crédito|integer|min:1|max:50',
             'tipo_pagamento' => 'required|string',
             'status' => 'nullable|integer',
         ]);
@@ -180,6 +196,14 @@ class ComandaController extends Controller
 
         $totalCalculado = $this->somarTotalItens($itens);
         $precoFinal = isset($data['preco_final']) ? (float) $data['preco_final'] : $totalCalculado;
+        $sinal = isset($data['sinal']) ? round((float) $data['sinal'], 2) : null;
+        $quantidadeParcelas = $this->normalizarQuantidadeParcelas($data['tipo_pagamento'] ?? null, $data['quantidade_parcelas'] ?? 1);
+
+        if (($data['tipo_pagamento'] ?? null) === 'Crédito' && $quantidadeParcelas === 1) {
+            $sinal = round($precoFinal, 2);
+        }
+
+        $valorParcela = $this->calcularValorParcela((string) $precoFinal, $sinal !== null ? (string) $sinal : null, $data['tipo_pagamento'] ?? null, $quantidadeParcelas);
         $this->validarSinalNaoSuperiorAoTotal($precoFinal, $data['sinal'] ?? null);
         $deveExibirAvisoSinal = $this->sinalAbaixoDeMetade($precoFinal, $data['sinal'] ?? null);
         $servicoPrincipal = $itens[0]['servico_id'] ?? null;
@@ -189,12 +213,25 @@ class ComandaController extends Controller
             'servico_id' => $servicoPrincipal,
             'descricao' => $data['descricao'] ?? null,
             'preco_final' => round($precoFinal, 2),
-            'sinal' => isset($data['sinal']) ? round((float) $data['sinal'], 2) : null,
+            'sinal' => $sinal,
+            'valor_parcela' => $valorParcela,
+            'quantidade_parcelas' => $quantidadeParcelas,
             'tipo_pagamento' => $data['tipo_pagamento'] ?? null,
             'status' => $data['status'] ?? null,
         ]);
 
         $comanda->itens()->createMany($itens);
+
+        $registrarHistorico->execute([
+            'nome_tabela' => 'comandas',
+            'tipo_acao' => 'create',
+            'descricao' => 'Criacao de ordem de servico',
+            'user_id' => (int) $request->user()?->id,
+            'user_nome' => (string) ($request->user()?->name ?? 'Sistema'),
+            'registro' => $this->historicoSnapshot($comanda),
+            'anterior' => null,
+            'justificativa' => $data['justificativa'] ?? null,
+        ]);
 
         $redirect = redirect('/comandas')->with("msg", "Comanda criada com sucesso.");
 
@@ -207,6 +244,8 @@ class ComandaController extends Controller
 
     public function edit(string $id)
     {
+        $this->authorizePermission('editar-os');
+
         $comanda = Comanda::with('itens')->findOrFail($id);
         $clientes = Cliente::orderBy('nome')->get();
         $servicos = Servico::orderBy('nome')->get();
@@ -234,9 +273,12 @@ class ComandaController extends Controller
         return view('comandas.edit', compact('comanda', 'clientes', 'servicos', 'itensParaFormulario'));
     }
 
-    public function update(Request $request, string $id)
+    public function update(Request $request, string $id, RegistrarHistoricoAction $registrarHistorico)
     {
+        $this->authorizePermission('editar-os');
+
         $comanda = Comanda::findOrFail($id);
+        $anterior = $this->historicoSnapshot($comanda);
 
         $servicosSanitizados = collect($request->input('servicos', []))
             ->map(function ($item) {
@@ -252,6 +294,8 @@ class ComandaController extends Controller
         $request->merge([
             'preco_final' => $this->normalizarValorMonetario($request->input('preco_final')),
             'sinal' => $this->normalizarValorMonetario($request->input('sinal')),
+            'valor_parcela' => $this->normalizarValorMonetario($request->input('valor_parcela')),
+            'quantidade_parcelas' => (int) ($request->input('quantidade_parcelas', 1)),
             'servicos' => $servicosSanitizados,
         ]);
 
@@ -262,8 +306,11 @@ class ComandaController extends Controller
             'servicos.*.valor' => 'required|numeric|min:0',
             'servicos.*.quantidade' => 'nullable|integer|min:1',
             'descricao' => 'nullable|string',
+            'justificativa' => ['required', 'string', 'max:1000', 'regex:/.*\S.*/'],
             'preco_final' => 'nullable|numeric|min:0',
             'sinal' => 'nullable|numeric|min:0',
+            'valor_parcela' => 'nullable|numeric|min:0',
+            'quantidade_parcelas' => 'required_if:tipo_pagamento,Crédito|integer|min:1|max:50',
             'tipo_pagamento' => 'required|string',
             'status' => 'nullable|integer',
         ]);
@@ -286,6 +333,14 @@ class ComandaController extends Controller
 
         $totalCalculado = $this->somarTotalItens($itens);
         $precoFinal = isset($data['preco_final']) ? (float) $data['preco_final'] : $totalCalculado;
+        $sinal = isset($data['sinal']) ? round((float) $data['sinal'], 2) : null;
+        $quantidadeParcelas = $this->normalizarQuantidadeParcelas($data['tipo_pagamento'] ?? null, $data['quantidade_parcelas'] ?? 1);
+
+        if (($data['tipo_pagamento'] ?? null) === 'Crédito' && $quantidadeParcelas === 1) {
+            $sinal = round($precoFinal, 2);
+        }
+
+        $valorParcela = $this->calcularValorParcela((string) $precoFinal, $sinal !== null ? (string) $sinal : null, $data['tipo_pagamento'] ?? null, $quantidadeParcelas);
         $this->validarSinalNaoSuperiorAoTotal($precoFinal, $data['sinal'] ?? null);
         $deveExibirAvisoSinal = $this->sinalAbaixoDeMetade($precoFinal, $data['sinal'] ?? null);
         $servicoPrincipal = $itens[0]['servico_id'] ?? null;
@@ -295,13 +350,26 @@ class ComandaController extends Controller
             'servico_id' => $servicoPrincipal,
             'descricao' => $data['descricao'] ?? null,
             'preco_final' => round($precoFinal, 2),
-            'sinal' => isset($data['sinal']) ? round((float) $data['sinal'], 2) : null,
+            'sinal' => $sinal,
+            'valor_parcela' => $valorParcela,
+            'quantidade_parcelas' => $quantidadeParcelas,
             'tipo_pagamento' => $data['tipo_pagamento'] ?? null,
             'status' => $data['status'] ?? null,
         ]);
 
         $comanda->itens()->delete();
         $comanda->itens()->createMany($itens);
+
+        $registrarHistorico->execute([
+            'nome_tabela' => 'comandas',
+            'tipo_acao' => 'update',
+            'descricao' => 'Atualizacao de ordem de servico',
+            'user_id' => (int) $request->user()?->id,
+            'user_nome' => (string) ($request->user()?->name ?? 'Sistema'),
+            'registro' => $this->historicoSnapshot($comanda),
+            'anterior' => $anterior,
+            'justificativa' => $data['justificativa'],
+        ]);
 
         $redirect = redirect('/comandas')->with("msg", "Comanda atualizado com sucesso.");
 
@@ -312,11 +380,38 @@ class ComandaController extends Controller
         return $redirect;
     }
 
-    public function destroy(string $id)
+    public function destroy(Request $request, string $id, RegistrarHistoricoAction $registrarHistorico)
     {
+        $this->authorizePermission('excluir-os');
+
+        $validated = $request->validate([
+            'justificativa' => ['required', 'string', 'max:1000', 'regex:/.*\S.*/'],
+        ]);
+
         $comanda = Comanda::findOrFail($id);
+        $anterior = $this->historicoSnapshot($comanda);
         $comanda->delete();
+
+        $registrarHistorico->execute([
+            'nome_tabela' => 'comandas',
+            'tipo_acao' => 'delete',
+            'descricao' => 'Exclusao de ordem de servico',
+            'user_id' => (int) $request->user()?->id,
+            'user_nome' => (string) ($request->user()?->name ?? 'Sistema'),
+            'registro' => null,
+            'anterior' => $anterior,
+            'justificativa' => $validated['justificativa'],
+        ]);
+
         return redirect('/comandas')->with("msg", "Comanda excluida com sucesso.");
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function historicoSnapshot(Comanda $comanda): array
+    {
+        return $comanda->fresh(['cliente', 'servico', 'itens'])?->toArray() ?? $comanda->toArray();
     }
 
     private function somarTotalItens(array $itens): float
@@ -377,6 +472,44 @@ class ComandaController extends Controller
         return $valorTotal > 0 && $valorSinal > 0 && $valorSinal < ($valorTotal / 2);
     }
 
+    private function calcularValorParcela(?string $precoFinal, ?string $sinal, ?string $tipoPagamento, int $quantidadeParcelas): float
+    {
+        $valorTotal = $this->normalizarValorMonetario($precoFinal);
+        $valorSinal = $this->normalizarValorMonetario($sinal);
+        $saldo = max($valorTotal - $valorSinal, 0);
+
+        if ($tipoPagamento !== 'Crédito') {
+            return round($saldo, 2);
+        }
+
+        if ($quantidadeParcelas === 1) {
+            return 0.0;
+        }
+
+        $divisor = max($quantidadeParcelas - 1, 1);
+
+        return round($saldo / $divisor, 2);
+    }
+
+    private function normalizarQuantidadeParcelas(?string $tipoPagamento, $quantidadeParcelas): int
+    {
+        if ($tipoPagamento !== 'Crédito') {
+            return 1;
+        }
+
+        $quantidade = (int) $quantidadeParcelas;
+
+        if ($quantidade < 1) {
+            return 1;
+        }
+
+        if ($quantidade > 50) {
+            return 50;
+        }
+
+        return $quantidade;
+    }
+
     private function adicionarFiltroSemAcento($query, string $coluna, string $termo): void
     {
         if ($termo === '') {
@@ -390,11 +523,31 @@ class ComandaController extends Controller
     {
         $expressao = "LOWER($coluna)";
         $mapa = [
-            'á' => 'a', 'à' => 'a', 'ã' => 'a', 'â' => 'a', 'ä' => 'a',
-            'é' => 'e', 'è' => 'e', 'ẽ' => 'e', 'ê' => 'e', 'ë' => 'e',
-            'í' => 'i', 'ì' => 'i', 'ĩ' => 'i', 'î' => 'i', 'ï' => 'i',
-            'ó' => 'o', 'ò' => 'o', 'õ' => 'o', 'ô' => 'o', 'ö' => 'o',
-            'ú' => 'u', 'ù' => 'u', 'ũ' => 'u', 'û' => 'u', 'ü' => 'u',
+            'á' => 'a',
+            'à' => 'a',
+            'ã' => 'a',
+            'â' => 'a',
+            'ä' => 'a',
+            'é' => 'e',
+            'è' => 'e',
+            'ẽ' => 'e',
+            'ê' => 'e',
+            'ë' => 'e',
+            'í' => 'i',
+            'ì' => 'i',
+            'ĩ' => 'i',
+            'î' => 'i',
+            'ï' => 'i',
+            'ó' => 'o',
+            'ò' => 'o',
+            'õ' => 'o',
+            'ô' => 'o',
+            'ö' => 'o',
+            'ú' => 'u',
+            'ù' => 'u',
+            'ũ' => 'u',
+            'û' => 'u',
+            'ü' => 'u',
             'ç' => 'c',
         ];
 
@@ -414,11 +567,31 @@ class ComandaController extends Controller
     {
         $texto = mb_strtolower(trim($texto), 'UTF-8');
         return strtr($texto, [
-            'á' => 'a', 'à' => 'a', 'ã' => 'a', 'â' => 'a', 'ä' => 'a',
-            'é' => 'e', 'è' => 'e', 'ẽ' => 'e', 'ê' => 'e', 'ë' => 'e',
-            'í' => 'i', 'ì' => 'i', 'ĩ' => 'i', 'î' => 'i', 'ï' => 'i',
-            'ó' => 'o', 'ò' => 'o', 'õ' => 'o', 'ô' => 'o', 'ö' => 'o',
-            'ú' => 'u', 'ù' => 'u', 'ũ' => 'u', 'û' => 'u', 'ü' => 'u',
+            'á' => 'a',
+            'à' => 'a',
+            'ã' => 'a',
+            'â' => 'a',
+            'ä' => 'a',
+            'é' => 'e',
+            'è' => 'e',
+            'ẽ' => 'e',
+            'ê' => 'e',
+            'ë' => 'e',
+            'í' => 'i',
+            'ì' => 'i',
+            'ĩ' => 'i',
+            'î' => 'i',
+            'ï' => 'i',
+            'ó' => 'o',
+            'ò' => 'o',
+            'õ' => 'o',
+            'ô' => 'o',
+            'ö' => 'o',
+            'ú' => 'u',
+            'ù' => 'u',
+            'ũ' => 'u',
+            'û' => 'u',
+            'ü' => 'u',
             'ç' => 'c',
         ]);
     }
