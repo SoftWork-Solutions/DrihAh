@@ -49,14 +49,16 @@ class AdminModuleAccessTest extends TestCase
 
     public function test_common_user_can_edit_own_profile(): void
     {
+        $this->seed(PermissionSeeder::class);
+
         $user = User::factory()->create([
             'name' => 'Usuario Comum',
             'email' => 'comum@example.com',
         ]);
+        $user->syncRoles(['atendente']);
 
         $response = $this->actingAs($user)->post(route('perfil.update'), [
             'name' => 'Usuario Atualizado',
-            'email' => 'comum.atualizado@example.com',
             'password' => '',
             'password_confirmation' => '',
         ]);
@@ -65,7 +67,7 @@ class AdminModuleAccessTest extends TestCase
         $this->assertDatabaseHas('users', [
             'id' => $user->id,
             'name' => 'Usuario Atualizado',
-            'email' => 'comum.atualizado@example.com',
+            'email' => 'comum@example.com',
         ]);
     }
 

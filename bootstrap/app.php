@@ -25,10 +25,10 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (AuthorizationException $exception, $request) {
-            return response()->view('errors.404', [], 404);
+            return response('Forbidden', 403);
         });
 
         $exceptions->render(function (UnauthorizedException $exception, $request) {
-            return response()->view('errors.404', [], 404);
+            return response('Forbidden', 403);
         });
     })->create();

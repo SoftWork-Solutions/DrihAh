@@ -84,6 +84,7 @@ class PermissionSeeder extends Seeder
             'criar-os',
             'editar-os',
             'excluir-os',
+            'ver-usuarios',
         ]);
 
         $atendente->syncPermissions([
