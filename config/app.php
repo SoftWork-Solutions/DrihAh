@@ -99,18 +99,11 @@ return [
 
     'key' => env('APP_KEY'),
 
-    'paths' => [
-        resource_path('views'),
-    ],
-
-    'compiled' => env('VIEW_COMPILED_PATH', storage_path('framework/views')),
-
     'previous_keys' => [
         ...array_filter(
             explode(',', (string) env('APP_PREVIOUS_KEYS', ''))
         ),
     ],
-
     /*
     |--------------------------------------------------------------------------
     | Maintenance Mode Driver
