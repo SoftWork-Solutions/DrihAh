@@ -169,7 +169,7 @@ class ComandaController extends Controller
             'servicos.*.valor' => 'required|numeric|min:0',
             'servicos.*.quantidade' => 'nullable|integer|min:1',
             'descricao' => 'nullable|string',
-            'justificativa' => ['required', 'string', 'max:1000', 'regex:/.*\S.*/'],
+            'justificativa' => 'nullable|string|max:1000',
             'preco_final' => 'nullable|numeric|min:0',
             'sinal' => 'nullable|numeric|min:0',
             'valor_parcela' => 'nullable|numeric|min:0',
