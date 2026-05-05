@@ -28,43 +28,55 @@ $user = Auth::user();
 
             <div class="col">
                 @php $pendentes = $comandas->where('status', 1); @endphp
-                <div id="comandasScroller" class="horizontal-scroll d-flex gap-3 overflow-auto px-2">
-                    @if ($pendentes->isEmpty())
-                    <div class="card border border-black flex-shrink-0" style="width: 18rem; height: 18rem;">
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title">
-                                Não há ordens de serviço do tipo
-                            </h5>
-                            <span class="badge bg-warning p-2 fs-6">Pendente</span>
-                            <p class="card-text">
-                                Por enquanto não há ordens de serviço pendentes.
-                            </p>
-                            @can('criar-os')
-                                <a href="{{ route('comandas.create') }}" class="btn btn-primary align-self-end mt-auto">Criar OS</a>
-                            @endcan
+                <div class="position-relative">
+                    <button class="btn btn-outline-secondary scroll-btn position-absolute top-50 start-0 translate-middle-y z-1 rounded-circle shadow"
+                            style="width:2.5rem;height:2.5rem;padding:0;"
+                            onclick="scrollCarousel('scrollerPendentes', -320)" aria-label="Anterior">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div id="scrollerPendentes" class="horizontal-scroll d-flex gap-3 overflow-auto px-5" style="scroll-behavior:smooth;">
+                        @if ($pendentes->isEmpty())
+                        <div class="card border border-black flex-shrink-0" style="width: 18rem; height: 18rem;">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">
+                                    Não há ordens de serviço do tipo
+                                </h5>
+                                <span class="badge bg-warning p-2 fs-6">Pendente</span>
+                                <p class="card-text">
+                                    Por enquanto não há ordens de serviço pendentes.
+                                </p>
+                                @can('criar-os')
+                                    <a href="{{ route('comandas.create') }}" class="btn btn-primary align-self-end mt-auto">Criar OS</a>
+                                @endcan
+                            </div>
                         </div>
-                    </div>
-                    @else
-                    @foreach ($pendentes as $comanda)
-                    <div class="card border border-black flex-shrink-0" style="width: 18rem; height: auto; min-height: 18rem;">
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title">
-                                OS #{{ $comanda->id }}
-                            </h5>
-                            <h5 class="card-title">
-                                Cliente: {{ $comanda->cliente->nome }}
-                            </h5>
-                            <span class="badge bg-warning p-2 fs-6">Pendente</span>
-                              <p class="card-text">Telefone: {{ $comanda->cliente->telefone }}</p>
-                            <p class="card-text">Criação do Pedido: {{ $comanda->created_at->format('d/m/Y') }}</p>
-                            <p class="card-text">
-                                {{ $comanda->descricao ?? 'Não há descrição para essa OS.' }}
-                            </p>
-                            <a href="comandas?search={{ $comanda->id }}" class="btn btn-primary align-self-end mt-auto">Visualizar OS #{{ $comanda->id }}</a>
+                        @else
+                        @foreach ($pendentes as $comanda)
+                        <div class="card border border-black flex-shrink-0" style="width: 18rem; height: auto; min-height: 18rem;">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">
+                                    OS #{{ $comanda->id }}
+                                </h5>
+                                <h5 class="card-title">
+                                    Cliente: {{ $comanda->cliente->nome }}
+                                </h5>
+                                <span class="badge bg-warning p-2 fs-6">Pendente</span>
+                                <p class="card-text">Telefone: {{ $comanda->cliente->telefone }}</p>
+                                <p class="card-text">Criação do Pedido: {{ $comanda->created_at->format('d/m/Y') }}</p>
+                                <p class="card-text">
+                                    {{ $comanda->descricao ?? 'Não há descrição para essa OS.' }}
+                                </p>
+                                <a href="comandas?search={{ $comanda->id }}" class="btn btn-primary align-self-end mt-auto">Visualizar OS #{{ $comanda->id }}</a>
+                            </div>
                         </div>
+                        @endforeach
+                        @endif
                     </div>
-                    @endforeach
-                    @endif
+                    <button class="btn btn-outline-secondary scroll-btn position-absolute top-50 end-0 translate-middle-y z-1 rounded-circle shadow"
+                            style="width:2.5rem;height:2.5rem;padding:0;"
+                            onclick="scrollCarousel('scrollerPendentes', 320)" aria-label="Próximo">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
                 </div>
             </div>
 
@@ -77,49 +89,67 @@ $user = Auth::user();
             <span class="badge bg-success p-2 fs-5">Finalizado</span>
             <div class="col">
                 @php $finalizadas = $comandas->where('status', 2); @endphp
-                <div id="comandasScroller" class="horizontal-scroll d-flex gap-3 overflow-auto px-2">
-                    @if ($finalizadas->isEmpty())
-                    <div class="card border border-black flex-shrink-0" style="width: 18rem; height: 18rem;">
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title">
-                                Não há ordens de serviço do tipo
-                            </h5>
-                            <span class="badge bg-success p-2 fs-6">Finalizado</span>
-                            <p class="card-text">
-                                Por enquanto não há ordens de serviço finalizadas.
-                            </p>
-                            @can('criar-os')
-                                <a href="{{ route('comandas.create') }}" class="btn btn-primary align-self-end mt-auto">Criar OS</a>
-                            @endcan
+                <div class="position-relative">
+                    <button class="btn btn-outline-secondary scroll-btn position-absolute top-50 start-0 translate-middle-y z-1 rounded-circle shadow"
+                            style="width:2.5rem;height:2.5rem;padding:0;"
+                            onclick="scrollCarousel('scrollerFinalizadas', -320)" aria-label="Anterior">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div id="scrollerFinalizadas" class="horizontal-scroll d-flex gap-3 overflow-auto px-5" style="scroll-behavior:smooth;">
+                        @if ($finalizadas->isEmpty())
+                        <div class="card border border-black flex-shrink-0" style="width: 18rem; height: 18rem;">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">
+                                    Não há ordens de serviço do tipo
+                                </h5>
+                                <span class="badge bg-success p-2 fs-6">Finalizado</span>
+                                <p class="card-text">
+                                    Por enquanto não há ordens de serviço finalizadas.
+                                </p>
+                                @can('criar-os')
+                                    <a href="{{ route('comandas.create') }}" class="btn btn-primary align-self-end mt-auto">Criar OS</a>
+                                @endcan
+                            </div>
                         </div>
-                    </div>
-                    @else
-                    @foreach ($finalizadas as $comanda)
-                    <div class="card border border-black flex-shrink-0" style="width: 18rem; height: auto; min-height: 18rem;">
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title">
-                                OS #{{ $comanda->id }}
-                            </h5>
-                            <h5 class="card-title">
-                                Cliente: {{ $comanda->cliente->nome }}
-                            </h5>
-                            <span class="badge bg-success p-2 fs-6">Finalizado</span>
-                            <p class="card-text">Telefone: {{ $comanda->cliente->telefone }}</p>
-                            <p class="card-text">Criação do Pedido: {{ $comanda->created_at->format('d/m/Y') }}</p>
-                            <p class="card-text">
-                                {{ $comanda->descricao ?? 'Não há descrição para essa OS.' }}
-                            </p>
-                            <a href="comandas?search={{ $comanda->id }}" class="btn btn-primary align-self-end mt-auto">Visualizar OS #{{ $comanda->id }}</a>
+                        @else
+                        @foreach ($finalizadas as $comanda)
+                        <div class="card border border-black flex-shrink-0" style="width: 18rem; height: auto; min-height: 18rem;">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">
+                                    OS #{{ $comanda->id }}
+                                </h5>
+                                <h5 class="card-title">
+                                    Cliente: {{ $comanda->cliente->nome }}
+                                </h5>
+                                <span class="badge bg-success p-2 fs-6">Finalizado</span>
+                                <p class="card-text">Telefone: {{ $comanda->cliente->telefone }}</p>
+                                <p class="card-text">Criação do Pedido: {{ $comanda->created_at->format('d/m/Y') }}</p>
+                                <p class="card-text">
+                                    {{ $comanda->descricao ?? 'Não há descrição para essa OS.' }}
+                                </p>
+                                <a href="comandas?search={{ $comanda->id }}" class="btn btn-primary align-self-end mt-auto">Visualizar OS #{{ $comanda->id }}</a>
+                            </div>
                         </div>
+                        @endforeach
+                        @endif
                     </div>
-
-                    @endforeach
-                    @endif
+                    <button class="btn btn-outline-secondary scroll-btn position-absolute top-50 end-0 translate-middle-y z-1 rounded-circle shadow"
+                            style="width:2.5rem;height:2.5rem;padding:0;"
+                            onclick="scrollCarousel('scrollerFinalizadas', 320)" aria-label="Próximo">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
                 </div>
             </div>
 
         </div>
     </div>
+
+    <script>
+        function scrollCarousel(id, amount) {
+            const el = document.getElementById(id);
+            if (el) el.scrollBy({ left: amount, behavior: 'smooth' });
+        }
+    </script>
     <p >
         Caso não tenha localizado a OS desejada acima, verifique se ela já foi entregue ou se foi cancelada.
     </p>
