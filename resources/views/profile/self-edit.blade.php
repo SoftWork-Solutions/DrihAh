@@ -15,7 +15,7 @@
                 <small class="text-muted">Formatos aceitos: JPG, JPEG ou PNG (maximo 1MB).</small>
             </div>
             <div class="col-md-6 d-flex align-items-end">
-                <img src="{{ $user->profile_photo_url }}" alt="Foto atual" class="rounded" width="72" height="72">
+                <img src="{{ $user->profile_photo_url }}" alt="Foto atual" class="rounded" width="200" height="150">
             </div>
             <div class="col-12">
                 @if($user->profile_photo_path)
