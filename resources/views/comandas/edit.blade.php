@@ -7,9 +7,10 @@
 <div class="container mt-5 pt-5">
     <h1 class="mb-4">@include('layouts.cabecalho', ['titulo' => 'Editar Ordem de Serviço', 'rota' => 'comandas'])</h1>
 
-    <form action="{{ route('comandas.update', $comanda) }}" method="POST">
+    <form action="{{ route('comandas.update', $comanda) }}" method="POST" id="comandaEditForm">
         @csrf
         @method('POST')
+        <input type="hidden" name="justificativa" id="editJustificativaInput" value="{{ old('justificativa') }}">
 
         <div class="mb-3">
             <label class="form-label">Cliente</label>
@@ -78,6 +79,31 @@
             @enderror
         </div>
 
+        <div class="mb-3" id="quantidade_parcelas_group" style="display: none;">
+            <label class="form-label">Quantidade de Parcelas</label>
+            <input
+                id="quantidade_parcelas"
+                name="quantidade_parcelas"
+                type="number"
+                min="1"
+                max="50"
+                step="1"
+                value="{{ old('quantidade_parcelas', $comanda->quantidade_parcelas ?? 1) }}"
+                class="form-control {{ $errors->has('quantidade_parcelas') ? 'is-invalid' : '' }}">
+            @error('quantidade_parcelas')
+            <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-3" id="valor_parcela_group" style="display: none;">
+            <label class="form-label">Valor da Parcela</label>
+            <input id="valor_parcela" name="valor_parcela" class="form-control {{ $errors->has('valor_parcela') ? 'is-invalid' : '' }}" type="text"
+                inputmode="numeric" value="{{ 'R$ ' . number_format((float) $comanda->valor_parcela, 2, ',', '.') }}" readonly>
+            @error('valor_parcela')
+            <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
         <div class="mb-3">
             <label class="form-label">Status</label>
             <select name="status" id="status" class="form-select" required>
@@ -97,10 +123,30 @@
             <textarea name="descricao" class="form-control rounded" rows="3">{{ $comanda->descricao }}</textarea>
         </div>
 
-        <button class="btn btn-primary">Atualizar</button>
+        <button class="btn btn-primary" type="button" id="openEditJustificativaModal">Atualizar</button>
         <a href="/comandas" class="btn btn-danger">Cancelar</a>
 
     </form>
+</div>
+
+<div class="modal fade" id="editJustificativaModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirmar atualização da OS</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <label for="editJustificativaModalField" class="form-label">Justificativa</label>
+                <textarea id="editJustificativaModalField" class="form-control" rows="4" maxlength="1000" required>{{ old('justificativa') }}</textarea>
+                <small id="editJustificativaErro" class="text-danger d-none">Preencha a justificativa para continuar.</small>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="confirmEditWithJustificativa">Confirmar</button>
+            </div>
+        </div>
+    </div>
 </div>
 
 
@@ -124,8 +170,18 @@
     const precoFinalInput = document.getElementById('preco_final');
     const precoFinalManual = document.getElementById('preco_final_manual');
     const sinalInput = document.getElementById('sinal');
+    const tipoPagamentoInput = document.getElementById('tipo_pagamento');
+    const quantidadeParcelasInput = document.getElementById('quantidade_parcelas');
+    const quantidadeParcelasGroup = document.getElementById('quantidade_parcelas_group');
+    const valorParcelaGroup = document.getElementById('valor_parcela_group');
+    const valorParcelaInput = document.getElementById('valor_parcela');
     const sinalWarning = document.getElementById('sinal-warning');
     const sinalError = document.getElementById('sinal-error');
+    const comandaEditForm = document.getElementById('comandaEditForm');
+    const editJustificativaInput = document.getElementById('editJustificativaInput');
+    const editJustificativaModalField = document.getElementById('editJustificativaModalField');
+    const editJustificativaErro = document.getElementById('editJustificativaErro');
+    const editJustificativaModal = new bootstrap.Modal(document.getElementById('editJustificativaModal'));
 
     const fmt = new Intl.NumberFormat('pt-BR', {
         style: 'currency',
@@ -156,7 +212,62 @@
 
     const formatMoney = (value) => fmt.format(value || 0);
 
+    const isCreditoUmaParcela = () => (
+        tipoPagamentoInput.value === 'Crédito' && Number(quantidadeParcelasInput.value || 1) === 1
+    );
+
+    const aplicarRegraSinalCreditoUmaParcela = () => {
+        if (tipoPagamentoInput.value === 'Crédito') {
+            const total = parseMoney(precoFinalInput.value);
+            if (isCreditoUmaParcela()) {
+                sinalInput.value = formatMoney(total);
+                sinalInput.readOnly = true;
+                sinalInput.classList.add('bg-light');
+                return;
+            }
+
+            if (sinalInput.readOnly) {
+                sinalInput.value = formatMoney(total / 2);
+            }
+
+            sinalInput.readOnly = false;
+            sinalInput.classList.remove('bg-light');
+            return;
+        }
+
+        sinalInput.readOnly = false;
+        sinalInput.classList.remove('bg-light');
+    };
+
+    const atualizarValorParcela = () => {
+        const total = parseMoney(precoFinalInput.value);
+        const sinal = parseMoney(sinalInput.value);
+        const saldo = Math.max(total - sinal, 0);
+        let valorParcela = saldo;
+
+        if (tipoPagamentoInput.value === 'Crédito') {
+            const quantidade = Math.min(50, Math.max(1, Number(quantidadeParcelasInput.value || 1)));
+            quantidadeParcelasInput.value = String(quantidade);
+            const divisor = Math.max(quantidade - 1, 1);
+            valorParcela = saldo / divisor;
+        }
+
+        valorParcelaInput.value = formatMoney(valorParcela);
+    };
+
+    const atualizarVisibilidadeParcelas = () => {
+        const isCredito = tipoPagamentoInput.value === 'Crédito';
+        quantidadeParcelasGroup.style.display = isCredito ? '' : 'none';
+        valorParcelaGroup.style.display = isCredito ? '' : 'none';
+
+        if (!isCredito) {
+            quantidadeParcelasInput.value = '1';
+        }
+    };
+
     const atualizarMensagensSinal = () => {
+        aplicarRegraSinalCreditoUmaParcela();
+
         const total = parseMoney(precoFinalInput.value);
         const sinal = parseMoney(sinalInput.value);
         const metade = total / 2;
@@ -177,6 +288,7 @@
         sinalError.classList.toggle('d-none', mensagemErro === '');
 
         sinalInput.setCustomValidity(mensagemErro);
+        atualizarValorParcela();
     };
 
     const applyMoneyMask = (input) => {
@@ -354,6 +466,36 @@
         atualizarMensagensSinal();
     });
 
+    tipoPagamentoInput.addEventListener('change', () => {
+        atualizarVisibilidadeParcelas();
+        atualizarMensagensSinal();
+    });
+
+    quantidadeParcelasInput.addEventListener('input', () => {
+        const quantidade = Math.min(50, Math.max(1, Number(quantidadeParcelasInput.value || 1)));
+        quantidadeParcelasInput.value = String(quantidade);
+        atualizarMensagensSinal();
+    });
+
+    atualizarVisibilidadeParcelas();
     atualizarMensagensSinal();
+
+    document.getElementById('openEditJustificativaModal').addEventListener('click', () => {
+        editJustificativaErro.classList.add('d-none');
+        editJustificativaModal.show();
+    });
+
+    document.getElementById('confirmEditWithJustificativa').addEventListener('click', () => {
+        const justificativa = (editJustificativaModalField.value || '').trim();
+
+        if (!justificativa) {
+            editJustificativaErro.classList.remove('d-none');
+            return;
+        }
+
+        editJustificativaInput.value = justificativa;
+        editJustificativaModal.hide();
+        comandaEditForm.submit();
+    });
 </script>
 @endsection

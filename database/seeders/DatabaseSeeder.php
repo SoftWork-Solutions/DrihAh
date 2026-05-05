@@ -16,17 +16,20 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'name' => 'Admin User',
+            'email' => 'admin@admin.com',
         ]);
 
-        User::factory(5)->create();
+        User::factory(10)->create();
 
         $this->call([
             ServicoSeeder::class,
             ClienteSeeder::class,
             ComandaSeeder::class,
             EntradaSeeder::class,
+            FinanceiroSeeder::class,
+
+            PermissionSeeder::class,
         ]);
     }
 }
