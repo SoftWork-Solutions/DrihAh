@@ -165,10 +165,10 @@ Route::group(['middleware' => ['auth']], function () {
                 Route::get('/', 'index')->name('financeiro.recebimentos_recorrentes.index')->middleware('permission:ver-orcamentos');
                 Route::get('/create', 'create')->name('financeiro.recebimentos_recorrentes.create')->middleware('permission:criar-orcamentos');
                 Route::post('/', 'store')->name('financeiro.recebimentos_recorrentes.store')->middleware('permission:criar-orcamentos');
-                Route::get('/{recebimentos_recorrente}', 'show')->name('financeiro.recebimentos_recorrentes.show')->middleware('permission:ver-orcamentos');
-                Route::get('/{recebimentos_recorrente}/edit', 'edit')->name('financeiro.recebimentos_recorrentes.edit')->middleware('permission:editar-orcamentos');
-                Route::match(['put', 'patch'], '/{recebimentos_recorrente}', 'update')->name('financeiro.recebimentos_recorrentes.update')->middleware('permission:editar-orcamentos');
-                Route::delete('/{recebimentos_recorrente}', 'destroy')->name('financeiro.recebimentos_recorrentes.destroy')->middleware('permission:excluir-orcamentos');
+                Route::get('/{recebimento_recorrente}', 'show')->name('financeiro.recebimentos_recorrentes.show')->middleware('permission:ver-orcamentos');
+                Route::get('/{recebimento_recorrente}/edit', 'edit')->name('financeiro.recebimentos_recorrentes.edit')->middleware('permission:editar-orcamentos');
+                Route::match(['put', 'patch'], '/{recebimento_recorrente}', 'update')->name('financeiro.recebimentos_recorrentes.update')->middleware('permission:editar-orcamentos');
+                Route::delete('/{recebimento_recorrente}', 'destroy')->name('financeiro.recebimentos_recorrentes.destroy')->middleware('permission:excluir-orcamentos');
             });
 
             Route::controller(RecebimentosController::class)->prefix('recebimentos')->group(function () {

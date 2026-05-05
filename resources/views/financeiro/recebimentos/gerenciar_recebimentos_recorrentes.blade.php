@@ -5,9 +5,9 @@
 @section('content')
 <section class="py-4">
     <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
-        <h1 class="mb-0"> @include('layouts.cabecalho', ['titulo' => 'Gerenciar Recebimentos Recorrentes', 'rota' => 'financeiro.recebimentos_recorrentes'])</h1>
+        <h1 class="mb-0"> @include('layouts.cabecalho', ['titulo' => 'Gerenciar Recebimentos Recorrentes', 'rota' => 'financeiro.recebimentos_recorrentes.index'])</h1>
 
-                <a href="{{ route('financeiro.recebimentos_recorrentes') }}" class="btn btn-outline-secondary">Voltar</a>
+                <a href="{{ route('financeiro.recebimentos_recorrentes.index') }}" class="btn btn-outline-secondary">Voltar</a>
     </div>
 
     <div class="card">

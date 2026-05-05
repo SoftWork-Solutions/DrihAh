@@ -29,11 +29,11 @@
                         <div class="col-md-6">
                             <p class="mb-2">
                                 <strong>Criado em:</strong> 
-                                <span>{{ $recebimentoRecorrente->created_at->format('d/m/Y às H:i') }}</span>
+                                <span>{{ optional($recebimentoRecorrente->created_at)->format('d/m/Y às H:i') ?? 'N/A' }}</span>
                             </p>
                             <p class="mb-2">
                                 <strong>Atualizado em:</strong> 
-                                <span>{{ $recebimentoRecorrente->updated_at->format('d/m/Y às H:i') }}</span>
+                                <span>{{ optional($recebimentoRecorrente->updated_at)->format('d/m/Y às H:i') ?? 'N/A' }}</span>
                             </p>
                         </div>
                     </div>
@@ -86,12 +86,12 @@
                 </div>
                 <div class="card-footer bg-light d-flex gap-2">
                     @can('editar-orcamentos')
-                        <a href="{{ route('financeiro.recebimentos_recorrentes.edit', $recebimentoRecorrente) }}" class="btn btn-warning">
+                        <a href="{{ route('financeiro.recebimentos_recorrentes.edit', ['recebimento_recorrente' => $recebimentoRecorrente->getKey()]) }}" class="btn btn-warning">
                             <i class="fas fa-edit"></i> Editar
                         </a>
                     @endcan
                     @can('excluir-orcamentos')
-                        <form action="{{ route('financeiro.recebimentos_recorrentes.destroy', $recebimentoRecorrente) }}" method="POST" style="display:inline;" onsubmit="return confirm('Confirmar exclusão?')">
+                        <form action="{{ route('financeiro.recebimentos_recorrentes.destroy', ['recebimento_recorrente' => $recebimentoRecorrente->getKey()]) }}" method="POST" style="display:inline;" onsubmit="return confirm('Confirmar exclusão?')">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-danger">

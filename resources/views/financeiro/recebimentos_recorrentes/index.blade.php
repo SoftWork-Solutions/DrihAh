@@ -5,7 +5,7 @@
 @section('content')
 <div class="container mt-5 pt-5">
     <h1 class="mb-4">
-        @include('layouts.cabecalho', ['titulo' => 'Recebimentos Recorrentes', 'rota' => 'financeiro.recebimentos_recorrentes.index'])
+        @include('layouts.cabecalho', ['titulo' => 'Recebimentos Recorrentes', 'rota' => 'financeiro.index'])
     </h1>
 
     @if(session('msg'))
@@ -60,16 +60,16 @@
                             @endif
                         </td>
                         <td>
-                            <a href="{{ route('financeiro.recebimentos_recorrentes.show', $recebimento) }}" class="btn btn-sm btn-info" title="Visualizar">
+                            <a href="{{ route('financeiro.recebimentos_recorrentes.show', ['recebimento_recorrente' => $recebimento->getKey()]) }}" class="btn btn-sm btn-info" title="Visualizar">
                                 <i class="fas fa-eye"></i>
                             </a>
                             @can('editar-orcamentos')
-                                <a href="{{ route('financeiro.recebimentos_recorrentes.edit', $recebimento) }}" class="btn btn-sm btn-warning" title="Editar">
+                                <a href="{{ route('financeiro.recebimentos_recorrentes.edit', ['recebimento_recorrente' => $recebimento->getKey()]) }}" class="btn btn-sm btn-warning" title="Editar">
                                     <i class="fas fa-edit"></i>
                                 </a>
                             @endcan
                             @can('excluir-orcamentos')
-                                <form action="{{ route('financeiro.recebimentos_recorrentes.destroy', $recebimento) }}" method="POST" style="display:inline;" onsubmit="return confirm('Confirmar exclusão?')">
+                                <form action="{{ route('financeiro.recebimentos_recorrentes.destroy', ['recebimento_recorrente' => $recebimento->getKey()]) }}" method="POST" style="display:inline;" onsubmit="return confirm('Confirmar exclusão?')">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-sm btn-danger" title="Excluir">
